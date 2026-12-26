@@ -56,3 +56,5 @@ config="rimtownqol.mixins.json"
 config="rimtownqol.ysm.mixins.json"
 [[mixins]]
 config="rimtownqol.hemo.mixins.json"
+[[mixins]]
+config="rimtownqol.ar.mixins.json"
