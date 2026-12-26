@@ -18,12 +18,29 @@ public final class NearStains {
 
     private static final double SPARE = 8;
     private static final int TURN = 1000, FEW = 64;
-    private static int changes, seen;
-    private static Object world;
-    private static int size;
-    private static double far;
-    private static long next;
-    private static Vec3 from = Vec3.ZERO;
+
+    /** When all stains of one place were last looked at, and from where. */
+    private static final class Look {
+        private Object stains;
+        private int size, seen;
+        private double far;
+        private long next;
+        private Vec3 from = Vec3.ZERO;
+
+        boolean holds(Long2ObjectMap<?> stains, Vec3 camera, double distance, long now) {
+            return stains == this.stains && changes == seen && stains.size() == size && distance == far && now < next && now > next - 2 * TURN
+                && camera.distanceToSqr(from) < SPARE * SPARE;
+        }
+
+        void take(Long2ObjectMap<?> stains, Vec3 camera, double distance, long now) {
+            this.stains = stains; seen = changes; size = stains.size(); far = distance; next = now + TURN; from = camera;
+        }
+    }
+
+    private static int changes;
+    /** Apart from each other: stains on something that moves always all count, and would push out those of the world every frame. */
+    private static final Look SOME = new Look(), EVERY = new Look();
+    /** What {@link #SOME} found. */
     private static ObjectArrayList<Object> near = new ObjectArrayList<>();
 
     public static void changed() { changes++; }
@@ -32,8 +49,8 @@ public final class NearStains {
     public static <T> ObjectCollection<T> of(Long2ObjectMap<T> stains, ObjectCollection<T> all, Vec3 camera, double distance) {
         if (stains.size() < FEW) return all;
         long now = System.currentTimeMillis();
-        if (stains == world && changes == seen && stains.size() == size && distance == far && now < next && now > next - 2 * TURN
-            && camera.distanceToSqr(from) < SPARE * SPARE) {
+        if (EVERY.holds(stains, camera, distance, now)) return all;
+        if (SOME.holds(stains, camera, distance, now)) {
             @SuppressWarnings("unchecked") ObjectCollection<T> same = (ObjectCollection<T>) near;
             return same;
         }
@@ -43,8 +60,12 @@ public final class NearStains {
             Vec3 at = ((Spot) stain).rimtownqol$place();
             if (at == null || at.distanceToSqr(camera) <= reach) found.add(stain);
         }
-        if (found.size() == stains.size()) return all;
-        world = stains; seen = changes; size = stains.size(); far = distance; next = now + TURN; from = camera; near = found;
+        if (found.size() == stains.size()) {
+            EVERY.take(stains, camera, distance, now);
+        } else {
+            SOME.take(stains, camera, distance, now);
+            near = found;
+        }
         return all;
     }
 
