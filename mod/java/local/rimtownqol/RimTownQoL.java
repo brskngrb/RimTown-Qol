@@ -35,6 +35,7 @@ public final class RimTownQoL {
         if (Feature.IDLE_CANVASES.on()) IdleCanvases.start();
         if (Feature.VRAM_REPORT.on()) VramReport.start();
         if (ModList.get().isLoaded("yes_steve_model")) local.rimtownqol.ysm.HeldPoses.start(bus);
+        if (ModList.get().isLoaded("chromeware") && ModList.get().isLoaded("mobbottle") && local.rimtownqol.ysmmixin.OnlyKnownVersion.known()) local.rimtownqol.ysm.YsmLooks.start();
         if (local.rimtownqol.hemomixin.OnlyWhenNeeded.needed()) local.rimtownqol.hemo.HemoYsm.start();
     }
 }

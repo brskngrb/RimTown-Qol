@@ -176,6 +176,8 @@
   "rimtownqol.config.itemBorders.tooltip": "Draws hotbar borders in one go.\n\nNeeds a game restart.",
   "rimtownqol.config.bottledMimics": "Mob Bottle: disguised mobs",
   "rimtownqol.config.bottledMimics.tooltip": "A bottled Chromeware mob keeps the look it had last, with the limbs it lost or replaced.\n\nNeeds a game restart.",
+  "rimtownqol.config.bottledYsm": "Bottled mimics wear YSM models",
+  "rimtownqol.config.bottledYsm.tooltip": "On: the YSM model that player chose. Off: their skin. Choices are noted when you see the player; others show the skin.",
   "rimtownqol.config.monowires": "Chromeware: wire speed",
   "rimtownqol.config.monowires.tooltip": "Reeled-in wires skip the rope simulation.\n\nNeeds a game restart.",
   "rimtownqol.config.particleRain": "Particle Rain: speed",

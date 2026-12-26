@@ -176,6 +176,8 @@
   "rimtownqol.config.itemBorders.tooltip": "合併快捷列邊框的繪製。\n\n需重開遊戲。",
   "rimtownqol.config.bottledMimics": "Mob Bottle 顯示偽人的外觀",
   "rimtownqol.config.bottledMimics.tooltip": "裝著 Chromeware 偽人的瓶子顯示牠最後偽裝成的樣子，斷肢與義肢也照樣顯示。\n\n需重開遊戲。",
+  "rimtownqol.config.bottledYsm": "瓶中偽人用 YSM 模型",
+  "rimtownqol.config.bottledYsm.tooltip": "開啟：顯示該玩家選的 YSM 模型。關閉：顯示原版 Skin。模型選擇會在看到該玩家時記下來，沒見過的玩家顯示 Skin。",
   "rimtownqol.config.monowires": "Chromeware 鋼絲效能",
   "rimtownqol.config.monowires.tooltip": "收起的鋼絲不跑完整模擬。\n\n需重開遊戲。",
   "rimtownqol.config.particleRain": "Particle Rain 效能",

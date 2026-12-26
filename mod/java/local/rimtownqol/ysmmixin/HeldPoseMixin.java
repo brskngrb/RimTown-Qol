@@ -5,6 +5,7 @@ import com.elfmcys.yesstevemodel.Oo0Oo0O0OoOoO0oooO00O0o0;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import local.rimtownqol.ysm.PosedModel;
+import local.rimtownqol.ysm.YsmLooks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,7 +21,7 @@ abstract class HeldPoseMixin {
     @WrapOperation(method = DRAW, at = @At(value = "INVOKE", target = "Lcom/elfmcys/yesstevemodel/O0OOoooOOoOo0O00O0oOoo0O;oOoo00O0o0oO0o0oO00OO0O0(F)Lcom/elfmcys/yesstevemodel/Oo0Oo0O0OoOoO0oooO00O0o0;"), remap = false)
     private Oo0Oo0O0OoOoO0oooO00O0o0<?> rimtownqol$pose(O0OOoooOOoOo0O00O0oOoo0O<?> player, float partial, Operation<Oo0Oo0O0OoOoO0oooO00O0o0<?>> animate) {
         var frame = animate.call(player, partial);
-        if (frame != null) PosedModel.pose(player);
+        if (frame != null) { PosedModel.pose(player); YsmLooks.cut(player); }
         return frame;
     }
 
