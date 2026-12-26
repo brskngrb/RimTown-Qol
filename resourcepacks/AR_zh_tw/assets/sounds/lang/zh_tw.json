@@ -1,0 +1,14 @@
+{
+  "sounds.config.swordSwoosh.option": "揮劍聲",
+  "sounds.config.swordSwoosh.option.description": "用劍攻擊時播放的音效。",
+  "sounds.config.iceStress.option": "冰面受壓",
+  "sounds.config.iceStress.option.description": "在冰上跳躍時播放的音效。原出自 WinterJam 2024 的 Icebreak 模組。",
+  "sounds.config.option.ignoredBlocks": "忽略的方塊",
+  "sounds.config.option.description.ignoredBlocks": "不會套用任何自訂音效定義設定的方塊清單，即使它們位於已套用音效設定的標籤中。",
+  "sounds.config.mod": "模組專屬選項",
+  "sounds.config.option.hideSoundsButtonInSoundMenu": "隱藏音效混音器選單中的按鈕",
+  "sounds.config.option.description.hideSoundsButtonInSoundMenu": "Sounds 是否應在原版音效混音器畫面中隱藏用來開啟設定畫面的「Sounds」按鈕？",
+  "sounds.config.option.enableVerboseSoundTypeLogging": "啟用詳細音效類型記錄",
+  "sounds.config.option.description.enableVerboseSoundTypeLogging": "Sounds 是否應在主控台記錄方塊音效類型的詳細資訊？可供除錯使用。",
+  "sounds.subtitle.sword_swoosh": "劍：揮舞"
+}

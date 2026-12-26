@@ -1,0 +1,18 @@
+{
+  "multiplayerbosses.configuration.items": "物品清單",
+  "item.multiplayerbosses.lootbag": "尋常藏寶袋",
+  "multiplayerbosses.configuration.Flat Health Multiplier": "固定生命值倍率",
+  "multiplayerbosses.configuration.Should Scale Boss Drops": "是否調整頭目掉落物",
+  "multiplayerbosses.configuration.Loot Bag Tints": "戰利品袋色調",
+  "multiplayerbosses.configuration.Proximity Scaling Range": "鄰近調整範圍",
+  "multiplayerbosses.configuration.Boss Entities": "頭目實體",
+  "multiplayerbosses.configuration.Use Proximity Scaling": "使用鄰近調整",
+  "multiplayerbosses.configuration.Should Scale Boss Health": "是否調整頭目生命值",
+  "multiplayerbosses.configuration.Health Multiplier Per Player": "每位玩家的生命值倍率",
+  "multiplayerbosses.configuration.Should Use Forge Tags": "是否使用 Forge 標籤",
+  "multiplayerbosses.configuration.Should Drop Loot Bags": "是否掉落戰利品袋",
+  "multiplayerbosses.configuration.Flat Drop Multiplier": "固定掉落倍率",
+  "multiplayerbosses.configuration.title": "MultiplayerBosses 設定",
+  "multiplayerbosses.configuration.section.multiplayerbosses.common.toml": "MultiplayerBosses 設定",
+  "multiplayerbosses.configuration.section.multiplayerbosses.common.toml.title": "MultiplayerBosses 設定"
+}

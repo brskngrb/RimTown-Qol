@@ -1,0 +1,6 @@
+{
+  "text.entityculling.forceDisplayCulling": "強制對展示實體剔除",
+  "text.entityculling.forceDisplayCulling.tooltip": "開啟後，將為沒有邊界框的展示實體分配預設邊界框以用於剔除目的。這可以提高未正確設定展示實體的地圖/伺服器的效能，但可能會導致視覺問題。",
+  "text.entityculling.solidLeaves": "固體樹葉",
+  "text.entityculling.solidLeaves.tooltip": "開啟後，將樹葉視作固體方塊。此功能將提升森林中的算繪效能，但也會導致視覺上的問題。若同時關閉了“透過樹葉算繪”選項，或同時載入了修改樹葉視覺效果，使其顯得更“茂盛”的資源包，此選項用起來會更舒服。"
+}

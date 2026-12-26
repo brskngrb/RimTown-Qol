@@ -1,0 +1,6 @@
+{
+  "particlerain.fog": "濕地類生態域水平霧氣",
+  "particlerain.vertical_fog": "濕地類生態域垂直霧氣",
+  "particlerain.syncRegistries": "同步註冊表",
+  "particlerain.renderType.description": "定義了粒子透明度的渲染方式。\n混合模式允許半透明粒子相互重疊，但可能與光影包不相容。"
+}

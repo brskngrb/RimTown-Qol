@@ -1,0 +1,22 @@
+{
+  "menu.pf.group.volume": "填充體積",
+  "menu.pf.group.footsteps": "腳步聲",
+  "mod.presencefootsteps.name": "Presence Footsteps",
+  "key.category.presencefootsteps": "Presence Footsteps",
+  "key.presencefootsteps.toggle": "切換模組",
+  "key.presencefootsteps.toggle.enabled": "已啟用音效",
+  "key.presencefootsteps.toggle.disabled": "已停用音效",
+  "pf.default_sounds.missing": "未偵測到音效包。請前往資源包並啟用 %s 以開始使用。",
+  "menu.pf.disable_mod": "停用所有音效",
+  "menu.pf.volume.hostile_entities": "敵對實體：%d%%",
+  "menu.pf.volume.hostile_entities.tooltip": "變更敵人腳步聲的音量。",
+  "menu.pf.volume.passive_entities": "被動實體：%d%%",
+  "menu.pf.footwear.on": "鞋具：開",
+  "menu.pf.footwear.off": "鞋具：關",
+  "menu.pf.volume.passive_entities.tooltip": "變更動物腳步聲的音量。",
+  "menu.pf.volume.foliage": "植被：%s%%",
+  "menu.pf.volume.foliage.tooltip": "變更穿過植物與高草時音效的音量。",
+  "menu.pf.report.acoustics": "匯出聲學資料",
+  "menu.pf.group.debugging": "除錯",
+  "menu.pf.group.sound_packs": "音效包"
+}

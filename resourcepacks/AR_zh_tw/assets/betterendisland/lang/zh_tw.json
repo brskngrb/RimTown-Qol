@@ -1,0 +1,15 @@
+{
+  "text.autoconfig.betterendisland-fabric-1_21.title": "YUNG's Better End Island",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.resummonedDragonDropsEgg": "重新召喚的終界龍掉落龍蛋",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.resummonedDragonDropsEgg.@Tooltip": "終界龍每次被擊敗時是否都掉落龍蛋",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.useVanillaSpawnPlatform": "生成原版黑曜石平台",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.useVanillaSpawnPlatform.@Tooltip": "終界是否生成原版黑曜石平台，而非改造後的平台",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.useVanillaEndGateways": "生成原版終界折躍門",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.useVanillaEndGateways.@Tooltip": "終界是否生成原版終界折躍門，而非改造後的折躍門",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.playBellSound": "播放鐘聲",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.playBellSound.@Tooltip": "首次召喚及重新召喚終界龍前是否播放鐘聲",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.spawnCentralTowerInitially": "初始生成中央塔",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.spawnCentralTowerInitially.@Tooltip": "世界首次生成時，終界是否生成中央塔",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.spawnCentralTowerOnResummon": "重新召喚時重生中央塔",
+  "text.autoconfig.betterendisland-fabric-1_21.option.general.spawnCentralTowerOnResummon.@Tooltip": "重新召喚終界龍時，終界是否重新生成中央塔"
+}

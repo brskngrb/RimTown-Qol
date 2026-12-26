@@ -1,0 +1,20 @@
+{
+  "name": "紀念品",
+  "icon": "ad_astra:mars_globe",
+  "sortnum": 0,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "星球儀",
+      "item": "ad_astra:earth_globe",
+      "text": "你在探索完不同星球的地牢後，會獲得一種裝飾性方塊——星球儀作為紀念。右擊它們，轉動一下試試看。給星球儀通入紅石訊號可以讓它們不停旋轉。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "太空畫",
+      "item": "ad_astra:space_painting",
+      "text": "在地牢中的寶箱裡，你還能找到一些來自太空的畫作。太空藝術畫總共有14張，將它貼在牆上就會隨機選擇一張展示，跟普通的畫一樣。"
+    }
+  ]
+}

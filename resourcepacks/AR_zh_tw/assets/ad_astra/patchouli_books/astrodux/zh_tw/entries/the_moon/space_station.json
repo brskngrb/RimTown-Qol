@@ -1,0 +1,38 @@
+{
+  "name": "太空站",
+  "icon": "ad_astra:textures/gui/sprites/space_station.png",
+  "sortnum": 0,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "太空站",
+      "text": "太空站是一個預製結構，當你有足夠的材料後，就可以在行星選擇螢幕中生成它們。太空站會生成於目標天體的近地軌道上，有了太空站以後，探索近地軌道也就不是什麼難事了。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "太空站",
+      "text": "太空站作為基礎結構，允許你對其進行最大幅度的擴充套件，以實現你的太空夢。你所有的太空站都出現在行星螢幕上。其他玩家無法在與你相同的區域生成新的太空站，所以你的結構是安全的。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "漫遊太空",
+      "text": "太空中的物理現象與地球有很大不同。在這個零重力環境中，您將漂浮在周圍，不受重力或空氣阻力的影響。這可能會使四處走動變得困難。一種可以幫助您的工具是壓縮槍。壓縮槍需要氧氣，並會迅速消耗它來推動你前進。這使您可以在太空中四處走動。小心控制你的速度。由於沒有空氣阻力，你可能會飛得很遠而迷路。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "壓縮槍",
+      "recipe": "ad_astra:zip_gun"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cadmus",
+      "text": "如果安裝了$(l:https://modrinth.com/mod/cadmus)Cadmus$(/l)模組，您的太空站中的3x3區塊將被佔領。此外，玩家將無法在你佔領的任何區塊中建立新的太空站。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Argonauts",
+      "text": "如果安裝了$(l:https://modrinth.com/mod/argonauts)Argonauts$(/l)模組，你的隊伍（Party）或公會（Guild）中的其他玩家將能夠降落在你的太空站，你也將能夠降落在他們的太空站。"
+    }
+  ]
+}

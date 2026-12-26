@@ -1,0 +1,12 @@
+{
+  "parcool.config.c.lowest_fall_distance_for_breakfall": "啟用完美受身特效",
+  "parcool.action.StartSwimByCrawl": "爬行時游泳",
+  "parcool.command.message.invalidStaminaType": "沒有此體力類型：%s",
+  "parcool.command.message.success.setStaminaType": "已將 %d 名玩家的強制體力類型設為 %s",
+  "parcool.command.message.success.setZipline": "已在 %s 與 %s 之間架設滑索",
+  "parcool.command.message.hookNotFound": "在 %s 找不到滑索掛鉤",
+  "parcool.command.message.hookTooFar": "兩個滑索掛鉤距離過遠",
+  "parcool.command.message.ziplineTooSteep": "此滑索過於陡峭",
+  "parcool.config.c.show_light_hud_always": "一律顯示輕量體力 HUD",
+  "parcool.config.c.enable_stamina_exhaustion_penalty": "啟用體力耗盡減速"
+}

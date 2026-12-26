@@ -1,0 +1,22 @@
+{
+  "item.maidbeacon.mobile_beacon": "移動烽火台",
+  "tooltip.maidbeacon.level": "烽火台等級: %s",
+  "tooltip.maidbeacon.active_auras": "已啟用光環: %s",
+  "gui.maidbeacon.beacon.title": "移動烽火台",
+  "gui.maidbeacon.budget": "光環消耗: %s / %s",
+  "gui.maidbeacon.tooltip.cost": "消耗: %s",
+  "gui.maidbeacon.tooltip.range": "影響範圍: %s",
+  "gui.maidbeacon.upgrade.to": "升級至 %s 級",
+  "gui.maidbeacon.upgrade.material": "需要 %s",
+  "gui.maidbeacon.state.on": "開",
+  "gui.maidbeacon.state.off": "關",
+  "gui.maidbeacon.render_settings.title": "烽火台算繪設定",
+  "gui.maidbeacon.render_setting.enable_rendering": "啟用額外算繪",
+  "gui.maidbeacon.render_setting.enable_beacon_beam": "啟用烽火台光束算繪",
+  "gui.maidbeacon.render_setting.enable_beacon_model": "啟用烽火台模型算繪",
+  "gui.maidbeacon.render_setting.enable_head_halo": "啟用頭部光環算繪",
+  "gui.maidbeacon.render_setting.enable_sky_halo": "啟用天空光環算繪",
+  "config.maidbeacon.server.effect_check_interval": "烽火台檢測目標實體並施加效果的間隔 (注意：此項只會影響效能和進出烽火台範圍時效果響應的靈敏度，不會導致效果無法接續)",
+  "config.maidbeacon.server.whitelist": "受烽火台影響的實體型別. (支援註冊名和以\"#\"開頭的 tag, 例如 #minecraft:animals)",
+  "config.maidbeacon.client.render_y_offset": "烽火台算繪 Y 軸偏移"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "可移動資源",
+  "icon": "ad_astra:gas_tank",
+  "sortnum": 6,
+  "category": "ad_astra:the_first_launch",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "流體儲罐",
+      "item": "ad_astra:gas_tank",
+      "text": "流體儲罐允許你以方便的行動式形式儲存氧氣。按住右鍵會將氧氣分配到物品欄中的物品中，偏向於盔甲。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:gas_tank",
+      "recipe2": "ad_astra:large_gas_tank"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "電容器",
+      "item": "ad_astra:etrionic_capacitor",
+      "text": "電容器是一種類似於電池的物品，用於以便攜形式儲存電能。它可以放置在機器的能量槽中為它們提供動力，並且像流體儲罐一樣，可以透過按住右鍵點擊將其分配到您的庫存中。它具有兩種模式：順序模式和輪詢排程模式。順序模式將逐個分配能量，而輪詢排程模式將均勻分配能量。潛行時右鍵以更改模式。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:etrionic_capacitor"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "category.beacon_payments": "信標兌換物",
+  "category.beacon_base_blocks": "烽火台基座方塊",
+  "category.conduit_frame_blocks": "海靈核心框架方塊",
+  "jei.just_enough_beacons.payment_item.tooltip": "用於啟動烽火台時，使烽火台範圍增加 %s 格",
+  "jei.just_enough_beacons.base_blocks.tooltip": "用於搭建烽火台時，將主要效果的倍率提升至 %s"
+}

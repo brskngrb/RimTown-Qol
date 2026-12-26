@@ -1,0 +1,36 @@
+{
+  "name": "月球村民",
+  "icon": "ad_astra:moon_stone_bricks",
+  "sortnum": 5,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "月球村民",
+      "item": "ad_astra:moon_stone_bricks",
+      "text": "整個月球上，遍佈著無數的地下村莊，其中的月球村民稱自己為“Lunarians”。不同於我們所熟悉的、生活在地球上的村民，月球村民不需要呼吸氧氣，也可以在月球的嚴寒中生存。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "ad_astra:lunarian",
+      "default_rotation": 45
+    },
+    {
+      "type": "patchouli:text",
+      "text": "月球村民交易許多新奇的商品，包括所在星球的特殊材料、太空服和各式氧氣裝備等。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "月球流浪商人",
+      "item": "ad_astra:lunarian_wandering_trader_spawn_egg",
+      "text": "月球流浪商人會出現在每個行星和它們的衛星上。它們的許多貨物都是進行星際旅行時的必需品，或許能在危急時刻就你一命：發射台、氧氣、燃油、照明用具和水。它們使用綠寶石作為貨幣，這是各個星球的遺蹟寶藏中的常客。"
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "月球流浪商人",
+      "entity": "ad_astra:lunarian_wandering_trader",
+      "default_rotation": 45,
+      "scale": 0.8
+    }
+  ]
+}

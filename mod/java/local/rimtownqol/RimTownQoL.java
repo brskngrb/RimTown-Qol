@@ -1,0 +1,34 @@
+package local.rimtownqol;
+
+import local.rimtownqol.polymorph.HandsOnPolymorph;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+
+/** Client-side comforts for the RimTown pack. Each part stays off when the mods it extends are missing. */
+@Mod(value = RimTownQoL.ID, dist = Dist.CLIENT)
+public final class RimTownQoL {
+    static final String ID = "rimtownqol";
+
+    public RimTownQoL(IEventBus bus, ModContainer container) {
+        boolean thaumcraft = ModList.get().isLoaded("thaumcraft"), relics = ModList.get().isLoaded("relics");
+        if (thaumcraft || relics) {
+            container.registerConfig(ModConfig.Type.CLIENT, PlusConfig.SPEC);
+            container.registerExtensionPoint(IConfigScreenFactory.class, (IConfigScreenFactory) ConfigurationScreen::new);
+        }
+        if (thaumcraft) GuiPlus.start(bus);
+        if (thaumcraft) WandParts.start();
+        if (thaumcraft) AutoClaim.start();
+        if (thaumcraft && ModList.get().isLoaded("loot_journal") && ModList.get().isLoaded("curios")) VisJournal.start();
+        if (thaumcraft && ModList.get().isLoaded("salisarcana")) ScanStatus.start();
+        if (relics) RelicsScale.register();
+        if (ModList.get().isLoaded("emi")) local.rimtownqol.emi.RecipeTabs.start();
+        HandsOnPolymorph.start();
+        VramReport.start();
+    }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "燃油",
+  "icon": "ad_astra:fuel_bucket",
+  "sortnum": 4,
+  "category": "ad_astra:the_first_launch",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "先別急著發射。要成功上天，你需要給火箭加滿燃料。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "獲取燃料",
+      "item": "ad_astra:oil_bucket",
+      "text": "海面上有許多石油湧泉。石油是不可再生資源，在遊戲裡，你需要儘可能多地收集它們。火箭可是吃油大戶。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "獲取燃料",
+      "item": "ad_astra:fuel_bucket",
+      "text": "採集到至少6桶石油（可供火箭往返一次）之後，你還需要將它們精煉成燃油。精煉工藝需要在燃油精煉機中進行。通上電，把石油從左側放入，開始精煉。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "燃油精煉機",
+      "recipe": "ad_astra:fuel_refinery",
+      "text": "潛行時左擊火箭以開啟它的物品欄，然後在輸入欄放入三桶燃油。如果你不想來一趟有去無回的旅行，那你最好把另外三桶燃油也帶在身上。"
+    }
+  ]
+}

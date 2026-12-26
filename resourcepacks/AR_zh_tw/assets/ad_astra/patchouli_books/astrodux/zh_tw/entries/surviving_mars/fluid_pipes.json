@@ -1,0 +1,29 @@
+{
+  "name": "流體管道",
+  "icon": "ad_astra:ostrum_fluid_pipe",
+  "sortnum": 4,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "流體管道",
+      "item": "ad_astra:ostrum_fluid_pipe",
+      "text": "流體管道和電纜相似，但是隻能用於傳輸流體。手持扳手右擊流體管道可以切換傳輸模式：“無”“正常”“並流”和“分流”。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "text": "“分流”管道會從網路中抽出流體，而“並流”管道則會將流體併入網路中。",
+      "recipe": "ad_astra:desh_fluid_pipe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:ostrum_fluid_pipe",
+      "recipe2": "ad_astra:wrench"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:fluid_pipe_duct",
+      "text": "類似於電纜，流體管道也有一個入牆形式的完整方塊，用於安全傳輸流體並保持結構密封。"
+    }
+  ]
+}

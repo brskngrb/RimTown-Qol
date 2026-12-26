@@ -1,0 +1,14 @@
+{
+  "effect.trmt.lightness": "輕盈",
+  "item.minecraft.potion.effect.trmt.lightness": "輕盈藥水",
+  "item.minecraft.splash_potion.effect.trmt.lightness": "飛濺型輕盈藥水",
+  "item.minecraft.lingering_potion.effect.trmt.lightness": "滯留輕盈藥水",
+  "item.minecraft.tipped_arrow.effect.trmt.lightness": "輕盈之箭",
+  "block.trmt.eroded_grass_block": "侵蝕草地",
+  "block.trmt.eroded_dirt": "侵蝕泥土",
+  "block.trmt.eroded_coarse_dirt": "侵蝕粗泥土",
+  "block.trmt.eroded_sand": "侵蝕沙子",
+  "trmt.button.download_update": "下載模組更新",
+  "trmt.disconnect.outdated": "The Roads More Travelled (TRMT) 用戶端版本已過時（v%s）！\n此伺服器需要 v%s 或更新版本。\n請下載更新後再加入伺服器。",
+  "trmt.warning.sodium_without_indium": "TRMT：已安裝 Sodium 但未安裝 Indium。磨損的道路將無法正確算繪。請安裝 Indium。"
+}

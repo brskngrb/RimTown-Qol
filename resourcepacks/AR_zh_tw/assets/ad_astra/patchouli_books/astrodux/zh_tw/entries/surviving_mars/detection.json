@@ -1,0 +1,18 @@
+{
+  "name": "探測環境",
+  "icon": "ad_astra:oxygen_sensor",
+  "sortnum": 7,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "氧感測器",
+      "item": "ad_astra:oxygen_sensor",
+      "text": "氧感測器在檢測到氧氣時會發出紅石訊號。您可以按住Shift鍵並右鍵點擊它來反轉訊號。儘管叫做氧感測器，您仍然可以透過使用扳手右鍵點擊來更改其檢測型別。它可以選擇檢測氧氣、安全溫度和正常重力。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:oxygen_sensor"
+    }
+  ]
+}

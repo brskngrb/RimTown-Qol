@@ -1,0 +1,10 @@
+{
+  "sodiumleafculling.options.page": "樹葉",
+  "options.leaf_culling.none": "無",
+  "options.leaf_culling.solid": "填滿",
+  "sodium_leaf_culling.name": "Sodium 樹葉剔除",
+  "sodiumleafculling.options.leaf_culling.name": "樹葉剔除模式",
+  "sodiumleafculling.options.leaf_culling.tooltip": "剔除其他樹葉後方的樹葉以提升效能。「空心」只繪製樹冠外層。「實心」將被其他樹葉包圍的樹葉繪製為流暢的實心方塊；「積極實心」則對四側被包圍的樹葉如此處理。",
+  "options.leaf_culling.hollow": "空心",
+  "options.leaf_culling.solid_aggressive": "積極實心"
+}

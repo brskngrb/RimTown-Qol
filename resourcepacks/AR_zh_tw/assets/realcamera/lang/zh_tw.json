@@ -1,0 +1,10 @@
+{
+  "config.option.xtracr_realcamera.bindResultRetentionFrames": "綁定結果保留幀數",
+  "config.option.xtracr_realcamera.disableWhenCrawling": "爬行時禁用主要功能",
+  "config.option.xtracr_realcamera.disableWhenSneaking": "潛行時禁用主要功能",
+  "config.option.xtracr_realcamera.disableWhenSwimming": "游泳時禁用主要功能",
+  "config.option.xtracr_realcamera.outTick": "禁用狀態退出延遲（單位：tick）",
+  "config.tooltip.xtracr_realcamera.bindResultRetentionFrames": "在綁定失敗的數幀內，沿用上個成功的綁定結果",
+  "config.tooltip.xtracr_realcamera.displacementSmoothFactor": "相機位移平滑係數，值越大越平滑",
+  "config.tooltip.xtracr_realcamera.rotationSmoothFactor": "相機旋轉平滑係數，值越大越平滑"
+}

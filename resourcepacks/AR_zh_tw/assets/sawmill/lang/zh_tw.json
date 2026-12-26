@@ -1,0 +1,10 @@
+{
+  "container.sawmill.sawmill": "鋸木機",
+  "block.sawmill.sawmill": "鋸木機",
+  "entity.minecraft.villager.sawmill.carpenter": "木匠",
+  "entity.minecraft.villager.carpenter": "木匠",
+  "subtitles.sawmill.entity.villager.work_carpenter": "木匠：工作",
+  "subtitles.sawmill.ui.sawmill.take_result": "鋸木機：使用",
+  "sawmill.category.wood_cutting": "鋸木",
+  "tag.recipe_type.sawmill.whitelist": "白名單"
+}

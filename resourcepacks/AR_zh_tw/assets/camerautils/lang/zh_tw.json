@@ -1,0 +1,8 @@
+{
+  "key.categories.camerautils": "Camera Utils",
+  "key.categories.camerautils_settings": "Camera Utils 設定",
+  "key.camerautils.third_person_offset": "第三人稱偏移修飾鍵",
+  "gui.camerautils.third_person_offset.title": "第三人稱偏移",
+  "message.camerautils.third_person_offset_sensitivity_slider": "滾動靈敏度 %s 格",
+  "message.camerautils.third_person_offset": "第三人稱偏移 %s 格"
+}

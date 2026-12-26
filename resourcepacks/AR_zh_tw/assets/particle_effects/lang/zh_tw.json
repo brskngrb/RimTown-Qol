@@ -1,0 +1,18 @@
+{
+  "modmenu.descriptionTranslation.particle_effects": "一個為原版Minecraft中每個效果新增獨特材質粒子的視覺Fabric模組！",
+  "particle_effects.modmenu.title": "§lParticle Effects 設定",
+  "particle_effects.modmenu.no_config_library_screen.message": "你需要安裝 §6§lYet Another Config Lib [YACL]§f 才能開啟 Particle Effects 設定介面\n\n§a§l開啟 §6§lYACL §a§lModrinth 頁面？",
+  "particle_effects.modmenu.category.general.name": "§l通用",
+  "particle_effects.modmenu.option.mod_enabled.name": "模組啟用",
+  "particle_effects.modmenu.option.mod_enabled.description": "啟用時，每個效果的粒子將被獨特的材質替換；停用時則不會。",
+  "particle_effects.modmenu.formatter.enabled_or_disabled.true": "已啟用",
+  "particle_effects.modmenu.formatter.enabled_or_disabled.false": "已停用",
+  "particle_effects.modmenu.formatter.mod_or_vanilla.false": "原版",
+  "particle_effects.modmenu.category.vanilla_particles.name": "§l原版粒子",
+  "particle_effects.modmenu.option.potion_particles.name": "藥水粒子",
+  "particle_effects.modmenu.option.potion_particles.description": "在原版中，飛濺藥水、滯留藥水雲與藥水箭一律顯示單色漩渦，即使效果有自己的粒子。\n\n啟用後，漩渦會替換為各效果的粒子。對於擁有原版專屬粒子的效果，可在「原版粒子」分類中選擇要使用哪種粒子（若你的遊戲版本有這類效果）。\n\n停用後，藥水會保留原版漩渦。實體周圍的粒子不受此選項影響。",
+  "particle_effects.modmenu.option.vanilla_particle.description": "此效果在原版中有自己的粒子。選擇要顯示哪一種：Particle Effects 的或原版的。\n\n套用於實體周圍的粒子；若已啟用「藥水粒子」，也會套用於藥水。\n\n所選的粒子會顯示在預覽中。",
+  "particle_effects.modmenu.option.debug_log_enabled.name": "§6啟用除錯日誌",
+  "particle_effects.modmenu.option.debug_log_enabled.description": "啟用後，會將額外資訊記錄至主控台以供除錯；停用則不會。",
+  "particle_effects.modmenu.formatter.mod_or_vanilla.true": "粒子效果"
+}

@@ -1,0 +1,11 @@
+{
+  "midnightconfig.color_chooser.title": "選擇一種顏色",
+  "midnightlib.modrinth": "Modrinth",
+  "midnightlib.curseforge": "CurseForge",
+  "midnightconfig.action.list_index": "正在編輯索引 %s 的清單",
+  "midnightconfig.action.color_chooser": "開啟顏色選擇器",
+  "midnightconfig.action.file_chooser": "開啟檔案選擇器",
+  "midnightconfig.color_chooser.hue": "色相：%s",
+  "midnightconfig.color_chooser.saturation": "飽和度：%s",
+  "midnightconfig.color_chooser.brightness": "亮度：%s"
+}

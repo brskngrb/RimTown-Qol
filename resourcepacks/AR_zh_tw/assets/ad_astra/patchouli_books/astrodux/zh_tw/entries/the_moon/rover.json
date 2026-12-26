@@ -1,0 +1,29 @@
+{
+  "name": "漫遊車",
+  "icon": "ad_astra:tier_1_rover",
+  "sortnum": 3,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "漫遊車",
+      "item": "ad_astra:tier_1_rover",
+      "text": "漫遊車是在外星的崎嶇地表上自在行走的不二選擇。它不可置信地快，在擁有16格儲存空間的同時支援兩名玩家同時乘坐。在駕駛巡遊者前，你需要為它填滿燃油（潛行時右擊，然後將燃油桶從左側放入）。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "ad_astra:tier_1_rover",
+      "scale": 0.36
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "漫遊車配方",
+      "recipe": "ad_astra:tier_1_rover"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "收音機",
+      "text": "漫遊車有一個內建的收音機，可以播放真正的網際網路流媒體廣播電台。透過與漫遊車上的收音機互動或按($(k:ad_astra.open_radio))來使用它。如果多個玩家在漫遊車中，他們也會聽到相同的廣播。"
+    }
+  ]
+}

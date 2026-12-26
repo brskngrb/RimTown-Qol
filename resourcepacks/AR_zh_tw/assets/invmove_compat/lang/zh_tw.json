@@ -1,0 +1,22 @@
+{
+  "config.invmove.roughlyenoughitems.movement.recipe": "配方界面",
+  "config.invmove.roughlyenoughitems.backgroundHide.recipe": "配方界面",
+  "config.invmove.jei.movement.recipe": "配方界面",
+  "config.invmove.jei.backgroundHide.recipe": "配方界面",
+  "config.invmove.emi.movement.recipe": "配方界面",
+  "config.invmove.emi.backgroundHide.recipe": "配方界面",
+  "key.invmove.module.ponder": "沉思",
+  "config.invmove.ponder.movement.index": "思索索引",
+  "key.invmove.module.roughlyenoughitems": "Roughly Enough Items",
+  "key.invmove.module.jei": "Just Enough Items",
+  "key.invmove.module.emi": "EMI",
+  "key.invmove.module.cloth-config": "Cloth Config",
+  "config.invmove.ponder.movement.holdPonderAllowMovement.notAvailable": "§6§o完整的 Ponder 支援需要 Create 6.0.7+。\n部分功能（「按住以思索」選項）已停用。",
+  "config.invmove.ponder.movement.holdPonderAllowMovement": "按住以思索",
+  "tooltip.config.invmove.ponder.movement.holdPonderAllowMovement": "控制對物品按下思索鍵時是否允許移動。",
+  "config.invmove.ponder.movement.ponder": "思索介面",
+  "tooltip.config.invmove.ponder.movement.ponder": "此選單為暫停畫面，因此這個選項可能會被覆寫。",
+  "config.invmove.ponder.movement.tag": "思索分類",
+  "tooltip.config.invmove.ponder.movement.tag": "此選單為暫停畫面，因此這個選項可能會被覆寫。",
+  "tooltip.config.invmove.ponder.movement.index": "此選單為暫停畫面，因此這個選項可能會被覆寫。"
+}

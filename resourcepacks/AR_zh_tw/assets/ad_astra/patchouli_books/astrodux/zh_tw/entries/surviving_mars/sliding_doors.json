@@ -1,0 +1,29 @@
+{
+  "name": "滑動門",
+  "icon": "ad_astra:ostrum_sliding_door",
+  "sortnum": 3,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "滑動門",
+      "item": "ad_astra:airlock",
+      "text": "滑動門是大型3x3大小的門。它們在關閉時會密封氧氣，使其成為氣閘的絕佳候選者。可以透過使用扳手按住Shift鍵右鍵來鎖定它們。鎖定的門只在接受到紅石訊號時開啟。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:iron_sliding_door",
+      "recipe2": "ad_astra:steel_sliding_door"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:desh_sliding_door",
+      "recipe2": "ad_astra:ostrum_sliding_door"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:airlock",
+      "recipe2": "ad_astra:reinforced_door"
+    }
+  ]
+}

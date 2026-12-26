@@ -1,0 +1,15 @@
+{
+  "betterdeserttemples.advancements.root.title": "YUNG's Better Desert Temples",
+  "betterdeserttemples.advancements.root.description": "沙漠深處的某個地方...",
+  "betterdeserttemples.advancements.temple_clear.title": "永恆長眠",
+  "betterdeserttemples.advancements.temple_clear.description": "擊殺法老，解除神殿的詛咒",
+  "betterdeserttemples.advancements.temple_entry.title": "古老陵墓",
+  "betterdeserttemples.advancements.temple_entry.description": "發現更佳沙漠神殿",
+  "Use /locate structure betterdeserttemples:desert_temple instead!": "請改用 /locate structure betterdeserttemples:desert_temple！",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.title": "YUNG's Better Desert Temples",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.disableVanillaPyramids": "停用原版金字塔",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.disableVanillaPyramids.@Tooltip": "是否停用原版沙漠金字塔。",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.applyMiningFatigue": "套用挖掘疲勞",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.applyMiningFatigue.@Tooltip[0]": "當神殿尚未被攻略時，",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.applyMiningFatigue.@Tooltip[1]": "是否對其中的玩家套用挖掘疲勞。"
+}

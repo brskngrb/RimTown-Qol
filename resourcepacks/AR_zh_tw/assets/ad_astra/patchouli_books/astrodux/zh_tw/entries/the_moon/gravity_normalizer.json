@@ -1,0 +1,19 @@
+{
+  "name": "重力規正器",
+  "icon": "ad_astra:gravity_normalizer",
+  "sortnum": 3,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "重力規正器",
+      "item": "ad_astra:gravity_normalizer",
+      "text": "重力規正器允許您在密閉區域產生人工重力，類似於氧氣分配器。它有一個滑塊來設定目標重力——從0-G到2-G。重力規正器需要相當大的功率來執行，因此如果您的結構不需要調整重力，請謹慎使用。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Gravity Normalizer Recipe",
+      "recipe": "ad_astra:gravity_normalizer"
+    }
+  ]
+}

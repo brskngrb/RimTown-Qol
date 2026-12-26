@@ -1,0 +1,5 @@
+{
+  "text.autoconfig.chat_heads.option.threeDeeNess": "立體感",
+  "text.autoconfig.chat_heads.option.threeDeeNess.@Tooltip": "將帽子圖層算繪得稍大，\n讓聊天頭像看起來不那麼扁平。\n這可能導致一些算繪問題。",
+  "text.autoconfig.chat_heads.option.drawShadow": "算繪陰影"
+}

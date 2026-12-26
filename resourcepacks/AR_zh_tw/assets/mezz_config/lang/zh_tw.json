@@ -1,0 +1,20 @@
+{
+  "mezz_config.config.name": "名稱：%s",
+  "mezz_config.config.description": "描述：%s",
+  "mezz_config.config.valueValues": "有效值：%s",
+  "mezz_config.config.defaultValue": "預設值：%s",
+  "mezz_config.config.requiresWorldRestart": "需要離開並重新進入世界才能生效。",
+  "mezz_config.config.requiresGameRestart": "需要重啟遊戲才能生效。",
+  "mezz_config.config.fileWatcher": "檔案監視",
+  "mezz_config.config.fileWatcher.description": "設定設定檔的自動監視和重新載入時機。",
+  "mezz_config.config.fileWatcher.enabled": "自動監視檔案",
+  "mezz_config.config.fileWatcher.enabled.description": "自動監視設定檔，並在遊戲外部修改檔案時重新載入。",
+  "mezz_config.config.fileWatcher.changeSettlingDelayMilliseconds": "更改後等待時間",
+  "mezz_config.config.fileWatcher.changeSettlingDelayMilliseconds.description": "重新載入已更改的設定檔前，自最後一次檔案系統事件起等待的時間（毫秒）。",
+  "mezz_config.config.fileWatcher.missingDirectoryRetryIntervalMilliseconds": "目錄不存在時的重試間隔",
+  "mezz_config.config.fileWatcher.missingDirectoryRetryIntervalMilliseconds.description": "設定目錄尚不存在時，重試啟動監視的間隔（毫秒）。",
+  "mezz_config.config.logging": "日誌記錄",
+  "mezz_config.config.logging.description": "設定 MezzConfig 的診斷日誌記錄選項。",
+  "mezz_config.config.logging.logUntranslatedKeys": "記錄未翻譯的鍵",
+  "mezz_config.config.logging.logUntranslatedKeys.description": "記錄目前語言中缺少翻譯的分類和設定值的本地化鍵。在開發環境中預設啟用。"
+}

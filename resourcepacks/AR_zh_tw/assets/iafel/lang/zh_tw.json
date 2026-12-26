@@ -1,0 +1,18 @@
+{
+  "effect.iafel.center_of_weakness": "虛弱之源",
+  "effect.iafel.lightning_strike.description": "1級：對處於水中或雨中的目標造成更多傷害。2-4級：+ 攻擊時有一定機率召喚閃電劈向敵人（10% / 20% / 30%）",
+  "effect.iafel.ice_aspect": "冰霜附加",
+  "effect.iafel.dragon_flight": "龍之翼",
+  "effect.iafel.poison_resistance.description": "對“中毒”效果免疫",
+  "effect.iafel.dragon_flight.description": "像創造模式一樣自由飛翔！",
+  "effect.iafel.fire_aspect": "烈焰附加",
+  "effect.iafel.fire_aspect.description": "在攻擊時點燃敵人",
+  "effect.iafel.ice_aspect.description": "1級：對地獄的怪物造成更多傷害。2級：+ 攻擊時凍結敵人",
+  "effect.iafel.cold_resistance": "抗火",
+  "effect.iafel.poison_resistance": "毒抗性",
+  "effect.iafel.lightning_strike": "雷霆之力",
+  "effect.iafel.dragons_might": "龍之力",
+  "effect.iafel.cold_resistance.description": "免疫冰與火之歌中的一切凍結效果——包括“冰霜附加”、冰系武器以及冰龍",
+  "effect.iafel.dragons_might.description": "攻擊時點燃並減速敵人，且有40%機率額外召喚雷擊",
+  "effect.iafel.center_of_weakness.description": "在 4 格半徑內給予敵對實體 2 級虛弱效果，在 10 格半徑內給予 1 級效果。"
+}

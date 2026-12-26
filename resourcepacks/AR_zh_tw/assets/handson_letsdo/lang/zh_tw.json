@@ -1,0 +1,17 @@
+{
+  "handson_letsdo.book.tab.knife": "刀子落下",
+  "handson_letsdo.book.minutes": "%s 分",
+  "handson_letsdo.book.tab.all": "所有配方",
+  "handson_letsdo.book.tab.dishes": "菜餚",
+  "handson_letsdo.book.tab.recent": "最近製作",
+  "handson_letsdo.book.only_ready": "顯示你能製作的",
+  "handson_letsdo.book.showing_all": "顯示全部",
+  "handson_letsdo.barrel.seconds": "%2$s 秒後 %1$s",
+  "handson_letsdo.barrel.minutes": "%2$s 分後 %1$s",
+  "handson_letsdo.pot.cooking": "%2$s 秒後 %1$s",
+  "tag.item.handson_letsdo.poured": "倒出的液體",
+  "tag.item.handson_letsdo.cracked": "敲開的食物",
+  "tag.item.handson_letsdo.dissolves": "溶於湯中的食物",
+  "tag.item.handson_letsdo.strained": "從湯中濾出的食物",
+  "tag.item.handson_letsdo.grains": "穀物"
+}

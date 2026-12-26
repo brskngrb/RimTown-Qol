@@ -1,0 +1,12 @@
+{
+  "name": "耐力系統",
+  "icon": "minecraft:golden_apple",
+  "category": "parcool:category_about",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "  本模組為遊戲新增了一種耐力機制。$(br2)  當你做出跑酷動作時耐力會被消耗。耐力耗盡時將會受到懲罰：$(list)無法奔跑$(list)無法做出跑酷動作$(br2)  所以請注意合理分配耐力。"
+    }
+  ]
+}

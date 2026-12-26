@@ -1,0 +1,20 @@
+{
+  "name": "太陽能板",
+  "icon": "ad_astra:solar_panel",
+  "sortnum": 1,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "太陽能板",
+      "item": "ad_astra:solar_panel",
+      "text": "太陽能電池板是燃煤發電機的升級版，每tick產生更多的電能的同時也能自給自足。它的發電量取決於地球與太陽的距離以及是否有霧。因此，將太陽能電池板放置在靠近太陽的位置更有效。太陽能電池板在衛星軌道上也會產生更多的能量，因為沒有大氣層阻擋光線。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "太陽能板",
+      "text": "你可以在太陽能板的GUI中檢視目前的太陽能板的電能產出。",
+      "recipe": "ad_astra:solar_panel"
+    }
+  ]
+}

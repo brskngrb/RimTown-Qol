@@ -1,0 +1,24 @@
+{
+  "name": "獄髓太空服",
+  "icon": "ad_astra:netherite_space_helmet",
+  "sortnum": 7,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "獄髓太空服",
+      "item": "ad_astra:netherite_space_helmet",
+      "text": "獄髓太空服是一套耐熱、防火、高抗性的，能夠讓你在金星和水星的惡劣環境中生存的太空服。在你前往這些星球之前，你必須製作獄髓太空服，否則你會被燃燒至死。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:netherite_space_helmet",
+      "recipe2": "ad_astra:netherite_space_suit"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:netherite_space_pants",
+      "recipe2": "ad_astra:netherite_space_boots"
+    }
+  ]
+}

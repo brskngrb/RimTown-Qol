@@ -1,0 +1,14 @@
+{
+  "block.powah.deepslate_uraninite_ore": "深層普通晶質鈾礦石",
+  "block.powah.deepslate_uraninite_ore_dense": "深層緻密晶質鈾礦石",
+  "block.powah.deepslate_uraninite_ore_poor": "深層貧瘠晶質鈾礦石",
+  "gui.powah.jei.category.reactor.fuels": "反應堆燃料",
+  "tag.item.c.blue_ices": "藍冰",
+  "tag.item.c.dry_ices": "乾冰",
+  "tag.item.c.ices": "任意冰",
+  "tag.item.c.packed_ices": "浮冰",
+  "tag.item.c.raw_uraninite_ores": "粗晶質鈾礦",
+  "tag.item.c.regular_ices": "冰",
+  "tag.item.c.uraninite_blocks": "晶質鈾塊",
+  "tag.item.c.uraninite_ores": "晶質鈾礦石"
+}

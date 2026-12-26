@@ -1,0 +1,32 @@
+{
+  "name": "電纜",
+  "icon": "ad_astra:desh_cable",
+  "sortnum": 4,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "電纜",
+      "item": "ad_astra:desh_cable",
+      "text": "線纜是進行長距離電能傳輸的首選工具。一共有兩種電纜可供選擇：鋼電纜和戴斯電纜——相比於鋼電纜，戴斯電纜有著更高的傳輸速率。手持扳手右擊電纜可以調整延伸方向，並與網路中的節點斷開連接。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:steel_cable",
+      "recipe2": "ad_astra:desh_cable"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:wrench"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "電纜管道",
+      "text": "電纜並不是完整方塊。因此，它們不會密封結構，使得氧氣分配器和重力規正器無法起作用。電纜管道則時完整方塊，其工作原理與電纜完全相同，同時還能防止洩漏。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:cable_duct"
+    }
+  ]
+}

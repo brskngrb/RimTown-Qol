@@ -1,0 +1,18 @@
+{
+  "name": "收音機",
+  "icon": "ad_astra:radio",
+  "sortnum": 7,
+  "category": "ad_astra:the_first_launch",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "收音機",
+      "item": "ad_astra:radio",
+      "text": "在發射之前，為什麼不聽幾首歌呢？收音機是一個可以播放真正的網際網路流媒體廣播電台的方塊！你可以收聽多種流派的幾個電台。此外，附近的任何人都會聽到同一個電台。最終，你將能夠使用收音機來製作具有內建收音機的漫遊車，可以四處行駛並欣賞音樂。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:radio"
+    }
+  ]
+}

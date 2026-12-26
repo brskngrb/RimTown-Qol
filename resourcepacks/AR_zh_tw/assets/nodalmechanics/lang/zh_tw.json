@@ -1,0 +1,11 @@
+{
+  "itemGroup.nodalmechanics.main": "節點學",
+  "item.nodalmechanics.node_matrix.attuned": "節點基體(已調變)",
+  "item.nodalmechanics.node_matrix.unattuned": "節點基體(未調變)",
+  "tooltip.nodalmechanics.matrix.attuned": "微弱的響聲...",
+  "tooltip.nodalmechanics.matrix.unattuned": "空",
+  "tc.research_name.nodalmechanics:NODECATALYZATION": "節點催生",
+  "tc.research_text.nodalmechanics:NODECATALYZATION": "無中...生有",
+  "nodalmechanics.nodecatalyzation.research": "將你關於節點和要素罐子的學識付之一用,你成功的發明出了一種催生出新節點的方法.<BR><BR>組合一些要素源質來調變節點基體就能獲得一個節點的種子,之後給其注入大量的要素就能激發它的生成.",
+  "nodalmechanics.nodecatalyzation.rules": "在奧術工作台上使用節點基體和裝有要素源質的載體進行調變。支援的要素、用量、魔力消耗及再次調變規則由目前配方決定。<BR><BR>將已調變基體放入注魔祭壇，所需材料、源質費用和節點容量見配方預覽。節點型別與修飾在成功完成時按目前權重隨機生成，預覽展示確定的樣例。<BR><BR>在 JEI 中對基體按 R 檢視對應調變配方，按 U 檢視它的注魔用途。"
+}

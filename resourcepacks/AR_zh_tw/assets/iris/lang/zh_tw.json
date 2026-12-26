@@ -1,0 +1,8 @@
+{
+  "iris.shaders.debug.restartNoDebug": "已啟用光影除錯；NeoForge 不支援 OpenGL 除錯。",
+  "iris.load.failure.shader": "光影包載入失敗！請向光影開發者回報此錯誤。 ",
+  "iris.load.failure.generic": "Iris 嘗試載入光影時發生問題；請向 Iris 開發者回報。 ",
+  "iris.keybind.wireframe": "線框（僅限單人遊戲）",
+  "options.iris.colorSpace": "色彩空間",
+  "options.iris.colorSpace.sodium_tooltip": "畫面要轉換成的色彩空間。會在光影包之上運作。不確定時請使用 SRGB。"
+}

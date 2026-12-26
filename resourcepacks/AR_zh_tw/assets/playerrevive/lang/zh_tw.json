@@ -1,0 +1,8 @@
+{
+  "playerrevive.gui.give_up.hold": "等待救援，或按住「%s」%s 秒以放棄",
+  "playerrevive.gui.self_revive.hold": "使用 %s 個「%s」來救活自己",
+  "playerrevive.revive.other_team": "你們不在同一隊。",
+  "playerrevive.chat.no_commands": "瀕死流血時無法使用指令",
+  "config.playerrevive.bleeding.bleedingMessageTrackingOnly.comment": "只有在傷者顯示距離內的玩家會收到流血訊息。",
+  "argument.entity.options.bleeding.description": "依實體是否正在流血進行篩選"
+}

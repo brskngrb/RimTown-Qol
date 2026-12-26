@@ -1,0 +1,18 @@
+{
+  "name": "金星與水星",
+  "icon": "ad_astra:textures/environment/venus.png",
+  "sortnum": 8,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "耐熱金屬",
+      "item": "ad_astra:calorite_ingot",
+      "text": "一旦你準備好一整套的獄髓太空服和一枚三級火箭後，你便可以再度起航——這次目標是金星和水星。請注意，如果你在沒有獄髓太空服或抗火效果的情況下進入這些行星，你會死得很快。您需要尋找的下一種材料是耐熱金屬。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "在金星和水星的極端自然環境中，你需要尋找一種新的材料——耐熱金屬。使用耐熱金屬製造的火箭可以載著你前往另一個恆星系..."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "curios.tooltip.inactive": "未啟用的欄位",
+  "gui.curios.toggle.cosmetics": "切換外觀飾品",
+  "gui.curios.page": "第 %d / %d 頁",
+  "curios.networking.failed": "Curios 網路連線失敗"
+}

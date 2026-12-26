@@ -1,0 +1,18 @@
+{
+  "name": "旗幟",
+  "icon": "ad_astra:blue_flag",
+  "sortnum": 1,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "旗幟",
+      "item": "ad_astra:lime_flag",
+      "text": "旗幟是裝飾方塊，有16種顏色可供選擇。預設情況下，放置時，它們將顯示標誌所有者的面孔。它們可以設定為透過右鍵點擊並在GUI中輸入的URL自訂影像。這會在旗幟上顯示網際網路影像。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:black_flag"
+    }
+  ]
+}

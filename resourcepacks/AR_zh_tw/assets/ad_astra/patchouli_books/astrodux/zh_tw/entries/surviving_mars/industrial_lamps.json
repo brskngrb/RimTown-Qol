@@ -1,0 +1,19 @@
+{
+  "name": "工業台燈",
+  "icon": "ad_astra:lime_industrial_lamp",
+  "sortnum": 2,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "工業台燈",
+      "item": "ad_astra:small_blue_industrial_lamp",
+      "text": "工業燈有所有16種顏色可供選擇，有小和大兩個尺寸。預設情況下，工業台燈都只會發出正常的白光;但是，如果你有$(l:https://modrinth.com/mod/shimmer)Shimmer$(/l)模組，則每盞燈都會發出各自的顏色。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:magenta_industrial_lamp",
+      "recipe2": "ad_astra:small_red_industrial_lamp"
+    }
+  ]
+}

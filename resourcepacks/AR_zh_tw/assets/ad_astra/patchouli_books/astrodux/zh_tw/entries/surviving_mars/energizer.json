@@ -1,0 +1,18 @@
+{
+  "name": "充能器",
+  "icon": "ad_astra:energizer",
+  "sortnum": 5,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "充能器",
+      "item": "ad_astra:energizer",
+      "text": "充能器可以儲存大量電能、為附近的機器供電或為物品充電。手持需要充電的物品，右擊充能器即可為其充電。能源站最多能夠儲存2M單位能量, 足夠支援附近的機器工作很長時間。被破壞時，能源站會保留其中的能量。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:energizer"
+    }
+  ]
+}

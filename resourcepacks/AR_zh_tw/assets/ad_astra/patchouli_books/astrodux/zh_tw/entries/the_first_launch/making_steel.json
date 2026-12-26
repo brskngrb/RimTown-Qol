@@ -1,0 +1,24 @@
+{
+  "name": "煉鋼",
+  "icon": "ad_astra:etrionic_blast_furnace",
+  "sortnum": 2,
+  "category": "ad_astra:the_first_launch",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "電力高爐",
+      "item": "ad_astra:etrionic_blast_furnace",
+      "text": "電力高爐是高爐的升級版。它有兩種模式：冶煉與合鑄。冶煉的原理類似於高爐，但有4個輸入槽，效率是高爐的4倍。合鑄可以融合材料製成合金。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:etrionic_blast_furnace"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "鋼",
+      "item": "ad_astra:steel_ingot",
+      "text": "鋼是在電力高爐中用鐵和煤融合製成的。每個鐵錠和煤可以產生1個鋼錠。鋼對於大多數配方來說是必不可少的，也是第一枚火箭的主要材料。"
+    }
+  ]
+}

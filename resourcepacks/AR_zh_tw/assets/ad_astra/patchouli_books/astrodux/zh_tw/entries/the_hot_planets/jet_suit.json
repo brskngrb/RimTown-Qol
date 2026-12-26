@@ -1,0 +1,28 @@
+{
+  "name": "噴氣式太空服",
+  "icon": "ad_astra:jet_suit_helmet",
+  "sortnum": 0,
+  "category": "ad_astra:the_hot_planets",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "噴氣式太空服",
+      "item": "ad_astra:jet_suit_helmet",
+      "text": "噴氣式太空服相比於合金太空衣，有更高的護甲值，額外的氧氣儲量，而且——它擁有的噴氣背包可以讓你在空中飛行。一套噴氣式太空服很貴重，但它的高速飛行能力一定會讓你覺得物有所值。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "按下不同的按鍵可以觸發不同的飛航模式：按下$(k:jump)，在穩壓模式下漫步，或同時按下$(k:jump)和$(k:sprint)以在增壓模式下衝刺。穩壓模式會將你從原地緩速抬升，而增壓模式的效果則類似在裝備鞘翅的同時被煙火推進。噴氣式太空服需要能量才能夠執行，手持它右擊能源站即可為它充電。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:jet_suit_helmet",
+      "recipe2": "ad_astra:jet_suit"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:jet_suit_pants",
+      "recipe2": "ad_astra:jet_suit_boots"
+    }
+  ]
+}

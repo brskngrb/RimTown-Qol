@@ -1,0 +1,19 @@
+{
+  "name": "火星",
+  "icon": "ad_astra:textures/environment/mars.png",
+  "sortnum": 6,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "火星",
+      "text": "在你踏足了這顆灰色星球、用戴斯製作了各式各樣的機器後，或許還想走得更遠。天空中那顆緋紅色星球將會是你星際之旅的下一站。前往火星需要一枚二級火箭，它的製造工藝與一級火箭相同，不過你需要使用戴斯材料替代鋼製品。構造出各種部件並在NASA工作台中組裝你的火箭，注滿燃油，去火星吧！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "紫金",
+      "item": "ad_astra:ostrum_ingot",
+      "text": "紫金是火星上獨有的材料，可以用來製造更加強力的太空裝備、更多卓越的機器和能夠承受極端高溫的火箭，允許你前往極熱的星球。"
+    }
+  ]
+}

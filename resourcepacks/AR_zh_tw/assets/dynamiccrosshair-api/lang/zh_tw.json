@@ -1,0 +1,18 @@
+{
+  "tag.item.dynamiccrosshair.blocks": "方塊",
+  "tag.item.dynamiccrosshair.shields": "盾牌",
+  "tag.item.dynamiccrosshair.tools": "工具",
+  "tag.block.dynamiccrosshair.always_interactable": "一律可互動",
+  "tag.block.dynamiccrosshair.always_interactable_in_creative_mode": "創造模式下一律可互動",
+  "tag.block.dynamiccrosshair.interactable": "可互動",
+  "tag.entity_type.dynamiccrosshair.always_interactable": "一律可互動",
+  "tag.entity_type.dynamiccrosshair.interactable": "可互動",
+  "tag.item.dynamiccrosshair.always_usable": "一律可使用",
+  "tag.item.dynamiccrosshair.always_usable_on_block": "對方塊一律可使用",
+  "tag.item.dynamiccrosshair.always_usable_on_entity": "對實體一律可使用",
+  "tag.item.dynamiccrosshair.always_usable_on_miss": "未命中時一律可使用",
+  "tag.item.dynamiccrosshair.melee_weapons": "近戰武器",
+  "tag.item.dynamiccrosshair.ranged_weapons": "遠程武器",
+  "tag.item.dynamiccrosshair.throwables": "投擲物",
+  "tag.item.dynamiccrosshair.usable": "可使用"
+}

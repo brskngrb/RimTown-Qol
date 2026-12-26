@@ -1,0 +1,19 @@
+{
+  "name": "Ti-69",
+  "icon": "ad_astra:ti_69",
+  "sortnum": 4,
+  "category": "ad_astra:the_moon",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "Ti-69",
+      "item": "ad_astra:ti_69",
+      "text": "Ti-69是一種移動裝置，可以顯示局部的氧氣、溫度和重力資訊。用來檢查該區域是否安全。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Ti-69 配方",
+      "recipe": "ad_astra:ti_69"
+    }
+  ]
+}

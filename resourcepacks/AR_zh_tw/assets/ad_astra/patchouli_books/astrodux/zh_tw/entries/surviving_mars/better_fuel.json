@@ -1,0 +1,28 @@
+{
+  "name": "高效燃料",
+  "icon": "ad_astra:cryo_freezer",
+  "sortnum": 6,
+  "category": "ad_astra:surviving_mars",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "凜冰凍結裝置",
+      "item": "ad_astra:cryo_freezer",
+      "text": "要生產傳統燃油，你需要在茫茫大海上尋找原油湧泉，再進行繁複的加工處理...而凜冰凍結裝置允許你製造出一種更高效的燃料——凜冰燃料。相比於傳統精煉燃油的三桶才可以發射一枚火箭，凜冰燃料只需一桶。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "生產凜冰燃料的第一步是前往那些寒冷星球的地表之下，尋找寒冰碎片礦石。將一塊寒冰碎片投入凜冰凍結裝置中，可以轉換出25 mB的凜冰燃料；冰、浮冰和藍冰也可以作為備用材料生產燃料。在右側放入空桶即可取出凜冰燃料。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:cryo_freezer"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "凜冰燃料",
+      "item": "ad_astra:cryo_fuel_bucket",
+      "text": "凜冰燃料的效能非凡，也暗示著它的危險性。它像岩漿一樣，會對陷入其中的實體造成傷害；它的溫度很低，但卻能存放在地獄而不用擔心被蒸發殆盡；它還是一個永恆的冷凍源，能夠源源不斷地將一旁的水凍成冰塊。"
+    }
+  ]
+}

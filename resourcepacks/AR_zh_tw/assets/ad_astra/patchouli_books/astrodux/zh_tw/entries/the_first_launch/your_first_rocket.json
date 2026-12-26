@@ -1,0 +1,42 @@
+{
+  "name": "第一枚火箭",
+  "icon": "ad_astra:nasa_workbench",
+  "sortnum": 3,
+  "category": "ad_astra:the_first_launch",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "title": "NASA工作台",
+      "item": "ad_astra:nasa_workbench",
+      "text": "想要製造火箭，首先要造出各種部件：頭錐、板材、尾鰭、燃料儲罐和火箭引擎。隨後，你就可以在專門為火箭製造而設計的一種工作台——NASA工作台中組裝出一枚貨真價實的火箭了。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "NASA工作台",
+      "recipe": "ad_astra:nasa_workbench"
+    },
+    {
+      "type": "multiblock",
+      "multiblock": {
+        "pattern": [
+          [
+            "   ",
+            " 0 ",
+            "   "
+          ]
+        ],
+        "mapping": {
+          "0": "ad_astra:launch_pad"
+        },
+        "symmetrical": true
+      },
+      "text": "想要發射你的火箭，你需要一塊發射台。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "NASA工作台",
+      "recipe": "ad_astra:launch_pad",
+      "text": "發射台建成後，將火箭放在中心。如果你願意，你可以為發射台的任何部分充能，以便在加油後自動發射火箭。"
+    }
+  ]
+}

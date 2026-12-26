@@ -1,0 +1,34 @@
+{
+  "name": "氧氣",
+  "icon": "ad_astra:gas_tank",
+  "sortnum": 5,
+  "category": "ad_astra:the_first_launch",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "現在，你終於有能力發射火箭了...等等，我們是不是忘了什麼？不帶些氧氣就飛向月球簡直是自尋死路。想要在月球中生存，你需要準備一套太空服和一些氧氣。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:space_helmet",
+      "recipe2": "ad_astra:space_suit"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ad_astra:space_pants",
+      "recipe2": "ad_astra:space_boots"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "氧氣",
+      "item": "ad_astra:oxygen_bucket",
+      "text": "目前的科技水平只允許你從水中獲取氧氣。要將水電解獲得氧氣並裝載到儲罐中，你需要一台氧氣裝載機。將水桶從左側放入，通上電，氧氣就會不斷地被提取...重複多次，直到獲得足夠的氧氣。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "氧氣裝載機",
+      "recipe": "ad_astra:oxygen_loader",
+      "text": "你可以將氧氣裝進鐵桶和流體儲罐中，或是充入太空服裡。這樣，我們距離火箭發射就只有一步之遙了！"
+    }
+  ]
+}
