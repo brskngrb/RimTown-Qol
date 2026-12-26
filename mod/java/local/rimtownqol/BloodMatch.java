@@ -3,6 +3,7 @@ package local.rimtownqol;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -60,21 +61,22 @@ public final class BloodMatch {
     private static final class Space {
         final Matrix4f inverse;
         final Vector3f middle = new Vector3f(), a = new Vector3f(), b = new Vector3f(), c = new Vector3f(), d = new Vector3f();
+        /** The look they were last worked out for. */
         int middleOf, cornersOf;
 
         Space(Matrix4f inverse) { this.inverse = inverse; }
 
-        Vector3f middle(int face, float x, float y, float z) {
-            if (middleOf != face) {
-                middleOf = face;
+        Vector3f middle(int look, float x, float y, float z) {
+            if (middleOf != look) {
+                middleOf = look;
                 inverse.transformPosition(x, y, z, middle).mul(16);
             }
             return middle;
         }
 
-        void corners(int face, float[] quad) {
-            if (cornersOf == face) return;
-            cornersOf = face;
+        void corners(int look, float[] quad) {
+            if (cornersOf == look) return;
+            cornersOf = look;
             inverse.transformPosition(quad[0], quad[1], quad[2], a).mul(16);
             inverse.transformPosition(quad[3], quad[4], quad[5], b).mul(16);
             inverse.transformPosition(quad[6], quad[7], quad[8], c).mul(16);
@@ -89,7 +91,6 @@ public final class BloodMatch {
         final float[] ends;
         final boolean[] painted = new boolean[6];
         final String key;
-        boolean bloody;
         /** Which sides are painted, as one number. */
         long blood;
         /** Whatever is outside of these, where the model is drawn, is out of reach. */
@@ -105,7 +106,6 @@ public final class BloodMatch {
             ends = (float[]) DRAWN.invokeExact(box);
             key = (String) KEY.invokeExact(box);
             for (Direction side : SIDES) if (painted[side.ordinal()] = (boolean) PAINTED.invokeExact(skin, 0, key, side)) blood |= 1L << side.ordinal();
-            bloody = blood != 0;
             Matrix4f out = inverse.invert(new Matrix4f());
             float more = far + SLACK;
             for (int i = 0; i < 8; i++) {
@@ -138,11 +138,53 @@ public final class BloodMatch {
         }
     }
 
+    /** The boxes of one fitting that a layer can lie on. A model has many layers, and most of them ask for the same ones. */
+    private static final class Boxes {
+        private static WeakReference<Object> latest = new WeakReference<>(null);
+        private static final List<Boxes> OF_LATEST = new ArrayList<>();
+        final Box[] all, bloody;
+        private final int arm, limb;
+        private final float far;
+
+        private Boxes(Object fitting, List<?> from, int arm, int limb, float far) throws Throwable {
+            this.arm = arm;
+            this.limb = limb;
+            this.far = far;
+            Object skin = (Object) SKIN.invokeExact(fitting);
+            List<Box> out = new ArrayList<>();
+            List<Space> spaces = new ArrayList<>();
+            if (skin != null) for (Object box : from) {
+                if ((arm < 0 || (int) ARM.invokeExact(box) == arm) && (limb < 0 || (int) LIMB.invokeExact(box) == limb)) out.add(new Box(box, skin, spaces, far));
+            }
+            all = out.toArray(Box[]::new);
+            bloody = out.stream().filter(box -> box.blood != 0).toArray(Box[]::new);
+        }
+
+        static Boxes of(Object fitting, List<?> from, int arm, int limb, float far) throws Throwable {
+            if (latest.get() != fitting) {
+                OF_LATEST.clear();
+                latest = new WeakReference<>(fitting);
+            }
+            for (Boxes known : OF_LATEST) if (known.arm == arm && known.limb == limb && known.far == far) return known;
+            Boxes made = new Boxes(fitting, from, arm, limb, far);
+            OF_LATEST.add(made);
+            return made;
+        }
+
+        int indexOf(Object box) {
+            for (int i = 0; i < all.length; i++) if (all[i].box == box) return i;
+            return -1;
+        }
+    }
+
+    /** Counts the faces looked at, over all layers, as they share their boxes. Never 0, which stands for none in {@link Space}. */
+    private static int looks;
+
     private final Vector3f edge = new Vector3f(), normal = new Vector3f();
     private final float[] middle = new float[3], gap = new float[3], past = new float[3];
     private final List<Object> found = new ArrayList<>(2);
     private Object fitted;
-    private Box[] boxes = {};
+    private Boxes boxes;
     private int face;
     private Memory memory;
 
@@ -202,10 +244,10 @@ public final class BloodMatch {
         try {
             Object fitting = (Object) FITTING.invokeExact(body);
             if (fitting != fitted) {
-                boxes = boxes(fitting, all, arm, limb, far);
+                boxes = Boxes.of(fitting, all, arm, limb, far);
                 fitted = fitting;
                 memory = Memory.of((Object) ENTITY.invokeExact(body), layer);
-                memory.begin(boxes, reach);
+                memory.begin(boxes.all, reach);
                 face = -1;
             }
         } catch (Throwable t) {
@@ -215,12 +257,11 @@ public final class BloodMatch {
         face++;
         if (!memory.knows(face, texture)) {
             search(quad, reach, far);
-            memory.first[face] = memory.second[face] = -1;
-            for (int i = 0; i < boxes.length; i++) if (!found.isEmpty() && boxes[i].box == found.getFirst()) memory.first[face] = (byte) i;
-            for (int i = 0; i < boxes.length; i++) if (found.size() > 1 && boxes[i].box == found.get(1)) memory.second[face] = (byte) i;
+            memory.first[face] = (byte) (found.isEmpty() ? -1 : boxes.indexOf(found.getFirst()));
+            memory.second[face] = (byte) (found.size() < 2 ? -1 : boxes.indexOf(found.get(1)));
         } else if (memory.first[face] >= 0) {
-            found.add(boxes[memory.first[face]].box);
-            if (memory.second[face] >= 0) found.add(boxes[memory.second[face]].box);
+            found.add(boxes.all[memory.first[face]].box);
+            if (memory.second[face] >= 0) found.add(boxes.all[memory.second[face]].box);
         }
         return found;
     }
@@ -228,8 +269,9 @@ public final class BloodMatch {
     private void search(float[] quad, float reach, float far) {
         float x = (quad[0] + quad[3] + quad[6] + quad[9]) * .25F, y = (quad[1] + quad[4] + quad[7] + quad[10]) * .25F, z = (quad[2] + quad[5] + quad[8] + quad[11]) * .25F;
         float bestScore = reach * reach, nearScore = bestScore, enough = bestScore + SLACK;
+        int look = ++looks == 0 ? ++looks : looks;
         boolean any = false;
-        for (Box box : boxes) if (box.bloody && !box.outside(x, y, z) && box.distance(box.space.middle(face, x, y, z), true) <= enough) {
+        for (Box box : boxes.bloody) if (!box.outside(x, y, z) && box.distance(box.space.middle(look, x, y, z), true) <= enough) {
             any = true;
             break;
         }
@@ -238,12 +280,12 @@ public final class BloodMatch {
         float limit = Math.max(.75F, reach);
         Box best = null, near = null;
         int bestSide = 0, nearSide = 0;
-        for (Box box : boxes) {
+        for (Box box : boxes.all) {
             if (box.outside(x, y, z)) continue;
             Space space = box.space;
-            Vector3f m = space.middle(face, x, y, z);
+            Vector3f m = space.middle(look, x, y, z);
             if (box.beyond(m, far) || box.distance(m, false) > Math.max(bestScore, nearScore) + SLACK) continue;
-            space.corners(face, quad);
+            space.corners(look, quad);
             Vector3f a = space.a, b = space.b, c = space.c, d = space.d;
             axis(box.ends, 0, a.x, b.x, c.x, d.x);
             axis(box.ends, 1, a.y, b.y, c.y, d.y);
@@ -271,17 +313,7 @@ public final class BloodMatch {
         }
         if (best == null || !best.painted[bestSide] && !(near != null && nearScore <= .36F && near.painted[nearSide])) return;
         // In their own order, which settles ties.
-        for (Box box : boxes) if (box == best || box == near) found.add(box.box);
-    }
-
-    private static Box[] boxes(Object fitting, List<?> all, int arm, int limb, float far) throws Throwable {
-        Object skin = (Object) SKIN.invokeExact(fitting);
-        List<Box> out = new ArrayList<>();
-        List<Space> spaces = new ArrayList<>();
-        if (skin != null) for (Object box : all) {
-            if ((arm < 0 || (int) ARM.invokeExact(box) == arm) && (limb < 0 || (int) LIMB.invokeExact(box) == limb)) out.add(new Box(box, skin, spaces, far));
-        }
-        return out.toArray(Box[]::new);
+        for (Box box : boxes.all) if (box == best || box == near) found.add(box.box);
     }
 
     private void axis(float[] ends, int axis, float a, float b, float c, float d) {

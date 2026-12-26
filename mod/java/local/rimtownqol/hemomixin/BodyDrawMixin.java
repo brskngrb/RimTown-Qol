@@ -3,6 +3,7 @@ package local.rimtownqol.hemomixin;
 import breenihilation.hemodynamics.client.body.BloodBodyDraw;
 import breenihilation.hemodynamics.client.render.BloodSolidTexels;
 import local.rimtownqol.hemo.HemoYsm;
+import local.rimtownqol.hemo.LayerNames;
 import net.minecraft.client.renderer.RenderType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BodyDrawMixin {
     @Unique
     private static boolean rimtownqol$isBody(RenderType layer, HemoYsm.Drawing drawing) {
-        String name = layer.toString();
+        String name = LayerNames.of(layer);
         // YSM's own layer does not name its texture, which is why Hemodynamics skips it.
         return name.startsWith("entity_translucent_ysm")
                 || name.contains("entity_cutout_no_cull") && (name.contains("[" + drawing.texture + "]") || name.contains("[" + drawing.worn() + "]"));
