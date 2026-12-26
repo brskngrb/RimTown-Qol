@@ -65,7 +65,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 
 不改顯示設定，只省掉其他模組重複做的工作：
 
-- **每格畫面或每 tick 的重複查詢**：SuperbWarfare、Better Combat、Relics、The Aether、Particle Rain 等模組。
+- **每格畫面或每 tick 的重複查詢**：SuperbWarfare、Better Combat、Relics、The Aether、Particle Rain、Curios、Artifacts、Client Tweaks、Time Vortex、Xaero 小地圖雷達等模組。
 - **繪製**：合併快捷列物品邊框（Item Borders）與 TaCZ 工作台的繪製；減少 Xaero 世界地圖更新時的等待；Continuity 只處理真的會發光的模型。
 - **模擬**：Chromeware 收起的鋼絲不再跑完整的繩索模擬。
 - **VRAM**：搭配 ImmediatelyFast 時，少用的字型先用小張字型圖，裝滿才換大張。全螢幕特效 30 秒沒用到就釋放暫存畫布，需要時立刻重建。
