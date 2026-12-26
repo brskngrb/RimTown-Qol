@@ -2,15 +2,19 @@ package local.rimtownqol;
 
 import dev.tc4port.thaumcraft.api.aspect.AspectId;
 import dev.tc4port.thaumcraft.api.aspect.BuiltinAspects;
+import dev.tc4port.thaumcraft.api.wand.WandCapabilities;
 import dev.tc4port.thaumcraft.api.wand.WandPartApi;
 import dev.tc4port.thaumcraft.api.wand.WandRodSpec;
+import dev.tc4port.thaumcraft.api.wand.WandTool;
 import dev.tc4port.thaumcraft.aspect.AspectCatalog;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -21,7 +25,8 @@ public final class WandParts {
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
             if (!Feature.WAND_PARTS.on() || Minecraft.getInstance().level == null) return; // the values come with the world
             List<Component> lines = lines(e.getItemStack());
-            if (!lines.isEmpty()) e.getToolTip().addAll(Math.min(1, e.getToolTip().size()), lines);
+            // a bracelet tells its capacity itself, right below its name
+            if (!lines.isEmpty()) e.getToolTip().addAll(Math.min(bracelet(e.getItemStack()) ? 2 : 1, e.getToolTip().size()), lines);
         });
     }
 
@@ -45,7 +50,15 @@ public final class WandParts {
             }
             lines.add(line.append(Component.literal(": ").withStyle(ChatFormatting.GRAY)).append(cost(cap.specialCostModifier())));
         });
+        WandTool tool = bracelet(stack) ? stack.getCapability(WandCapabilities.TOOL) : null;
+        if (tool != null) WandPartApi.rod(tool.specification().rod()).ifPresent(rod -> effects(rod, lines));
         return lines;
+    }
+
+    /** Thaumic Bases' bracelets are wands that cannot be taken apart, so their rod is never seen by itself. */
+    private static boolean bracelet(ItemStack stack) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("thaumicbases") && id.getPath().endsWith("_casting_bracelet");
     }
 
     /** What a wand with this rod does by itself, which is otherwise only told in the Thaumonomicon. */

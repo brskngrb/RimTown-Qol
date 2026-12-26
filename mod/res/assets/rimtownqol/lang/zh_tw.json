@@ -88,7 +88,7 @@
   "rimtownqol.config.deconstructionOdds": "解構機率提示",
   "rimtownqol.config.deconstructionOdds.tooltip": "在物品提示顯示解構所得的初始元素與機率。",
   "rimtownqol.config.wandParts": "法杖組件數值",
-  "rimtownqol.config.wandParts.tooltip": "在提示顯示杖芯容量、特殊效果與杖端減免。",
+  "rimtownqol.config.wandParts.tooltip": "在提示顯示杖芯容量、杖芯與手鐲的特殊效果、杖端減免。",
   "rimtownqol.config.scanStatus": "背包掃描狀態",
   "rimtownqol.config.scanStatus.tooltip": "Salis Arcana：顯示已掃描、沒有要素或缺少的要素。",
   "rimtownqol.config.visInLootJournal": "Loot Journal 顯示 Vis",

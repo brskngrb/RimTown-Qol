@@ -88,7 +88,7 @@
   "rimtownqol.config.deconstructionOdds": "Deconstruction odds",
   "rimtownqol.config.deconstructionOdds.tooltip": "Primal aspects and odds in item tooltips.",
   "rimtownqol.config.wandParts": "Wand part values",
-  "rimtownqol.config.wandParts.tooltip": "Capacity, special effects and vis discount in tooltips.",
+  "rimtownqol.config.wandParts.tooltip": "Capacity, vis discount and special effects in tooltips, also of bracelets.",
   "rimtownqol.config.scanStatus": "Inventory scan status",
   "rimtownqol.config.scanStatus.tooltip": "Salis Arcana: tells whether an item is scanned or what is missing.",
   "rimtownqol.config.visInLootJournal": "Vis in Loot Journal",
