@@ -53,13 +53,15 @@ public enum Feature {
     CATS(Section.OTHER_MODS, "catOutlines", true, "laowu", "CatIndicatorsMixin,CreateLoadedMixin"),
     XAERO(Section.OTHER_MODS, "xaeroUploads", true, "xaeroworldmap", "MapUploadMixin"),
     ITEM_BORDERS(Section.OTHER_MODS, "itemBorders", true, "itemborders", "HotbarBordersMixin,ItemBordersMixin"),
+    BOTTLED_MIMICS(Section.OTHER_MODS, "bottledMimics", true, "chromeware,mobbottle", "BottledMimicMixin"),
     MONOWIRES(Section.OTHER_MODS, "monowires", true, "chromeware", "IdleWireMixin"),
     RAIN(Section.OTHER_MODS, "particleRain", true, "particlerain", "RainBiomeMixin"),
     MILLENAIRE(Section.OTHER_MODS, "millenaireFile", true, "millenaire", "CatalogJobMixin"),
     CONTINUITY(Section.OTHER_MODS, "continuityModels", true, "continuity", "ContinuityWrapMixin,ContinuityGlowListMixin"),
     LEAVE_CRASH(Section.OTHER_MODS, "leavingCrash", true, "seamless_loading_screen", "LeaveShotMixin"),
     SMALL_FONTS(Section.OTHER_MODS, "smallFonts", true, "immediatelyfast", "FontPagesMixin"),
-    BLOOD_FITTING(Section.OTHER_MODS, "bloodFitting", true, "hemodynamics", "BloodBoxMixin,BloodOverhangMixin"),
+    BLOOD_FITTING(Section.OTHER_MODS, "bloodFitting", true, "hemodynamics", "BloodMatchMixin"),
+    BLOOD_STAINS(Section.OTHER_MODS, "bloodStains", true, "hemodynamics", "BloodStainMixin,BloodSpaceMixin,BloodStainsMixin"),
     IDLE_CANVASES(Section.OTHER_MODS, "idleCanvases", true, "", "EffectCanvasMixin,EffectPassMixin"),
     UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 

@@ -152,12 +152,15 @@ public final class PlusScreen extends AbstractContainerScreen<ResearchTableMenu>
         if (researched(DUPLICATE)) table(graphics, 207, 6, copyReady(note) ? 26 : 1, 220, 24, 24);
 
         PlayerKnowledgeData pools = pools();
-        for (int i = 0; i < aspects.size(); i++) {
-            Rect r = layout.aspect(i, scroll);
-            if (r == null) continue;
-            AspectId id = aspects.get(i);
-            ResearchTableRendering.drawAspect(graphics, id, r.x(), r.y(), total(id) <= 0 ? 0.33F : 1, pools.aspectPool(id), menu.bonusAmount(id));
-        }
+        // Each number is five strings, sent to the graphics card one by one unless they are collected first.
+        graphics.drawManaged(() -> {
+            for (int i = 0; i < aspects.size(); i++) {
+                Rect r = layout.aspect(i, scroll);
+                if (r == null) continue;
+                AspectId id = aspects.get(i);
+                ResearchTableRendering.drawAspect(graphics, id, r.x(), r.y(), total(id) <= 0 ? 0.33F : 1, pools.aspectPool(id), menu.bonusAmount(id));
+            }
+        });
         scrollbar(graphics, layout.left);
         scrollbar(graphics, layout.right);
 
