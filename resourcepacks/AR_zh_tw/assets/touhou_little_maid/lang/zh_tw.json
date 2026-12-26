@@ -73,5 +73,15 @@
   "ai.touhou_little_maid.chat.site.gpt-sovits.name": "GPT-SoVITS",
   "ai.touhou_little_maid.chat.site.gemini.name": "Gemini",
   "ai.touhou_little_maid.chat.site.grok.name": "Grok",
-  "ai.touhou_little_maid.chat.site.openrouter.name": "Open Router"
+  "ai.touhou_little_maid.chat.site.openrouter.name": "Open Router",
+  "model.touhou_little_maid.ariya_iwanaga.name": "磐永阿梨夜",
+  "model.touhou_little_maid.ariya_iwanaga.desc": "§7恆久的公主",
+  "model.touhou_little_maid.yuiman_asama.name": "維縵·淺間",
+  "model.touhou_little_maid.yuiman_asama.desc": "§7錦上京的命脈",
+  "model.touhou_little_maid.watari_nina.name": "渡里貝子",
+  "model.touhou_little_maid.watari_nina.desc": "§7創造虛構都市之怪",
+  "model.touhou_little_maid.head_of_academycraft.name": "AcademyCraft 作者像",
+  "model.touhou_little_maid.fogg05.name": "Fogg05 作者像",
+  "model.touhou_little_maid.crystalizedsuns_moms_tombstone.name": "Crystalizedsun 母親的墓碑",
+  "model.touhou_little_maid.native_drum.name": "土鼓"
 }

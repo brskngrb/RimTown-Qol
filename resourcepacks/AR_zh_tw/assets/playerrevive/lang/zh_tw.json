@@ -4,5 +4,6 @@
   "playerrevive.revive.other_team": "你們不在同一隊。",
   "playerrevive.chat.no_commands": "瀕死流血時無法使用指令",
   "config.playerrevive.bleeding.bleedingMessageTrackingOnly.comment": "只有在傷者顯示距離內的玩家會收到流血訊息。",
-  "argument.entity.options.bleeding.description": "依實體是否正在流血進行篩選"
+  "argument.entity.options.bleeding.description": "依實體是否正在流血進行篩選",
+  "playerrevive.revive.item": "你需要 %s 個 %s"
 }

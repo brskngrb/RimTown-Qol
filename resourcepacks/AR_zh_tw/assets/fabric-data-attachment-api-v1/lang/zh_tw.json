@@ -1,0 +1,13 @@
+{
+  "fabric-data-attachment-api-v1.unknown-target.attachment-identifier": "附加資料識別碼：%s",
+  "fabric-data-attachment-api-v1.unknown-target.block-entity-position": "方塊實體位置：%s",
+  "fabric-data-attachment-api-v1.unknown-target.chunk-position": "區塊位置：%s",
+  "fabric-data-attachment-api-v1.unknown-target.entity-network-id": "實體網路 ID：%s",
+  "fabric-data-attachment-api-v1.unknown-target.target-type": "目標類型：%s",
+  "fabric-data-attachment-api-v1.unknown-target.target-type.block-entity": "方塊實體",
+  "fabric-data-attachment-api-v1.unknown-target.target-type.chunk": "區塊",
+  "fabric-data-attachment-api-v1.unknown-target.target-type.entity": "實體",
+  "fabric-data-attachment-api-v1.unknown-target.target-type.world": "世界",
+  "fabric-data-attachment-api-v1.unknown-target.title": "收到未知目標的附加資料變更！",
+  "fabric-data-attachment-api-v1.unknown-target.world": "世界：%s"
+}

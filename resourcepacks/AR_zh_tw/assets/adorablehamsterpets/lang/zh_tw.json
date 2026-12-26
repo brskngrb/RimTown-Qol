@@ -741,5 +741,9 @@
   "tooltip.adorablehamsterpets.music_disc_acorn.hint": "刻在死去橡實殼上的一段悠揚笛韻。",
   "adorablehamsterpets.main.forceLayDownOnSprint.desc": "若設為 true，為了保命，肩膀上的倉鼠在你跑步時會做出趴下的動作。若為 false，則保持一般的動畫循環。",
   "adorablehamsterpets.main.forceLayDownOnWalk.desc": "預設為 false。若設為 true，為了不掉下去，肩膀上的倉鼠在你走路時會做出趴下的動作。若設為 false，則保持一般的動畫循環。",
-  "message.adorablehamsterpets.baby_throw_refusal": "倉鼠緊緊地抓的地面，不想被大炮發射出去。也許得等牠長大點？"
+  "message.adorablehamsterpets.baby_throw_refusal": "倉鼠緊緊地抓的地面，不想被大炮發射出去。也許得等牠長大點？",
+  "message.adorablehamsterpets.throw_cooldown": "你的倉鼠需要休息──餵牠，或 %d 秒後再試一次。",
+  "tooltip.adorablehamsterpets.jade.lure_hint": "拿著 §6§l%s§r 對牠§a右鍵§r§7，引誘牠上床。",
+  "tooltip.adorablehamsterpets.jade.repellent_hint": "拿著 §c§l%s§r 對牠§a右鍵§r§7，讓牠不要睡覺。",
+  "tooltip.adorablehamsterpets.jade.unlink_hint": "拿著 §c§l%s§r §a潛行 + 右鍵§r§7，解除綁定。"
 }

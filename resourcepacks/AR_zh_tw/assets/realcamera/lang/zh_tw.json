@@ -6,5 +6,8 @@
   "config.option.xtracr_realcamera.outTick": "禁用狀態退出延遲（單位：tick）",
   "config.tooltip.xtracr_realcamera.bindResultRetentionFrames": "在綁定失敗的數幀內，沿用上個成功的綁定結果",
   "config.tooltip.xtracr_realcamera.displacementSmoothFactor": "相機位移平滑係數，值越大越平滑",
-  "config.tooltip.xtracr_realcamera.rotationSmoothFactor": "相機旋轉平滑係數，值越大越平滑"
+  "config.tooltip.xtracr_realcamera.rotationSmoothFactor": "相機旋轉平滑係數，值越大越平滑",
+  "screen.tooltip.xtracr_realcamera.modelView_disableMode": "藍框內的部分會被停用\n點擊滑鼠左鍵選取，其他鍵取消選取\n%s+左鍵可快速選取滑鼠游標所指的部分",
+  "screen.tooltip.xtracr_realcamera.modelView_selecting": "%s+左鍵可取得滑鼠游標處的 UV 座標\n下方三組 UV 座標由上到下依序為向前向量、向上向量，以及目標平面上綁定點的 UV 座標\n註：%s+滾輪可在模型的不同圖層間切換。手動輸入 UV 座標可以更精確地綁定到目標位置",
+  "screen.tooltip.xtracr_realcamera.modelView_selectionMode": "決定 %s+左鍵快速選取的模式\n（%s+滾輪可在範圍模式下改變選取範圍）"
 }

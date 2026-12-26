@@ -260,5 +260,6 @@
   "waystones.configuration.general.warpPlateCooldownTime.tooltip": "實體必須離開目標傳送板多久（刻），才能再次從同一傳送板傳送。",
   "waystones.configuration.teleports.enableDurability": "啟用耐久度",
   "waystones.configuration.teleports.enableDurability.tooltip": "設為 false 以停用傳送石的耐久度損耗。",
-  "waystones.configuration.blueMap": "BlueMap"
+  "waystones.configuration.blueMap": "BlueMap",
+  "container.waystones.waystone_settings": "編輯%s"
 }

@@ -2885,5 +2885,6 @@
   "jukebox_song.chromeware.stay_at_your_house": "I Really Want To Stay At Your House",
   "item.chromeware.music_disc_stay_at_your_house_vocal": "音樂唱片（人聲）",
   "item.chromeware.music_disc_stay_at_your_house_vocal.desc": "I Really Want To Stay At Your House (Vocal)",
-  "jukebox_song.chromeware.stay_at_your_house_vocal": "I Really Want To Stay At Your House (Vocal)"
+  "jukebox_song.chromeware.stay_at_your_house_vocal": "I Really Want To Stay At Your House (Vocal)",
+  "hud.chromeware.active_implant": "%s：%s 秒"
 }
