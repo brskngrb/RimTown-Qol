@@ -4,7 +4,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 
 | 資料夾 | 內容 |
 |---|---|
-| `mod/` | RimTownQoL 模組原始碼：神祕時代研究桌與魔導手冊縮放、EMI 修正、解構工作台自動領取、效能與 VRAM 改善等 |
+| `mod/` | RimTownQoL 模組原始碼，功能見下方 |
 | `resourcepacks/AR_zh_tw/` | 模組包的繁體中文（台灣）翻譯補完 |
 | `resourcepacks/TBS_small_particles/` | 縮小 Gathering Torches Become Sunlight 的粒子貼圖，節省 VRAM |
 | `resourcepacks/KuvaLich_simple/` | 把 Kuva Lich 的武器、模組圖示與卡片外框改成接近原版的像素風，手持近戰武器改為平面模型 |
@@ -15,6 +15,55 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 
 - 模組：把 `RimTownQoL` 的 jar 放進 `mods/`，只有客戶端需要。
 - 材質包：把 zip 直接放進 `resourcepacks/`，再到遊戲的「資源包」畫面啟用。
+
+## RimTownQoL 做了哪些事
+
+只裝在客戶端，伺服器不用裝。各功能只在對應的模組存在時啟用，沒裝那個模組也不會出錯。
+
+### 神祕時代（Thaumcraft 4R）
+
+- **研究桌**：改成 GTNH 的排列，元素分列左右兩側，中間是研究筆記。滾輪縮放筆記，按 `0` 還原，`Ctrl`＋滾輪縮放整個介面。
+- **研究桌操作**：拖曳元素到六角格寫入，或拖到另一個元素上合成；`Shift`＋點擊自動用成分合成；按住 `Ctrl` 合成一次最多 10 個。
+- **魔導手冊**：依視窗自動調整大小，研究樹可填滿視窗。滾輪縮放書內大小，`Ctrl`＋滾輪縮放介面。
+- **前置研究提示**：研究還鎖著時，列出缺哪些前置研究、可以先從哪裡開始。
+- **注魔風險**：直接顯示數字。
+- **解構工作台**：自動領取附近工作台分解出的要素，不用打開介面。
+- **法杖組件**：杖芯顯示容量，杖端顯示減免。
+- **掃描背包物品**（需 Salis Arcana）：顯示掃描結果，例如已掃描過、沒有要素、還缺哪個要素。
+- **魔導透鏡**：修正部分模組物品只顯示代碼、沒有名稱的問題。
+- **Loot Journal**：法杖與綴飾補充 Vis 時，在畫面角落顯示對應要素。
+
+### EMI 配方
+
+- **頁籤排序**：拖曳配方頁籤調整順序；右鍵移到最後，`Shift`＋右鍵移到最前，`Ctrl`＋右鍵全部還原。
+- **擠成一格的頁面**：修正要素來源、標籤、Chipped 工作台等頁面的物品全疊在一起的問題，改成可捲動的格子。
+- **缺少的材料**：把缺料的紅色標記放到正確的格子上，數量不夠的也會標出來。
+- **注魔附魔**：要素提示不再重複列出同樣的項目。
+
+### 其他介面
+
+- **Relics**：在聖物介面按 `Ctrl`＋滾輪縮放。
+- **Polymorph × Hands-On Vanilla**：配方有多種產物時，切換按鈕直接畫在工作站上，點開選擇產物。
+
+### 效能
+
+不改顯示設定，只省掉其他模組重複做的工作：
+
+- **每格畫面或每 tick 的重複查詢**：SuperbWarfare、Better Combat、Relics、The Aether、Particle Rain 等模組。
+- **繪製**：合併快捷列物品邊框（Item Borders）與 TaCZ 工作台的繪製；減少 Xaero 世界地圖更新時的等待；Continuity 只處理真的會發光的模型。
+- **模擬**：Chromeware 收起的鋼絲不再跑完整的繩索模擬。
+- **VRAM**：搭配 ImmediatelyFast 時，少用的字型先用小張字型圖，裝滿才換大張。
+- **`/rimtownqol vram`**：列出每張貼圖與緩衝佔用多少 VRAM，存到 `logs/rimtownqol-vram.txt`。
+
+### 錯誤修正
+
+- Continuity 與神祕時代機器模型同時使用時的當機。
+- Seamless Loading Screen 離開世界時的當機。
+- 未綁定按鍵造成的 `Invalid key -1` 紀錄洗版。
+
+### 設定
+
+在遊戲的「模組」清單選 RimTownQoL 開啟設定，或修改 `config/rimtownqol-client.toml`：介面倍率、研究桌排列、自動領取等。
 
 ## 編譯
 
