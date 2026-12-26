@@ -59,6 +59,8 @@ public enum Feature {
     CONTINUITY(Section.OTHER_MODS, "continuityModels", true, "continuity", "ContinuityWrapMixin,ContinuityGlowListMixin"),
     LEAVE_CRASH(Section.OTHER_MODS, "leavingCrash", true, "seamless_loading_screen", "LeaveShotMixin"),
     SMALL_FONTS(Section.OTHER_MODS, "smallFonts", true, "immediatelyfast", "FontPagesMixin"),
+    BLOOD_FITTING(Section.OTHER_MODS, "bloodFitting", true, "hemodynamics", "BloodBoxMixin,BloodOverhangMixin"),
+    IDLE_CANVASES(Section.OTHER_MODS, "idleCanvases", true, "", "EffectCanvasMixin,EffectPassMixin"),
     UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 
     /** A page of the settings, and the mod without which there is nothing on it. */

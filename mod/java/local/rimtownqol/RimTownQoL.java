@@ -32,6 +32,7 @@ public final class RimTownQoL {
         if (relics) RelicsScale.register();
         if (ModList.get().isLoaded("emi")) local.rimtownqol.emi.RecipeTabs.start();
         if (Feature.RECIPE_TRAY.on()) HandsOnPolymorph.start();
+        if (Feature.IDLE_CANVASES.on()) IdleCanvases.start();
         if (Feature.VRAM_REPORT.on()) VramReport.start();
         if (ModList.get().isLoaded("yes_steve_model")) local.rimtownqol.ysm.HeldPoses.start(bus);
         if (local.rimtownqol.hemomixin.OnlyWhenNeeded.needed()) local.rimtownqol.hemo.HemoYsm.start();

@@ -11,7 +11,8 @@ import org.spongepowered.asm.service.MixinService;
 /** Leaves out the mixins of features that are switched off. */
 public final class SwitchedOff implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String target, String mixin) {
-        return Feature.applies(mixin) && (!mixin.endsWith(".JustifiedTextMixin") || has(target, "tokenizeLiteral"));
+        return Feature.applies(mixin) && (!mixin.endsWith(".JustifiedTextMixin") || has(target, "tokenizeLiteral"))
+            && (!mixin.endsWith(".BloodOverhangMixin") || has(target, "overhang") && has(target, "beyond"));
     }
 
     /** Relics 0.12.15 breaks Chinese lines itself, in a layout of another shape: there the mixin would only crash. */

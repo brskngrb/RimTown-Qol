@@ -186,6 +186,10 @@
   "rimtownqol.config.leavingCrash.tooltip": "Fixes a crash when leaving a world.\n\nNeeds a game restart.",
   "rimtownqol.config.smallFonts": "Fonts: less VRAM",
   "rimtownqol.config.smallFonts.tooltip": "Rarely used fonts start with a small page.\n\nNeeds a game restart.",
+  "rimtownqol.config.bloodFitting": "Hemodynamics: blood on bodies",
+  "rimtownqol.config.bloodFitting.tooltip": "Measures each face against each body part once. Looks the same.\n\nNeeds a game restart.",
+  "rimtownqol.config.idleCanvases": "Screen effects: less VRAM",
+  "rimtownqol.config.idleCanvases.tooltip": "Gives back the canvases of screen effects unused for 30 seconds and makes them again when needed.\n\nNeeds a game restart.",
   "rimtownqol.config.unboundKeys": "Unbound key messages",
   "rimtownqol.config.unboundKeys.tooltip": "Stops the \"Invalid key -1\" log spam.\n\nNeeds a game restart."
 }

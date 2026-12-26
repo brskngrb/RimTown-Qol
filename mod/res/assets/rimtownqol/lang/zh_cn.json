@@ -186,6 +186,10 @@
   "rimtownqol.config.leavingCrash.tooltip": "修正离开世界时的当机。\n\n需重开游戏。",
   "rimtownqol.config.smallFonts": "字型节省 VRAM",
   "rimtownqol.config.smallFonts.tooltip": "少用的字型先用小张字型图。\n\n需重开游戏。",
+  "rimtownqol.config.bloodFitting": "Hemodynamics 效能：身上血迹",
+  "rimtownqol.config.bloodFitting.tooltip": "每个面对每个身体部位只量一次，画面不变。\n\n需重开游戏。",
+  "rimtownqol.config.idleCanvases": "特效画布节省 VRAM",
+  "rimtownqol.config.idleCanvases.tooltip": "全屏幕特效 30 秒没用到就释放暂存画布，需要时立刻重建。\n\n需重开游戏。",
   "rimtownqol.config.unboundKeys": "未绑定按键洗版",
   "rimtownqol.config.unboundKeys.tooltip": "修正 Invalid key -1 纪录洗版。\n\n需重开游戏。"
 }

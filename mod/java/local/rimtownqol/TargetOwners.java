@@ -11,7 +11,7 @@ public final class TargetOwners {
 
     public static void made(RenderTarget target) {
         OWNERS.put(target, target.getClass().getSimpleName() + " by " + StackWalker.getInstance().walk(frames -> frames.skip(2)
-            .filter(f -> !f.getClassName().endsWith("RenderTarget") && !f.getClassName().endsWith("TextureTarget")).limit(5)
+            .filter(f -> !f.getClassName().endsWith(".PostChain") && !f.getClassName().endsWith("RenderTarget") && !f.getClassName().endsWith("TextureTarget")).limit(5)
             .map(f -> f.getClassName().replaceFirst(".*\\.(?=[^.]+\\.[^.]+$)", "") + "." + f.getMethodName()).collect(Collectors.joining(" < "))));
     }
 

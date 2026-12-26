@@ -62,6 +62,7 @@ public final class HemoYsm {
     }
 
     private static Drawing drawing;
+    private static boolean painting;
 
     private HemoYsm() {}
 
@@ -82,6 +83,11 @@ public final class HemoYsm {
 
     public static Drawing drawing() {
         return drawing;
+    }
+
+    /** Whether blood is being painted for a YSM model right now. */
+    public static boolean painting() {
+        return painting;
     }
 
     public static void fail(String what, Throwable t) {
@@ -143,9 +149,12 @@ public final class HemoYsm {
         try {
             // Places new wounds on the vanilla rest pose and paints them, without drawing the vanilla body.
             PlayerRenderer renderer = vanilla(player);
+            painting = true;
             if (renderer != null) BloodBodyStainClient.prepareUnposed(player, renderer, partialTick);
         } catch (Throwable t) {
             fail("could not paint wounds", t);
+        } finally {
+            painting = false;
         }
     }
 

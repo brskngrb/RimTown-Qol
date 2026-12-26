@@ -56,7 +56,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 - **Kuva Lich 武器姿勢**：每把近戰武器、赤毒布拉瑪與赤毒雙子史度巴各有自己的拿法，走路、蹲下、副手拿東西時都會配合。適用任何 YSM 模型。
 - **Kuva Lich 攻擊動作**：巨劍、錘、鐮刀、長柄、細劍、鋸、野太刀、單手刀各有 2～3 招輪流使用。只改外觀，不影響命中與傷害。
 - **第一人稱雙手握持**：拿 Kuva Lich 的雙手武器時，待機也會用兩隻手握著（副手要空著）；沒裝 YSM 也有效。
-- **血跡**：Hemodynamics 的血跡會貼在 YSM 模型上。要先在 Hemodynamics 的設定裡開啟血跡。
+- **血跡**：Hemodynamics 的血跡會貼在 YSM 模型上。要先在 Hemodynamics 的設定裡開啟血跡。血量很多時只畫噴濺與血滴，不塗滿整層，臉和深色頭髮仍看得清楚。
 
 YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關功能。姿勢與動作寫在 `assets/rimtownqol/held_poses.json`，可用材質包覆蓋修改。
 
@@ -67,7 +67,8 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - **每格畫面或每 tick 的重複查詢**：SuperbWarfare、Better Combat、Relics、The Aether、Particle Rain 等模組。
 - **繪製**：合併快捷列物品邊框（Item Borders）與 TaCZ 工作台的繪製；減少 Xaero 世界地圖更新時的等待；Continuity 只處理真的會發光的模型。
 - **模擬**：Chromeware 收起的鋼絲不再跑完整的繩索模擬。
-- **VRAM**：搭配 ImmediatelyFast 時，少用的字型先用小張字型圖，裝滿才換大張。
+- **VRAM**：搭配 ImmediatelyFast 時，少用的字型先用小張字型圖，裝滿才換大張。全螢幕特效 30 秒沒用到就釋放暫存畫布，需要時立刻重建。
+- **Hemodynamics 身上血跡**：每個面對每個身體部位只量一次，畫面不變。
 - **`/rimtownqol vram`**：列出每張貼圖與緩衝佔用多少 VRAM，存到 `logs/rimtownqol-vram.txt`。
 
 ### 錯誤修正

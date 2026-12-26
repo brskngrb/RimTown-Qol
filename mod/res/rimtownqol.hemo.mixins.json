@@ -1,1 +1,1 @@
-{"required": false, "package": "local.rimtownqol.hemomixin", "plugin": "local.rimtownqol.hemomixin.OnlyWhenNeeded", "compatibilityLevel": "JAVA_21", "minVersion": "0.8.5", "client": ["BodyDrawMixin", "BodyFittingMixin"], "injectors": {"defaultRequire": 0}}
+{"required": false, "package": "local.rimtownqol.hemomixin", "plugin": "local.rimtownqol.hemomixin.OnlyWhenNeeded", "compatibilityLevel": "JAVA_21", "minVersion": "0.8.5", "client": ["BodyDrawMixin", "BodyFittingMixin", "CoatPainterMixin", "BodySkinMixin"], "injectors": {"defaultRequire": 0}}
