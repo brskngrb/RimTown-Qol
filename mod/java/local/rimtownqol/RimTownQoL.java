@@ -7,7 +7,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 /** Client-side comforts for the RimTown pack. Each part stays off when the mods it extends are missing. */
@@ -17,10 +16,10 @@ public final class RimTownQoL {
 
     public RimTownQoL(IEventBus bus, ModContainer container) {
         boolean thaumcraft = ModList.get().isLoaded("thaumcraft"), relics = ModList.get().isLoaded("relics");
-        if (thaumcraft || relics) {
-            container.registerConfig(ModConfig.Type.CLIENT, PlusConfig.SPEC);
-            container.registerExtensionPoint(IConfigScreenFactory.class, (IConfigScreenFactory) ConfigurationScreen::new);
-        }
+        SettingsFile.regroup(SettingsFile.path(), PlusConfig.layout());
+        container.registerConfig(ModConfig.Type.CLIENT, PlusConfig.SPEC);
+        container.registerExtensionPoint(IConfigScreenFactory.class, (IConfigScreenFactory) SettingsScreen::open);
+        UpdateNotice.start(container.getModInfo().getVersion().toString());
         if (thaumcraft) GuiPlus.start(bus);
         if (thaumcraft) WandParts.start();
         if (thaumcraft) AutoClaim.start();
@@ -32,8 +31,8 @@ public final class RimTownQoL {
         if (thaumcraft && ModList.get().isLoaded("salisarcana")) ScanStatus.start();
         if (relics) RelicsScale.register();
         if (ModList.get().isLoaded("emi")) local.rimtownqol.emi.RecipeTabs.start();
-        HandsOnPolymorph.start();
-        VramReport.start();
+        if (Feature.RECIPE_TRAY.on()) HandsOnPolymorph.start();
+        if (Feature.VRAM_REPORT.on()) VramReport.start();
         if (ModList.get().isLoaded("yes_steve_model")) local.rimtownqol.ysm.HeldPoses.start(bus);
         if (local.rimtownqol.hemomixin.OnlyWhenNeeded.needed()) local.rimtownqol.hemo.HemoYsm.start();
     }

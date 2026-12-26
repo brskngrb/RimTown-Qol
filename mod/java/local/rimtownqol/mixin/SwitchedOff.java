@@ -1,0 +1,19 @@
+package local.rimtownqol.mixin;
+
+import java.util.List;
+import java.util.Set;
+import local.rimtownqol.Feature;
+import org.objectweb.asm.tree.ClassNode;
+import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+
+/** Leaves out the mixins of features that are switched off. */
+public final class SwitchedOff implements IMixinConfigPlugin {
+    @Override public boolean shouldApplyMixin(String target, String mixin) { return Feature.applies(mixin); }
+    @Override public void onLoad(String p) {}
+    @Override public String getRefMapperConfig() { return null; }
+    @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
+    @Override public List<String> getMixins() { return null; }
+    @Override public void preApply(String t, ClassNode c, String m, IMixinInfo i) {}
+    @Override public void postApply(String t, ClassNode c, String m, IMixinInfo i) {}
+}

@@ -44,7 +44,7 @@ add "$(newest "$L/net/minecraft/client" '*-srg.jar')" "Minecraft 1.21.1 client (
 # Minecraft 1.21.1 uses mod loader 4.x; newer Minecraft versions bring later ones.
 add "$(newest "$L/net/neoforged/fancymodloader/loader" 'loader-4.*.jar')" "FancyModLoader 4.x in $L"
 for d in net/neoforged/bus net/neoforged/mergetool net/fabricmc/sponge-mixin com/electronwill/night-config/core \
-         org/joml/joml com/mojang/brigadier com/mojang/datafixerupper com/mojang/logging com/mojang/authlib org/slf4j/slf4j-api com/google/code/gson/gson \
+         org/joml/joml com/mojang/brigadier com/mojang/datafixerupper com/mojang/logging com/mojang/authlib org/slf4j/slf4j-api com/google/code/gson/gson org/apache/maven/maven-artifact \
          com/google/guava/guava it/unimi/dsi/fastutil org/jetbrains/annotations org/ow2/asm/asm-tree org/ow2/asm/asm io/netty/netty-buffer; do
   f="$(newest "$L/$d" '*.jar')"; if [ -n "$f" ]; then CP="$CP$SEP$f"; fi
 done
@@ -63,7 +63,7 @@ echo "JDK $V, NeoForge $NEOFORGE"
 find java -name '*.java' > build/sources.txt
 "${BIN}javac" --release 21 -encoding UTF-8 -proc:none -nowarn -Xlint:none -cp "$CP" -d build/classes @build/sources.txt
 "${BIN}javac" --release 21 -encoding UTF-8 -cp build/classes -d build/tests test/*.java
-for t in test/*.java; do "${BIN}java" -cp "build/classes${SEP}build/tests" "$(basename "$t" .java)"; done
+for t in test/*.java; do "${BIN}java" -cp "build/classes${SEP}build/tests${SEP}$CP" "$(basename "$t" .java)"; done
 VERSION="$(sed -nE 's/^version="([^"]+)".*/\1/p' res/META-INF/neoforge.mods.toml | head -1)"
 OUT="build/RimTownQoL-$VERSION-neoforge-1.21.1.jar"
 "${BIN}jar" --create --file "$OUT" -C build/classes . -C res .

@@ -22,6 +22,7 @@ import java.util.function.BiPredicate;
 import java.util.regex.Matcher;
 import local.rimtownqol.BreakOdds;
 import local.rimtownqol.BreakTooltip;
+import local.rimtownqol.Feature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 
@@ -31,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class BreakSearch {
     public static boolean is(String token) {
-        return token.startsWith(",") || token.startsWith("，");
+        return Feature.BREAK_SEARCH.on() && (token.startsWith(",") || token.startsWith("，"));
     }
 
     /** One "," word of a search. */

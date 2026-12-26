@@ -25,6 +25,7 @@ public final class ScanStatus {
     /** Called every tick with the slot being scanned, if any. Returns the slot Salis Arcana should go on with. */
     public static Slot check(Slot now, boolean sent) {
         text = null;
+        if (!Feature.SCAN_STATUS.on()) { slot = null; return now; }
         if (now == null) { slot = null; return null; }
         if (now != slot || !ItemStack.isSameItemSameComponents(item, now.getItem())) { slot = now; item = now.getItem().copy(); since = 0; sent = false; }
         since = sent ? since + 1 : 0;

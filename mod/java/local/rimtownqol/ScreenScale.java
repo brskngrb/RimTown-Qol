@@ -43,7 +43,7 @@ final class ScreenScale {
 
     private static Target target(Screen screen) {
         if (screen instanceof PlusScreen) return new Target(PlusConfig.TABLE_GUI, PlusScreen.MIN_WIDTH, PlusScreen.MIN_HEIGHT, false);
-        if (screen instanceof ThaumonomiconAccess book && PlusConfig.BOOK.get()) {
+        if (screen instanceof ThaumonomiconAccess book && Feature.BOOK_SCALE.on()) {
             return book.layout().reading()
                     ? new Target(PlusConfig.READING_GUI, BOOK_W, BOOK_H, true)
                     : new Target(PlusConfig.TREE_GUI, TREE_W, TREE_H, false);
@@ -77,7 +77,7 @@ final class ScreenScale {
             window.setGuiScale(wanted);
             screen.resize(mc, window.getGuiScaledWidth(), window.getGuiScaledHeight());
         }
-        if (screen instanceof ThaumonomiconAccess book && PlusConfig.EXPAND_TREE.get()) {
+        if (screen instanceof ThaumonomiconAccess book && Feature.BOOK_FILL.on()) {
             // 24px category tabs hang off both sides of the tree.
             int w = Math.max(256, screen.width - 60), h = Math.max(230, screen.height - 10);
             book.setTreeBounds((screen.width - w) / 2, (screen.height - h) / 2, w, h);

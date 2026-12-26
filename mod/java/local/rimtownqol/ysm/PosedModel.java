@@ -61,7 +61,7 @@ public final class PosedModel {
         var held = HeldPoses.of(entity);
         if (held != weapon) { attack = null; combo = 0; weapon = held; }
         swing(entity, passed);
-        Map<String, float[]> target = held == null ? Map.of() : attack == null ? held.hold() : during(held.hold(), entity.isCrouching());
+        Map<String, float[]> target = held == null ? Map.of() : attack != null ? during(held.hold(), entity.isCrouching()) : local.rimtownqol.Feature.WEAPON_POSES.on() ? held.hold() : Map.of();
         boolean left = HeldPoses.leftFree(entity);
         float look = Mth.lerp(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true), entity.xRotO, entity.getXRot());
         float breath = Mth.sin(entity.tickCount * .09F) * 1.2F;
@@ -95,7 +95,7 @@ public final class PosedModel {
         swinging = entity.swinging; swingTime = entity.swingTime;
         since += passed; into += passed;
         if (attack != null && into >= attack.seconds()) { attack = null; since = 0; }
-        if (!began || weapon == null || weapon.attacks().isEmpty()) return;
+        if (!began || weapon == null || !local.rimtownqol.Feature.WEAPON_ATTACKS.on() || weapon.attacks().isEmpty()) return;
         if (attack != null && into < attack.seconds() * .6F) return;
         combo = attack == null && since > COMBO ? 0 : combo + 1;
         attack = weapon.attacks().get(combo % weapon.attacks().size());

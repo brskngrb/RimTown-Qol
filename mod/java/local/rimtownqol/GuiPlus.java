@@ -32,7 +32,7 @@ final class GuiPlus {
     private static AbstractContainerScreen<?> create(ResearchTableView table, Inventory inventory, Component title) {
         ResearchTableMenu menu = (ResearchTableMenu) table.menu();
         var window = Minecraft.getInstance().getWindow();
-        if (PlusConfig.ENABLED.get() && ScreenScale.fits(window, PlusScreen.MIN_WIDTH, PlusScreen.MIN_HEIGHT)) {
+        if (Feature.RESEARCH_TABLE.on() && ScreenScale.fits(window, PlusScreen.MIN_WIDTH, PlusScreen.MIN_HEIGHT)) {
             try {
                 return new PlusScreen(menu, inventory, title);
             } catch (LinkageError e) {

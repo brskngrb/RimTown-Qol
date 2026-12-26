@@ -3,7 +3,7 @@ package local.rimtownqol.hemo;
 import breenihilation.hemodynamics.client.body.BloodBodyDraw;
 import breenihilation.hemodynamics.client.body.BloodBodyStainClient;
 import com.mojang.blaze3d.vertex.PoseStack;
-import local.rimtownqol.PlusConfig;
+import local.rimtownqol.Feature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -118,7 +118,7 @@ public final class HemoYsm {
     }
 
     private static void begin(AbstractClientPlayer player, PoseStack poses, MultiBufferSource source, int light, HumanoidArm arm) {
-        if (broken || !PlusConfig.ysmBlood()) return;
+        if (broken || !Feature.YSM_BLOOD.on()) return;
         abandon();
         if (!BloodBodyStainClient.bloody(player)) return;
         try {

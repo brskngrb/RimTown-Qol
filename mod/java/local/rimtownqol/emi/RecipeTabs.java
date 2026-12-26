@@ -8,6 +8,7 @@ import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.screen.RecipeScreen;
 import dev.emi.emi.screen.RecipeTab;
+import local.rimtownqol.Feature;
 import java.nio.file.*;
 import java.util.*;
 import local.rimtownqol.TabOrder;
@@ -74,12 +75,13 @@ public final class RecipeTabs {
     }
 
     public static List<Map.Entry<EmiRecipeCategory, List<EmiRecipe>>> sorted(List<Map.Entry<EmiRecipeCategory, List<EmiRecipe>>> tabs) {
-        if (saved().isEmpty()) return tabs;
+        if (!Feature.TAB_ORDER.on() || saved().isEmpty()) return tabs;
         var places = places(order());
         return tabs.stream().sorted(Comparator.comparingInt(e -> places.getOrDefault(id(e.getKey()), Integer.MAX_VALUE))).toList();
     }
 
     public static List<ClientTooltipComponent> hint(List<ClientTooltipComponent> lines) {
+        if (!Feature.TAB_ORDER.on()) return lines;
         if (dragging) return List.of();
         List<ClientTooltipComponent> all = new ArrayList<>(lines);
         for (String key : new String[]{"rimtownqol.tabs.move", "rimtownqol.tabs.more"})
@@ -90,7 +92,7 @@ public final class RecipeTabs {
     private static void pressed(ScreenEvent.MouseButtonPressed.Pre e) {
         held = null;
         dragging = false;
-        if (!(e.getScreen() instanceof RecipeScreen screen)) return;
+        if (!Feature.TAB_ORDER.on() || !(e.getScreen() instanceof RecipeScreen screen)) return;
         RecipeTab tab = screen.getTabAt((int) e.getMouseX(), (int) e.getMouseY());
         if (tab == null) return;
         if (e.getButton() == 0) { held = tab; fromX = e.getMouseX(); fromY = e.getMouseY(); } // EMI still opens the tab

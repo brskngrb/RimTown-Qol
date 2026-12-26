@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import local.rimtownqol.PlusConfig;
+import local.rimtownqol.Feature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -78,14 +78,14 @@ public final class HeldPoses {
 
     /** What this entity holds, or null while its arms are busy with something else. */
     static Weapon of(LivingEntity entity) {
-        if (weapons.isEmpty() || !PlusConfig.heldPoses()) return null;
+        if (weapons.isEmpty() || !Feature.WEAPON_POSES.on() && !Feature.WEAPON_ATTACKS.on()) return null;
         ItemStack held = entity.getMainHandItem();
         if (held.isEmpty()) return null;
         ResourceLocation id = ModList.get().isLoaded("tacz") ? GunPoses.gun(held) : null;
         var weapon = weapons.get(id != null ? id : BuiltInRegistries.ITEM.getKey(held.getItem()));
         if (weapon == null || entity.isUsingItem() || entity.onClimbable() || entity.isFallFlying() || entity.isSleeping()
             || entity.isDeadOrDying() || entity.getPose() == Pose.SWIMMING || entity.getPose() == Pose.SPIN_ATTACK) return null;
-        if (weapon.attacks.isEmpty() && entity.swinging || id != null && GunPoses.busy(entity)) return null;
+        if ((weapon.attacks.isEmpty() || !Feature.WEAPON_ATTACKS.on()) && entity.swinging || id != null && GunPoses.busy(entity)) return null;
         return weapon;
     }
 

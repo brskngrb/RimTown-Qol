@@ -25,26 +25,28 @@ public final class RelicsScale {
         active = true;
         NeoForge.EVENT_BUS.addListener((ScreenEvent.MouseScrolled.Pre e) -> {
             int direction = (int) Math.signum(e.getScrollDeltaY());
-            if (direction == 0 || !Screen.hasControlDown() || !(e.getScreen() instanceof IAutoScaledScreen)) return;
+            if (direction == 0 || !Screen.hasControlDown() || !ours(e.getScreen())) return;
             change(e.getScreen(), direction);
             e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((ScreenEvent.KeyPressed.Pre e) -> {
             if (e.getKeyCode() != GLFW.GLFW_KEY_0 && e.getKeyCode() != GLFW.GLFW_KEY_KP_0) return;
-            if (!Screen.hasControlDown() || !(e.getScreen() instanceof IAutoScaledScreen)) return;
+            if (!Screen.hasControlDown() || !ours(e.getScreen())) return;
             change(e.getScreen(), 0);
             e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Render.Post e) -> {
-            if (Util.getMillis() >= labelUntil || !(e.getScreen() instanceof IAutoScaledScreen)) return;
+            if (Util.getMillis() >= labelUntil || !ours(e.getScreen())) return;
             String scale = ScaleLabel.number(Minecraft.getInstance().getWindow().getGuiScale());
             ScaleLabel.draw(e, Component.translatable(PlusConfig.RELICS_GUI.get() == 0 ? "rimtownqol.scale.auto" : "rimtownqol.scale", scale));
         });
     }
 
+    private static boolean ours(Screen screen) { return screen instanceof IAutoScaledScreen && Feature.RELICS_SCALE.on(); }
+
     /** The scale chosen for the open screen, or 0 to leave the answer to Relics and the game. */
     public static double chosen(Window window) {
-        if (!active || !(Minecraft.getInstance().screen instanceof IAutoScaledScreen) || !PlusConfig.SPEC.isLoaded()) return 0;
+        if (!active || !ours(Minecraft.getInstance().screen) || !PlusConfig.SPEC.isLoaded()) return 0;
         double chosen = PlusConfig.RELICS_GUI.get();
         return chosen <= 0 ? 0 : Math.clamp(chosen, 1, largest(window));
     }

@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.emi.emi.search.Query;
 import java.util.List;
 import java.util.function.Function;
+import local.rimtownqol.Feature;
 import local.rimtownqol.emi.BreakSearch;
 import local.rimtownqol.emi.InfusionSearch;
 import local.rimtownqol.emi.InfusionWords;
@@ -20,12 +21,12 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 abstract class SearchWordMixin {
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Ljava/util/regex/Pattern;matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;"), remap = false)
     private CharSequence rimtownqol$onePhrase(CharSequence search) {
-        return ModList.get().isLoaded("thaumcraft") ? InfusionWords.join(search.toString()) : search;
+        return Feature.INFUSION_SEARCH.on() && ModList.get().isLoaded("thaumcraft") ? InfusionWords.join(search.toString()) : search;
     }
 
     @WrapMethod(method = "addQuery", remap = false)
     private static void rimtownqol$deconstruction(String word, boolean negated, List<Query> queries, Function<String, Query> normal, Function<String, Query> regex, Operation<Void> original) {
-        boolean infusion = InfusionWords.is(word);
+        boolean infusion = Feature.INFUSION_SEARCH.on() && InfusionWords.is(word);
         if (!infusion && !BreakSearch.is(word) || !ModList.get().isLoaded("thaumcraft")) { original.call(word, negated, queries, normal, regex); return; }
         Query query = infusion ? new InfusionSearch.Word(word) : new BreakSearch.Word(word);
         query.negated = negated;

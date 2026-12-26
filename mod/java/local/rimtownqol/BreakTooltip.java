@@ -42,7 +42,7 @@ public final class BreakTooltip implements TooltipComponent, ClientTooltipCompon
     /** Shown together with Thaumcraft's own aspects, and never for something not scanned yet. At the table no key is needed. */
     public static BreakTooltip create(ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
-        if (stack.isEmpty() || mc.player == null || mc.mouseHandler.isMouseGrabbed() || !PlusConfig.BREAK_ODDS.get()) return null;
+        if (stack.isEmpty() || mc.player == null || mc.mouseHandler.isMouseGrabbed() || !Feature.BREAK_ODDS.on()) return null;
         if (!searching && !(mc.screen instanceof DeconstructionTableScreen) && Screen.hasShiftDown() == TCClientConfig.showTags()) return null;
         if (!ScannedObjectKnowledge.hasScanned(mc.player, stack)) return null;
         var known = PlayerKnowledgeService.get(mc.player);

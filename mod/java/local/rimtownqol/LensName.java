@@ -17,7 +17,7 @@ public final class LensName {
 
     public static Component of(Component name) {
         var player = Minecraft.getInstance().player;
-        if (player == null || name == null || !untranslated(name)) return name;
+        if (!Feature.LENS_NAMES.on() || player == null || name == null || !untranslated(name)) return name;
         if (name != asked || tick != player.tickCount) {
             asked = name;
             tick = player.tickCount;

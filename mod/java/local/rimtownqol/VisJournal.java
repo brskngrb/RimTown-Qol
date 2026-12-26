@@ -50,7 +50,7 @@ final class VisJournal {
 
     private static void tick(LocalPlayer player) {
         if (player != owner) { owner = player; held = new HashMap<>(); gains.clear(); orbs.clear(); given.clear(); rest.clear(); }
-        if (player == null || !PlusConfig.VIS_JOURNAL.get()) { held.clear(); return; }
+        if (player == null || !Feature.VIS_JOURNAL.on()) { held.clear(); return; }
         long now = player.level().getGameTime();
         Map<String, Held> before = held;
         held = new HashMap<>();

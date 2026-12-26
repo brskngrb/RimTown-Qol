@@ -1,7 +1,7 @@
 package local.rimtownqol.mixin;
 
+import local.rimtownqol.Feature;
 import local.rimtownqol.KuvaGrip;
-import local.rimtownqol.PlusConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,7 +27,7 @@ abstract class BothHandsMixin {
     @Inject(method = "advance", at = @At("RETURN"), cancellable = true, remap = false)
     private void rimtownqol$raise(CallbackInfoReturnable<Object> info) {
         var player = Minecraft.getInstance().player;
-        boolean rest = PlusConfig.heldPoses() && player != null && player.getOffhandItem().isEmpty() && KuvaGrip.restingSword(this);
+        boolean rest = Feature.BOTH_HANDS.on() && player != null && player.getOffhandItem().isEmpty() && KuvaGrip.restingSword(this);
         float passed = (float) Math.clamp(last - rimtownqol$raisedAt, 0, 2);
         rimtownqol$raisedAt = last;
         rimtownqol$raised = Mth.clamp(rimtownqol$raised + (rest ? passed : -passed) / 4, 0, 1);
@@ -36,7 +36,7 @@ abstract class BothHandsMixin {
 
     @Inject(method = "offGrip(Z)F", at = @At("RETURN"), cancellable = true, remap = false)
     private void rimtownqol$keepHolding(boolean free, CallbackInfoReturnable<Float> info) {
-        if (!free || !PlusConfig.heldPoses() || info.getReturnValueF() >= 1) return;
+        if (!free || !Feature.BOTH_HANDS.on() || info.getReturnValueF() >= 1) return;
         float hold = KuvaGrip.of(this, (float) (last - start), duration);
         if (hold > info.getReturnValueF()) info.setReturnValue(hold);
     }

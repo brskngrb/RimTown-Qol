@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 public final class WandParts {
     static void start() {
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
-            if (Minecraft.getInstance().level == null) return; // the values come with the world
+            if (!Feature.WAND_PARTS.on() || Minecraft.getInstance().level == null) return; // the values come with the world
             List<Component> lines = lines(e.getItemStack());
             if (!lines.isEmpty()) e.getToolTip().addAll(Math.min(1, e.getToolTip().size()), lines);
         });

@@ -50,7 +50,7 @@ final class AutoClaim {
             if (ready(mc, asked) == null) LATER.remove(asked);
             asked = null;
         }
-        if (now % 5 != 0 || !PlusConfig.AUTO_CLAIM.get() || !idle(mc, player)) return;
+        if (now % 5 != 0 || !Feature.AUTO_CLAIM.on() || !idle(mc, player)) return;
         BlockPos table = nearest(mc, player);
         if (table == null) return;
         long[] wait = LATER.computeIfAbsent(table, t -> new long[]{0, 100});

@@ -1,46 +1,108 @@
 package local.rimtownqol;
 
+import com.electronwill.nightconfig.core.UnmodifiableConfig;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+/** The settings: features and fixes, in them a section for each mod, in it a switch for each feature and the numbers that go with it. */
 public final class PlusConfig {
-    public static boolean heldPoses() { return !SPEC.isLoaded() || HELD_POSES.get(); }
-    public static boolean ysmBlood() { return !SPEC.isLoaded() || YSM_BLOOD.get(); }
-
     enum Order { GTNH, NAME, AMOUNT }
 
     static final ModConfigSpec SPEC;
-    static final ModConfigSpec.BooleanValue ENABLED, FIT, BOOK, EXPAND_TREE, RISK_NUMBER, VIS_JOURNAL, AUTO_CLAIM, BREAK_ODDS, HELD_POSES, YSM_BLOOD;
+    static final ModConfigSpec.BooleanValue FIT, UPDATE_NOTICE;
+    /** The release the player does not want to hear about; not on the screen. */
+    static final ModConfigSpec.ConfigValue<String> SKIPPED;
     static final ModConfigSpec.DoubleValue ZOOM, TABLE_GUI, READING_GUI, TREE_GUI, TREE_ZOOM, RELICS_GUI;
     static final ModConfigSpec.EnumValue<Order> ORDER;
 
+    private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
+    private static String group = "";
+
     static {
-        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        ENABLED = b.comment("Use the resizable research table. false = Thaumcraft's own screen.").translation("rimtownqol.config.enabled").define("enabled", true);
-        FIT = b.comment("Size the note to the free space automatically.").translation("rimtownqol.config.fit").define("fitNote", true);
-        ZOOM = b.comment("Note zoom used when fitNote is false.").translation("rimtownqol.config.zoom").defineInRange("noteZoom", 1.0, NoteView.MIN, NoteView.MAX);
-        ORDER = b.comment("Aspect order. GTNH = order on the left, entropy on the right, simple aspects first.").translation("rimtownqol.config.order").defineEnum("aspectArrangement", Order.GTNH);
-        TABLE_GUI = b.comment("GUI scale of the research table. 0 = automatic.").translation("rimtownqol.config.table_gui").defineInRange("tableGuiScale", 0.0, 0.0, 16.0);
-        BOOK = b.comment("Scale the Thaumonomicon.").translation("rimtownqol.config.book").define("scaleThaumonomicon", true);
-        READING_GUI = b.comment("GUI scale of open Thaumonomicon pages. 0 = as large as the window allows.").translation("rimtownqol.config.reading_gui").defineInRange("readingGuiScale", 0.0, 0.0, 16.0);
-        TREE_GUI = b.comment("GUI scale of the research tree. 0 = the game's GUI scale, reduced when the book would not fit.").translation("rimtownqol.config.tree_gui").defineInRange("treeGuiScale", 0.0, 0.0, 16.0);
-        TREE_ZOOM = b.comment("Zoom of the research tree inside the book.").translation("rimtownqol.config.tree_zoom").defineInRange("treeZoom", 1.0, TreeZoom.MIN, TreeZoom.MAX);
-        EXPAND_TREE = b.comment("Let the research tree fill the window.").translation("rimtownqol.config.expand_tree").define("expandTree", true);
-        RISK_NUMBER = b.comment("Show infusion instability as a number.").translation("rimtownqol.config.risk_number").define("instabilityNumber", true);
-        RELICS_GUI = b.comment("GUI scale of the Relics description screens. 0 = chosen by Relics. Even scales are the sharpest.").translation("rimtownqol.config.relics_gui").defineInRange("relicsGuiScale", 0.0, 0.0, 16.0);
-        VIS_JOURNAL = b.comment("Show vis that wands and amulets take up in Loot Journal.").translation("rimtownqol.config.vis_journal").define("visInLootJournal", true);
-        AUTO_CLAIM = b.comment("Take finished aspects out of deconstruction tables within reach, without opening them").translation("rimtownqol.config.auto_claim").define("autoClaim", true);
-        BREAK_ODDS = b.comment("Show the primal aspects a deconstruction table can get out of an item, and the odds").translation("rimtownqol.config.break_odds").define("deconstructionOdds", true);
-        HELD_POSES = b.comment("Yes Steve Model players hold Kuva Lich weapons each in its own way").translation("rimtownqol.config.held_poses").define("heldPoses", true);
-        YSM_BLOOD = b.comment("Hemodynamics blood also shows on Yes Steve Model players; needs blood turned on in Hemodynamics").translation("rimtownqol.config.ysm_blood").define("ysmBlood", true);
-        SPEC = b.build();
+        open(Feature.Section.UPDATES);
+        UPDATE_NOTICE = add(Feature.UPDATE_NOTICE);
+        SKIPPED = named("skippedVersion", "The release not to be told about.").define("skippedVersion", "");
+        rest(Feature.Section.UPDATES);
+        open(Feature.Section.THAUMCRAFT);
+        add(Feature.RESEARCH_TABLE);
+        FIT = named("fitNote", "Size the note to the free space automatically.").define("fitNote", true);
+        ZOOM = named("noteZoom", "Note zoom used when fitNote is false.").defineInRange("noteZoom", 1.0, NoteView.MIN, NoteView.MAX);
+        ORDER = named("aspectArrangement", "Aspect order. GTNH = order on the left, entropy on the right, simple aspects first.").defineEnum("aspectArrangement", Order.GTNH);
+        TABLE_GUI = scale("tableGuiScale", "GUI scale of the research table. 0 = automatic.");
+        add(Feature.BOOK_SCALE);
+        READING_GUI = scale("readingGuiScale", "GUI scale of open Thaumonomicon pages. 0 = as large as the window allows.");
+        TREE_GUI = scale("treeGuiScale", "GUI scale of the research tree. 0 = the game's GUI scale, reduced when the book would not fit.");
+        add(Feature.BOOK_FILL);
+        TREE_ZOOM = named("treeZoom", "Zoom of the research tree inside the book.").defineInRange("treeZoom", 1.0, TreeZoom.MIN, TreeZoom.MAX);
+        rest(Feature.Section.THAUMCRAFT);
+        open(Feature.Section.EMI);
+        rest(Feature.Section.EMI);
+        open(Feature.Section.RELICS);
+        add(Feature.RELICS_SCALE);
+        RELICS_GUI = scale("relicsGuiScale", "GUI scale of the Relics description screens. 0 = chosen by Relics. Even scales are the sharpest.");
+        rest(Feature.Section.RELICS);
+        for (Feature.Section section : Feature.Section.values()) {
+            if (section.compareTo(Feature.Section.RELICS) <= 0) continue;
+            open(section);
+            rest(section);
+        }
+        B.pop();
+        SPEC = B.build();
     }
 
-    public static boolean riskNumber() {
-        return RISK_NUMBER.get();
+    private static void open(Feature.Section section) {
+        if (!section.group.equals(group)) {
+            if (!group.isEmpty()) B.pop();
+            group = section.group;
+            B.translation("rimtownqol.section." + group).push(group);
+        }
+        B.translation("rimtownqol.section." + section.path()).push(section.key);
+    }
+
+    private static ModConfigSpec.Builder named(String key, String comment) {
+        return B.comment(comment).translation("rimtownqol.config." + key);
+    }
+
+    private static ModConfigSpec.DoubleValue scale(String key, String comment) {
+        return named(key, comment).defineInRange(key, 0.0, 0.0, 16.0);
+    }
+
+    private static ModConfigSpec.BooleanValue add(Feature feature) {
+        ModConfigSpec.Builder b = B.translation("rimtownqol.config." + feature.key);
+        if (feature.restart()) b.comment("Takes effect when the game starts.").gameRestart();
+        ModConfigSpec.BooleanValue value = b.define(feature.key, feature.normal());
+        feature.setting = () -> PlusConfig.SPEC.isLoaded() ? value.get() : feature.normal();
+        return value;
+    }
+
+    /** The features of this section that have not been added yet; closes it. */
+    private static void rest(Feature.Section section) {
+        for (Feature feature : Feature.in(section)) if (feature.setting == null) add(feature);
+        B.pop();
+    }
+
+    /** Section, key and default as written in the file, in the order of the settings screen. */
+    static Map<String, Map<String, String>> layout() {
+        Map<String, Map<String, String>> layout = new LinkedHashMap<>();
+        collect("", SPEC.getSpec(), layout);
+        return layout;
+    }
+
+    private static void collect(String path, UnmodifiableConfig from, Map<String, Map<String, String>> layout) {
+        for (var entry : from.entrySet()) {
+            if (entry.getRawValue() instanceof UnmodifiableConfig section) {
+                collect(path.isEmpty() ? entry.getKey() : path + '.' + entry.getKey(), section, layout);
+                continue;
+            }
+            Object normal = ((ModConfigSpec.ValueSpec) entry.getRawValue()).getDefault();
+            layout.computeIfAbsent(path, p -> new LinkedHashMap<>())
+                .put(entry.getKey(), normal instanceof Enum<?> || normal instanceof String ? '"' + normal.toString() + '"' : String.valueOf(normal));
+        }
     }
 
     public static double treeZoom() {
-        return BOOK.get() ? TREE_ZOOM.get() : 1;
+        return Feature.BOOK_SCALE.on() ? TREE_ZOOM.get() : 1;
     }
 
     private PlusConfig() {}

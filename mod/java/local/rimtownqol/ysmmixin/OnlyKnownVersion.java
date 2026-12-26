@@ -12,7 +12,7 @@ public final class OnlyKnownVersion implements IMixinConfigPlugin {
     private static final String KNOWN = "2.6.5-neoforge+mc1.21.1";
     @Override public boolean shouldApplyMixin(String target, String mixin) {
         var file = LoadingModList.get().getModFileById("yes_steve_model");
-        return file != null && file.versionString().equals(KNOWN);
+        return file != null && file.versionString().equals(KNOWN) && local.rimtownqol.Feature.applies(mixin);
     }
     @Override public void onLoad(String p) {}
     @Override public String getRefMapperConfig() { return null; }

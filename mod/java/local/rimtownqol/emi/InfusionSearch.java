@@ -10,6 +10,7 @@ import dev.tc4port.thaumcraft.api.aspect.AspectId;
 import dev.tc4port.thaumcraft.aspect.AspectCatalog;
 import dev.tc4port.thaumcraft.recipe.InfusionRecipe;
 import java.util.ArrayList;
+import local.rimtownqol.Feature;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -83,6 +84,7 @@ public final class InfusionSearch {
     }
 
     private static Plan asked(String search) {
+        if (!Feature.INFUSION_SEARCH.on()) return null;
         Matcher words = EmiSearch.TOKENS.matcher(InfusionWords.join(search));
         while (words.find()) if (InfusionWords.is(words.group())) return plan(InfusionWords.phrase(words.group()));
         return null;
