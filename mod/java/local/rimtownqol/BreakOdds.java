@@ -26,6 +26,13 @@ public record BreakOdds(List<Primal> primals, int total, double success) {
         return primals.isEmpty() ? 0 : success / primals.size();
     }
 
+    /** How many of the wanted kinds are in it. */
+    public int kinds(java.util.Set<AspectId> wanted) {
+        int n = 0;
+        for (Primal primal : primals) if (wanted.contains(primal.aspect())) n++;
+        return n;
+    }
+
     static String percent(double chance) {
         double p = chance * 100;
         return p == Math.rint(p) || p >= 99.95 ? Math.round(p) + "%" : String.format(java.util.Locale.ROOT, "%.1f%%", p);

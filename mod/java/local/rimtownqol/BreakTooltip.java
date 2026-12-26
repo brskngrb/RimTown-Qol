@@ -26,6 +26,8 @@ import net.neoforged.neoforge.common.NeoForge;
 /** Below an item's aspects: what a deconstruction table would make of it, and how likely. */
 public final class BreakTooltip implements TooltipComponent, ClientTooltipComponent {
     private static final int CELL = 18, LINE = 10;
+    /** While EMI's search asks for deconstruction, the odds are shown without a key as well. */
+    public static volatile boolean searching;
     public final BreakOdds odds;
     private final Component title, chance;
 
@@ -41,7 +43,7 @@ public final class BreakTooltip implements TooltipComponent, ClientTooltipCompon
     public static BreakTooltip create(ItemStack stack) {
         Minecraft mc = Minecraft.getInstance();
         if (stack.isEmpty() || mc.player == null || mc.mouseHandler.isMouseGrabbed() || !PlusConfig.BREAK_ODDS.get()) return null;
-        if (!(mc.screen instanceof DeconstructionTableScreen) && Screen.hasShiftDown() == TCClientConfig.showTags()) return null;
+        if (!searching && !(mc.screen instanceof DeconstructionTableScreen) && Screen.hasShiftDown() == TCClientConfig.showTags()) return null;
         if (!ScannedObjectKnowledge.hasScanned(mc.player, stack)) return null;
         var known = PlayerKnowledgeService.get(mc.player);
         if (!AspectQueryApi.item(stack).amounts().keySet().stream().allMatch(known::knowsAspect)) return null;
