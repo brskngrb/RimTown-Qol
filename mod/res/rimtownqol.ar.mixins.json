@@ -1,1 +1,1 @@
-{"required": false, "package": "local.rimtownqol.armixin", "plugin": "local.rimtownqol.armixin.WithAcceleration", "compatibilityLevel": "JAVA_21", "minVersion": "0.8", "client": ["UranusMeshMixin", "KuvaHullMixin"], "injectors": {"defaultRequire": 0}}
+{"required": false, "package": "local.rimtownqol.armixin", "plugin": "local.rimtownqol.armixin.WithAcceleration", "compatibilityLevel": "JAVA_21", "minVersion": "0.8", "client": ["HolderMixin", "UranusMeshMixin", "KuvaHullMixin"], "injectors": {"defaultRequire": 0}}

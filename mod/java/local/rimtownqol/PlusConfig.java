@@ -15,6 +15,7 @@ public final class PlusConfig {
     static final ModConfigSpec.ConfigValue<String> SKIPPED;
     static final ModConfigSpec.DoubleValue ZOOM, TABLE_GUI, READING_GUI, TREE_GUI, TREE_ZOOM, RELICS_GUI;
     static final ModConfigSpec.EnumValue<Order> ORDER;
+    static final ModConfigSpec.IntValue JOIN_SECONDS;
 
     private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
 
@@ -42,10 +43,14 @@ public final class PlusConfig {
         RELICS_GUI = scale("relicsGuiScale", "GUI scale of the Relics description screens. 0 = chosen by Relics. Even scales are the sharpest.");
         rest(Feature.Section.RELICS);
         for (Feature.Section section : Feature.Section.values()) {
-            if (section.compareTo(Feature.Section.RELICS) <= 0) continue;
+            if (section.compareTo(Feature.Section.RELICS) <= 0 || section == Feature.Section.OTHER_MODS) continue;
             open(section);
             rest(section);
         }
+        open(Feature.Section.OTHER_MODS);
+        add(Feature.JOIN_LOAD);
+        JOIN_SECONDS = named("joinLoadSeconds", "The longest to wait after joining a world, in seconds.").defineInRange("joinLoadSeconds", 30, 5, 120);
+        rest(Feature.Section.OTHER_MODS);
         SPEC = B.build();
     }
 

@@ -20,6 +20,7 @@ public final class RimTownQoL {
         container.registerConfig(ModConfig.Type.CLIENT, PlusConfig.SPEC);
         container.registerExtensionPoint(IConfigScreenFactory.class, (IConfigScreenFactory) SettingsScreen::open);
         UpdateNotice.start(container.getModInfo().getVersion().toString());
+        JoinLoad.start();
         if (thaumcraft) GuiPlus.start(bus);
         if (thaumcraft) WandParts.start();
         if (thaumcraft) AutoClaim.start();

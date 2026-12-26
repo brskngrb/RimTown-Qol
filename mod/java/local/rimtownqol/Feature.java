@@ -46,6 +46,7 @@ public enum Feature {
     SBW_TRACE(Section.SUPERB_WARFARE, "lookTrace", true, "superbwarfare", "LookTraceMixin,LookTwiceMixin"),
     SBW_PARACHUTE(Section.SUPERB_WARFARE, "parachuteStage", true, "superbwarfare", "ParachuteStageMixin"),
     SBW_TOWING(Section.SUPERB_WARFARE, "towingChain", true, "superbwarfare", "TowingChainMixin"),
+    JOIN_LOAD(Section.OTHER_MODS, "joinLoad", false, "", ""),
     VRAM_REPORT(Section.OTHER_MODS, "vramReport", false, "", "TargetOwnerMixin"),
     BETTER_COMBAT(Section.OTHER_MODS, "betterCombatLookups", true, "bettercombat", "TwoHandCheckMixin,WeaponLookupMixin"),
     TACZ_WORKBENCH(Section.OTHER_MODS, "taczWorkbench", true, "tacz", "TableRendererMixin,ModelFlushMixin"),
@@ -113,8 +114,8 @@ public enum Feature {
         }
     }
 
-    /** Asking a server for updates is for the player to turn on. */
-    boolean normal() { return this != UPDATE_NOTICE; }
+    /** Asking a server for updates, or waiting after joining, is for the player to turn on. */
+    boolean normal() { return this != UPDATE_NOTICE && this != JOIN_LOAD; }
 
     public boolean restart() { return !mixins.isEmpty(); }
 
