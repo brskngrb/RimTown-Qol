@@ -49,4 +49,13 @@ public final class PerTick {
     }
 
     private PerTick() {}
+
+    private static Boolean create;
+
+    /** Whether Create is there, which does not change while the game runs. */
+    public static boolean create(java.util.function.Supplier<Boolean> ask) {
+        Boolean known = create;
+        if (known == null) create = known = ask.get();
+        return known;
+    }
 }
