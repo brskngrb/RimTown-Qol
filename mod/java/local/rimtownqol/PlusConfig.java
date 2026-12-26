@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** The settings: features and fixes, in them a section for each mod, in it a switch for each feature and the numbers that go with it. */
+/** The settings: a section for each mod, in it a switch for each feature and the numbers that go with it. */
 public final class PlusConfig {
     enum Order { GTNH, NAME, AMOUNT }
 
@@ -17,7 +17,6 @@ public final class PlusConfig {
     static final ModConfigSpec.EnumValue<Order> ORDER;
 
     private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
-    private static String group = "";
 
     static {
         open(Feature.Section.UPDATES);
@@ -47,17 +46,11 @@ public final class PlusConfig {
             open(section);
             rest(section);
         }
-        B.pop();
         SPEC = B.build();
     }
 
     private static void open(Feature.Section section) {
-        if (!section.group.equals(group)) {
-            if (!group.isEmpty()) B.pop();
-            group = section.group;
-            B.translation("rimtownqol.section." + group).push(group);
-        }
-        B.translation("rimtownqol.section." + section.path()).push(section.key);
+        B.translation("rimtownqol.section." + section.key).push(section.key);
     }
 
     private static ModConfigSpec.Builder named(String key, String comment) {
@@ -85,20 +78,15 @@ public final class PlusConfig {
     /** Section, key and default as written in the file, in the order of the settings screen. */
     static Map<String, Map<String, String>> layout() {
         Map<String, Map<String, String>> layout = new LinkedHashMap<>();
-        collect("", SPEC.getSpec(), layout);
-        return layout;
-    }
-
-    private static void collect(String path, UnmodifiableConfig from, Map<String, Map<String, String>> layout) {
-        for (var entry : from.entrySet()) {
-            if (entry.getRawValue() instanceof UnmodifiableConfig section) {
-                collect(path.isEmpty() ? entry.getKey() : path + '.' + entry.getKey(), section, layout);
-                continue;
+        for (var section : SPEC.getSpec().entrySet()) {
+            Map<String, String> keys = new LinkedHashMap<>();
+            for (var entry : ((UnmodifiableConfig) section.getRawValue()).entrySet()) {
+                Object normal = ((ModConfigSpec.ValueSpec) entry.getRawValue()).getDefault();
+                keys.put(entry.getKey(), normal instanceof Enum<?> || normal instanceof String ? '"' + normal.toString() + '"' : String.valueOf(normal));
             }
-            Object normal = ((ModConfigSpec.ValueSpec) entry.getRawValue()).getDefault();
-            layout.computeIfAbsent(path, p -> new LinkedHashMap<>())
-                .put(entry.getKey(), normal instanceof Enum<?> || normal instanceof String ? '"' + normal.toString() + '"' : String.valueOf(normal));
+            layout.put(section.getKey(), keys);
         }
+        return layout;
     }
 
     public static double treeZoom() {

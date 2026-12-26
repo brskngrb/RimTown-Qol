@@ -13,88 +13,82 @@ import java.util.function.BooleanSupplier;
  * may be touched, so this uses none of them.
  */
 public enum Feature {
-    UPDATE_NOTICE(Section.UPDATES, "updateNotice", "", ""),
-    RESEARCH_TABLE(Section.THAUMCRAFT, "researchTable", "thaumcraft", ""),
-    BOOK_SCALE(Section.THAUMCRAFT, "scaleThaumonomicon", "thaumcraft", ""),
-    BOOK_FILL(Section.THAUMCRAFT, "expandTree", "thaumcraft", ""),
-    RESEARCH_HINTS(Section.THAUMCRAFT, "researchHints", "thaumcraft", ""),
-    RISK(Section.THAUMCRAFT, "instabilityNumber", "thaumcraft", ""),
-    AUTO_CLAIM(Section.THAUMCRAFT, "autoClaim", "thaumcraft", ""),
-    BREAK_ODDS(Section.THAUMCRAFT, "deconstructionOdds", "thaumcraft", ""),
-    WAND_PARTS(Section.THAUMCRAFT, "wandParts", "thaumcraft", ""),
-    SCAN_STATUS(Section.THAUMCRAFT, "scanStatus", "thaumcraft,salisarcana", ""),
-    VIS_JOURNAL(Section.THAUMCRAFT, "visInLootJournal", "thaumcraft,loot_journal", ""),
-    BREAK_SEARCH(Section.EMI, "deconstructionSearch", "emi,thaumcraft", ""),
-    INFUSION_SEARCH(Section.EMI, "infusionSearch", "emi,thaumcraft", ""),
-    TAB_ORDER(Section.EMI, "recipeTabOrder", "emi", ""),
-    RELICS_SCALE(Section.RELICS, "relicsScale", "relics", ""),
-    RECIPE_TRAY(Section.HANDS_ON_VANILLA, "recipeTray", "handson_vanilla,polymorph,diegesis", "OptionAccessor,RecipeChoiceMixin,ChoosingStationMixin"),
-    WEAPON_POSES(Section.YES_STEVE_MODEL, "weaponPoses", "yes_steve_model,kuvalich", ""),
-    WEAPON_ATTACKS(Section.YES_STEVE_MODEL, "weaponAttacks", "yes_steve_model,kuvalich", ""),
-    YSM_BLOOD(Section.YES_STEVE_MODEL, "ysmBlood", "yes_steve_model,hemodynamics", ""),
-    BOTH_HANDS(Section.KUVA_LICH, "bothHands", "kuvalich", ""),
-    VRAM_REPORT(Section.GAME, "vramReport", "", "TargetOwnerMixin"),
-    LENS_NAMES(Section.FIX_THAUMCRAFT, "lensNames", "thaumcraft", ""),
-    SCROLL_PAGES(Section.FIX_EMI, "scrollingPages", "emi", "JemiRecipeMixin"),
-    CHIPPED_PAGES(Section.FIX_EMI, "chippedPages", "emi", "JemiSlotBuilderMixin"),
-    MISSING_MARKS(Section.FIX_EMI, "missingMarks", "emi", "JemiMissingMixin"),
-    ACCEPTS_ONCE(Section.FIX_EMI, "acceptsOnce", "emi", "AcceptsTooltipMixin"),
-    GLITCHY_MANTLE(Section.FIX_RELICS, "glitchyMantle", "relics", "AirWalkMixin"),
-    HELIUM_FLAMINGO(Section.FIX_RELICS, "heliumFlamingo", "reliquified_artifacts", "FlamingoMixin"),
-    PISTOL_POSES(Section.FIX_YES_STEVE_MODEL, "pistolPoses", "yes_steve_model,kuvalich,tacz", "GunKindMixin"),
-    SBW_CURIOS(Section.FIX_SUPERB_WARFARE, "curioLookups", "superbwarfare", "WarfareCurioMixin"),
-    SBW_TRACE(Section.FIX_SUPERB_WARFARE, "lookTrace", "superbwarfare", "LookTraceMixin,LookTwiceMixin"),
-    SBW_PARACHUTE(Section.FIX_SUPERB_WARFARE, "parachuteStage", "superbwarfare", "ParachuteStageMixin"),
-    SBW_TOWING(Section.FIX_SUPERB_WARFARE, "towingChain", "superbwarfare", "TowingChainMixin"),
-    BETTER_COMBAT(Section.FIX_OTHER_MODS, "betterCombatLookups", "bettercombat", "TwoHandCheckMixin,WeaponLookupMixin"),
-    TACZ_WORKBENCH(Section.FIX_OTHER_MODS, "taczWorkbench", "tacz", "TableRendererMixin,ModelFlushMixin"),
-    AETHER_CAPES(Section.FIX_OTHER_MODS, "aetherCapes", "aether", "CapeLookupMixin"),
-    CATS(Section.FIX_OTHER_MODS, "catOutlines", "laowu", "CatIndicatorsMixin,CreateLoadedMixin"),
-    XAERO(Section.FIX_OTHER_MODS, "xaeroUploads", "xaeroworldmap", "MapUploadMixin"),
-    ITEM_BORDERS(Section.FIX_OTHER_MODS, "itemBorders", "itemborders", "HotbarBordersMixin,ItemBordersMixin"),
-    MONOWIRES(Section.FIX_OTHER_MODS, "monowires", "chromeware", "IdleWireMixin"),
-    RAIN(Section.FIX_OTHER_MODS, "particleRain", "particlerain", "RainBiomeMixin"),
-    MILLENAIRE(Section.FIX_OTHER_MODS, "millenaireFile", "millenaire", "CatalogJobMixin"),
-    CONTINUITY(Section.FIX_OTHER_MODS, "continuityModels", "continuity", "ContinuityWrapMixin,ContinuityGlowListMixin"),
-    LEAVE_CRASH(Section.FIX_OTHER_MODS, "leavingCrash", "seamless_loading_screen", "LeaveShotMixin"),
-    SMALL_FONTS(Section.FIX_OTHER_MODS, "smallFonts", "immediatelyfast", "FontPagesMixin"),
-    UNBOUND_KEYS(Section.FIX_OTHER_MODS, "unboundKeys", "", "UnboundKeyMixin,UnboundMouseMixin");
+    UPDATE_NOTICE(Section.UPDATES, "updateNotice", false, "", ""),
+    RESEARCH_TABLE(Section.THAUMCRAFT, "researchTable", false, "thaumcraft", ""),
+    BOOK_SCALE(Section.THAUMCRAFT, "scaleThaumonomicon", false, "thaumcraft", ""),
+    BOOK_FILL(Section.THAUMCRAFT, "expandTree", false, "thaumcraft", ""),
+    RESEARCH_HINTS(Section.THAUMCRAFT, "researchHints", false, "thaumcraft", ""),
+    RISK(Section.THAUMCRAFT, "instabilityNumber", false, "thaumcraft", ""),
+    AUTO_CLAIM(Section.THAUMCRAFT, "autoClaim", false, "thaumcraft", ""),
+    BREAK_ODDS(Section.THAUMCRAFT, "deconstructionOdds", false, "thaumcraft", ""),
+    WAND_PARTS(Section.THAUMCRAFT, "wandParts", false, "thaumcraft", ""),
+    SCAN_STATUS(Section.THAUMCRAFT, "scanStatus", false, "thaumcraft,salisarcana", ""),
+    VIS_JOURNAL(Section.THAUMCRAFT, "visInLootJournal", false, "thaumcraft,loot_journal", ""),
+    LENS_NAMES(Section.THAUMCRAFT, "lensNames", true, "thaumcraft", ""),
+    BREAK_SEARCH(Section.EMI, "deconstructionSearch", false, "emi,thaumcraft", ""),
+    INFUSION_SEARCH(Section.EMI, "infusionSearch", false, "emi,thaumcraft", ""),
+    TAB_ORDER(Section.EMI, "recipeTabOrder", false, "emi", ""),
+    SCROLL_PAGES(Section.EMI, "scrollingPages", true, "emi", "JemiRecipeMixin"),
+    CHIPPED_PAGES(Section.EMI, "chippedPages", true, "emi", "JemiSlotBuilderMixin"),
+    MISSING_MARKS(Section.EMI, "missingMarks", true, "emi", "JemiMissingMixin"),
+    ACCEPTS_ONCE(Section.EMI, "acceptsOnce", true, "emi", "AcceptsTooltipMixin"),
+    RELICS_SCALE(Section.RELICS, "relicsScale", false, "relics", ""),
+    GLITCHY_MANTLE(Section.RELICS, "glitchyMantle", true, "relics", "AirWalkMixin"),
+    HELIUM_FLAMINGO(Section.RELICS, "heliumFlamingo", true, "reliquified_artifacts", "FlamingoMixin"),
+    RECIPE_TRAY(Section.HANDS_ON_VANILLA, "recipeTray", false, "handson_vanilla,polymorph,diegesis", "OptionAccessor,RecipeChoiceMixin,ChoosingStationMixin"),
+    WEAPON_POSES(Section.YES_STEVE_MODEL, "weaponPoses", false, "yes_steve_model,kuvalich", ""),
+    WEAPON_ATTACKS(Section.YES_STEVE_MODEL, "weaponAttacks", false, "yes_steve_model,kuvalich", ""),
+    YSM_BLOOD(Section.YES_STEVE_MODEL, "ysmBlood", false, "yes_steve_model,hemodynamics", ""),
+    PISTOL_POSES(Section.YES_STEVE_MODEL, "pistolPoses", true, "yes_steve_model,kuvalich,tacz", "GunKindMixin"),
+    BOTH_HANDS(Section.KUVA_LICH, "bothHands", false, "kuvalich", ""),
+    SBW_CURIOS(Section.SUPERB_WARFARE, "curioLookups", true, "superbwarfare", "WarfareCurioMixin"),
+    SBW_TRACE(Section.SUPERB_WARFARE, "lookTrace", true, "superbwarfare", "LookTraceMixin,LookTwiceMixin"),
+    SBW_PARACHUTE(Section.SUPERB_WARFARE, "parachuteStage", true, "superbwarfare", "ParachuteStageMixin"),
+    SBW_TOWING(Section.SUPERB_WARFARE, "towingChain", true, "superbwarfare", "TowingChainMixin"),
+    VRAM_REPORT(Section.OTHER_MODS, "vramReport", false, "", "TargetOwnerMixin"),
+    BETTER_COMBAT(Section.OTHER_MODS, "betterCombatLookups", true, "bettercombat", "TwoHandCheckMixin,WeaponLookupMixin"),
+    TACZ_WORKBENCH(Section.OTHER_MODS, "taczWorkbench", true, "tacz", "TableRendererMixin,ModelFlushMixin"),
+    AETHER_CAPES(Section.OTHER_MODS, "aetherCapes", true, "aether", "CapeLookupMixin"),
+    CATS(Section.OTHER_MODS, "catOutlines", true, "laowu", "CatIndicatorsMixin,CreateLoadedMixin"),
+    XAERO(Section.OTHER_MODS, "xaeroUploads", true, "xaeroworldmap", "MapUploadMixin"),
+    ITEM_BORDERS(Section.OTHER_MODS, "itemBorders", true, "itemborders", "HotbarBordersMixin,ItemBordersMixin"),
+    MONOWIRES(Section.OTHER_MODS, "monowires", true, "chromeware", "IdleWireMixin"),
+    RAIN(Section.OTHER_MODS, "particleRain", true, "particlerain", "RainBiomeMixin"),
+    MILLENAIRE(Section.OTHER_MODS, "millenaireFile", true, "millenaire", "CatalogJobMixin"),
+    CONTINUITY(Section.OTHER_MODS, "continuityModels", true, "continuity", "ContinuityWrapMixin,ContinuityGlowListMixin"),
+    LEAVE_CRASH(Section.OTHER_MODS, "leavingCrash", true, "seamless_loading_screen", "LeaveShotMixin"),
+    SMALL_FONTS(Section.OTHER_MODS, "smallFonts", true, "immediatelyfast", "FontPagesMixin"),
+    UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 
     /** A page of the settings, and the mod without which there is nothing on it. */
     public enum Section {
-        UPDATES("", "updates", ""),
-        THAUMCRAFT("features", "thaumcraft", "thaumcraft"),
-        EMI("features", "emi", "emi"),
-        RELICS("features", "relics", "relics"),
-        HANDS_ON_VANILLA("features", "hands_on_vanilla", "handson_vanilla"),
-        YES_STEVE_MODEL("features", "yes_steve_model", "yes_steve_model"),
-        KUVA_LICH("features", "kuva_lich", "kuvalich"),
-        GAME("features", "game", ""),
-        FIX_THAUMCRAFT("fixes", "thaumcraft", "thaumcraft"),
-        FIX_EMI("fixes", "emi", "emi"),
-        FIX_RELICS("fixes", "relics", "relics"),
-        FIX_YES_STEVE_MODEL("fixes", "yes_steve_model", "yes_steve_model"),
-        FIX_SUPERB_WARFARE("fixes", "superb_warfare", "superbwarfare"),
-        FIX_OTHER_MODS("fixes", "other_mods", "");
+        UPDATES("updates", ""),
+        THAUMCRAFT("thaumcraft", "thaumcraft"),
+        EMI("emi", "emi"),
+        RELICS("relics", "relics"),
+        HANDS_ON_VANILLA("hands_on_vanilla", "handson_vanilla"),
+        YES_STEVE_MODEL("yes_steve_model", "yes_steve_model"),
+        KUVA_LICH("kuva_lich", "kuvalich"),
+        SUPERB_WARFARE("superb_warfare", "superbwarfare"),
+        OTHER_MODS("other_mods", "");
 
-        /** "features", "fixes" or nothing for a page of its own. */
-        public final String group, key, mod;
+        public final String key, mod;
 
-        Section(String group, String key, String mod) { this.group = group; this.key = key; this.mod = mod; }
-
-        /** As it is called in the file. */
-        String path() { return group.isEmpty() ? key : group + '.' + key; }
+        Section(String key, String mod) { this.key = key; this.mod = mod; }
     }
 
     public final Section section;
     public final String key;
+    /** Repairs or speeds up something that is there, rather than adding to it. */
+    public final boolean fix;
     public final List<String> mods, mixins;
     /** The setting itself, once it is there. */
     BooleanSupplier setting;
 
-    Feature(Section section, String key, String mods, String mixins) {
+    Feature(Section section, String key, boolean fix, String mods, String mixins) {
         this.section = section;
         this.key = key;
+        this.fix = fix;
         this.mods = split(mods);
         this.mixins = split(mixins);
     }

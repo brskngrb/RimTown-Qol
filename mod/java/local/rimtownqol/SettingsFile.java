@@ -39,11 +39,12 @@ public final class SettingsFile {
     }
 
     /**
-     * Up to 1.12 the file had no sections. Gives the text of such a file with its values in the sections of today, or null
-     * when it is a newer one. The layout is section, key and default, in the order they are shown.
+     * Up to 1.12 the file had no sections, and others may come. Gives the text of such a file with its values in the sections of today, or null
+     * when it has just those. The layout is section, key and default, in the order they are shown.
      */
     public static String regroup(List<String> lines, Map<String, Map<String, String>> layout) {
-        if (lines.stream().anyMatch(l -> l.strip().startsWith("["))) return null;
+        List<String> sections = lines.stream().map(String::strip).filter(l -> l.startsWith("[")).toList();
+        if (!sections.isEmpty() && sections.stream().allMatch(l -> layout.containsKey(l.substring(1, l.length() - 1)))) return null;
         Map<String, String> old = values(lines);
         if (old.isEmpty()) return null;
         if (old.containsKey("enabled")) old.put("researchTable", old.get("enabled"));
