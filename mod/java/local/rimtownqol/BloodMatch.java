@@ -19,10 +19,11 @@ import org.slf4j.LoggerFactory;
 /**
  * Hemodynamics draws blood on a face of a model by looking for the body box, and the side of it, that the face lies on.
  * This finds the same ones, with the same sums in the same order, and leaves it only those to look at: none for a face that would stay clean.
+ * What was then drawn on the face is written down, and drawn again from there the next few times.
  */
 public final class BloodMatch {
     private static final String BODY = "breenihilation.hemodynamics.client.body.";
-    private static final MethodHandle FITTING, SKIN, PAINTED, KEY, INVERSE, DRAWN, ARM, LIMB, ENTITY;
+    private static final MethodHandle FITTING, SKIN, PAINTED, KEY, INVERSE, DRAWN, ARM, LIMB, ENTITY, LIGHT, BOXES;
     private static final Direction[] SIDES = Direction.values();
     /** By side, in the order of {@link Direction}. */
     private static final int[] AXIS = {1, 1, 2, 2, 0, 0};
@@ -30,7 +31,7 @@ public final class BloodMatch {
     private static final int[][] SIDE = {{4, 5}, {0, 1}, {2, 3}};
 
     static {
-        MethodHandle[] h = new MethodHandle[9];
+        MethodHandle[] h = new MethodHandle[11];
         try {
             Class<?> fitting = Class.forName(BODY + "BloodBodyFitting"), box = Class.forName(BODY + "BloodBodyFitting$Box");
             h[1] = open(fitting, "skin", Object.class);
@@ -41,11 +42,13 @@ public final class BloodMatch {
             h[6] = open(box, "arm", int.class);
             h[7] = open(box, "limb", int.class);
             h[8] = open(Class.forName(BODY + "BloodBodyDraw"), "entity", Object.class);
+            h[10] = open(fitting, "boxes", List.class);
+            h[9] = open(fitting, "glossLight", int.class);
             h[0] = open(Class.forName(BODY + "BloodBodyDraw"), "fitting", Object.class);
         } catch (Throwable other) {
             LoggerFactory.getLogger("RimTownQoL").warn("Hemodynamics has changed, blood on bodies is drawn its own way", other);
         }
-        FITTING = h[0]; SKIN = h[1]; PAINTED = h[2]; KEY = h[3]; INVERSE = h[4]; DRAWN = h[5]; ARM = h[6]; LIMB = h[7]; ENTITY = h[8];
+        FITTING = h[0]; SKIN = h[1]; PAINTED = h[2]; KEY = h[3]; INVERSE = h[4]; DRAWN = h[5]; ARM = h[6]; LIMB = h[7]; ENTITY = h[8]; LIGHT = h[9]; BOXES = h[10];
     }
 
     private static MethodHandle open(Class<?> owner, String name, Class<?> result, Class<?>... args) throws Exception {
@@ -171,10 +174,6 @@ public final class BloodMatch {
             return made;
         }
 
-        int indexOf(Object box) {
-            for (int i = 0; i < all.length; i++) if (all[i].box == box) return i;
-            return -1;
-        }
     }
 
     /** Counts the faces looked at, over all layers, as they share their boxes. Never 0, which stands for none in {@link Space}. */
@@ -188,17 +187,21 @@ public final class BloodMatch {
     private int face;
     private Memory memory;
 
-    /** What was found for each face of something last time. Faces hardly ever change sides, so only one in four is looked at again. */
+    /** What was drawn on each face of something last time. Blood hardly ever moves on it, so only one face in 64 is looked at again each time. */
     private static final class Memory {
-        static final int TURNS = 4;
+        static final int TURNS = 64;
         private static final Map<Object, Map<Object, Memory>> ALL = new WeakHashMap<>();
         String[] keys = {};
         long[] blood = {};
         float reach;
         int turn;
-        /** Where each face is on the texture, by which it is recognised, and its boxes in the order they come: -2 unknown, -1 none. */
-        float[] u = new float[1024], v = new float[1024];
-        byte[] first = new byte[1024], second = new byte[1024];
+        /** Where the blood is painted, and which parts of the texture can be seen. If either is another one, everything lies elsewhere. */
+        WeakReference<Object> skin = new WeakReference<>(null), texels = skin;
+        /** Where two corners of each face are on the texture, by which it is recognised. */
+        float[] at = new float[4096];
+        boolean[] known = new boolean[1024];
+        /** By face: the pieces it was cut into, and where each corner of each is on the blood, for one pass after the other. Null if it is clean. */
+        float[][] pieces = new float[1024][], places = new float[1024][];
 
         static Memory of(Object entity, Object layer) {
             Map<Object, Memory> mine = ALL.computeIfAbsent(entity, e -> new HashMap<>());
@@ -206,9 +209,9 @@ public final class BloodMatch {
             return mine.computeIfAbsent(layer, l -> new Memory());
         }
 
-        void begin(Box[] boxes, float reach) {
+        void begin(Box[] boxes, float reach, Object skin, Object texels) {
             turn++;
-            boolean same = boxes.length == keys.length && reach == this.reach;
+            boolean same = boxes.length == keys.length && reach == this.reach && this.skin.get() == skin && this.texels.get() == texels;
             for (int i = 0; same && i < boxes.length; i++) same = keys[i].equals(boxes[i].key) && blood[i] == boxes[i].blood;
             if (same) return;
             keys = new String[boxes.length];
@@ -218,51 +221,107 @@ public final class BloodMatch {
                 blood[i] = boxes[i].blood;
             }
             this.reach = reach;
-            Arrays.fill(first, (byte) -2);
+            this.skin = new WeakReference<>(skin);
+            this.texels = new WeakReference<>(texels);
+            Arrays.fill(known, false);
         }
 
         boolean knows(int face, float[] texture) {
-            if (face >= first.length) {
-                int size = face * 2, from = first.length;
-                u = Arrays.copyOf(u, size);
-                v = Arrays.copyOf(v, size);
-                second = Arrays.copyOf(second, size);
-                first = Arrays.copyOf(first, size);
-                Arrays.fill(first, from, size, (byte) -2);
+            if (face >= known.length) {
+                int size = face * 2;
+                at = Arrays.copyOf(at, size * 4);
+                known = Arrays.copyOf(known, size);
+                pieces = Arrays.copyOf(pieces, size);
+                places = Arrays.copyOf(places, size);
             }
-            if (first[face] != -2 && u[face] == texture[0] && v[face] == texture[1] && (face + turn) % TURNS != 0) return true;
-            u[face] = texture[0];
-            v[face] = texture[1];
+            int i = face * 4;
+            if (known[face] && at[i] == texture[0] && at[i + 1] == texture[1] && at[i + 2] == texture[4] && at[i + 3] == texture[5] && (face + turn) % TURNS != 0) return true;
+            at[i] = texture[0];
+            at[i + 1] = texture[1];
+            at[i + 2] = texture[4];
+            at[i + 3] = texture[5];
+            known[face] = false;
             return false;
         }
     }
 
-    /** The boxes, out of all, that decide how this face is drawn. */
-    public List<?> of(Object body, Object layer, List<?> all, float[] quad, float[] texture, float reach, int arm, int limb) {
-        if (FITTING == null) return all;
-        float far = reach + .01F;
+    private int light, written;
+    private boolean writing;
+    private float[] cut, notes = new float[64];
+
+    public static int asked, missed;
+
+    /** The boxes of what is being drawn, none if it is clean. */
+    public List<?> boxes(Object body) {
+        if (FITTING == null) return List.of();
         try {
             Object fitting = (Object) FITTING.invokeExact(body);
+            return fitting == null || (Object) SKIN.invokeExact(fitting) == null ? List.of() : (List<?>) BOXES.invokeExact(fitting);
+        } catch (Throwable t) {
+            throw new IllegalStateException(t);
+        }
+    }
+
+    /** Moves on to the next face. True if it is known what to draw on it: see {@link #pieces}. Otherwise what is drawn next is to be noted. */
+    public boolean next(Object body, Object layer, List<?> all, float[] texture, float reach, int arm, int limb, Object texels) {
+        writing = false;
+        if (FITTING == null) return false;
+        try {
+            Object fitting = (Object) FITTING.invokeExact(body);
+            if (fitting == null) return false;
             if (fitting != fitted) {
-                boxes = Boxes.of(fitting, all, arm, limb, far);
+                boxes = Boxes.of(fitting, all, arm, limb, reach + .01F);
                 fitted = fitting;
+                light = (int) LIGHT.invokeExact(fitting);
                 memory = Memory.of((Object) ENTITY.invokeExact(body), layer);
-                memory.begin(boxes.all, reach);
+                memory.begin(boxes.all, reach, (Object) SKIN.invokeExact(fitting), texels);
                 face = -1;
             }
         } catch (Throwable t) {
             throw new IllegalStateException(t);
         }
+        asked++;
+        if (memory.knows(++face, texture)) return true;
+        missed++;
+        writing = true;
+        written = 0;
+        cut = null;
+        return false;
+    }
+
+    /** What the face is cut into, or null if it is clean. */
+    public float[] pieces() { return memory.pieces[face]; }
+
+    public float[] places() { return memory.places[face]; }
+
+    public int light() { return light; }
+
+    public float[] cut(float[] pieces) { return cut = pieces; }
+
+    public void place(float u, float v) {
+        if (!writing) return;
+        if (written + 2 > notes.length) notes = Arrays.copyOf(notes, notes.length * 2);
+        notes[written++] = u;
+        notes[written++] = v;
+    }
+
+    /** The face is done. */
+    public void noted() {
+        if (!writing) return;
+        writing = false;
+        memory.known[face] = true;
+        memory.pieces[face] = written == 0 ? null : cut;
+        float[] old = memory.places[face];
+        if (written == 0) memory.places[face] = null;
+        else if (old != null && old.length == written) System.arraycopy(notes, 0, old, 0, written);
+        else memory.places[face] = Arrays.copyOf(notes, written);
+    }
+
+    /** The boxes, out of all, that decide how this face is drawn. */
+    public List<?> deciding(List<?> all, float[] quad, float reach) {
+        if (!writing) return all;
         found.clear();
-        face++;
-        if (!memory.knows(face, texture)) {
-            search(quad, reach, far);
-            memory.first[face] = (byte) (found.isEmpty() ? -1 : boxes.indexOf(found.getFirst()));
-            memory.second[face] = (byte) (found.size() < 2 ? -1 : boxes.indexOf(found.get(1)));
-        } else if (memory.first[face] >= 0) {
-            found.add(boxes.all[memory.first[face]].box);
-            if (memory.second[face] >= 0) found.add(boxes.all[memory.second[face]].box);
-        }
+        search(quad, reach, reach + .01F);
         return found;
     }
 
