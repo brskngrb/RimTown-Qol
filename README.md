@@ -71,6 +71,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - **VRAM**：搭配 ImmediatelyFast 時，少用的字型先用小張字型圖，裝滿才換大張。全螢幕特效 30 秒沒用到就釋放暫存畫布，需要時立刻重建。
 - **Hemodynamics 身上血跡**：先排除不可能沾到的身體部位，並記住每個面的結果分批更新。YSM 模型沾血時，畫一次玩家約省四成時間；血跡位置最多晚三次繪製更新。
 - **Hemodynamics 地面血跡**：只處理附近的血跡，遠處的走近才算。
+- **Accelerated Rendering 相容**（要另外安裝該模組）：冰與火之歌的龍、海蛇等模型也存進顯示卡，不必每一幀重算；赤毒奴僕的外框不會消失。
 - **研究桌**：要素數量的文字合併成一次畫出，畫面不變。
 - **`/rimtownqol vram`**：列出每張貼圖與緩衝佔用多少 VRAM，存到 `logs/rimtownqol-vram.txt`。
 
@@ -101,7 +102,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 1. 安裝 **JDK 21 或更新版本**（要 JDK，不是 JRE），並把 `JAVA_HOME` 設成它的位置。
 2. 準備一個 **Minecraft 1.21.1 + NeoForge 21.1.x** 的實例，先啟動過一次讓啟動器下載好檔案。
 3. 在該實例的 `mods/` 放入以下模組。這些只有編譯時全部需要，遊玩時不必全裝：
-   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics
+   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering
 4. 執行，後面接實例的遊戲資料夾（裡面有 `mods` 的那一層）：
 
    ```bash

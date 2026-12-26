@@ -63,6 +63,8 @@ public enum Feature {
     SMALL_FONTS(Section.OTHER_MODS, "smallFonts", true, "immediatelyfast", "FontPagesMixin"),
     BLOOD_FITTING(Section.OTHER_MODS, "bloodFitting", true, "hemodynamics", "BloodMatchMixin"),
     BLOOD_STAINS(Section.OTHER_MODS, "bloodStains", true, "hemodynamics", "BloodStainMixin,BloodSpaceMixin,BloodStainsMixin"),
+    DRAGON_MODELS(Section.OTHER_MODS, "dragonModels", true, "uranus,acceleratedrendering", "UranusMeshMixin"),
+    KUVA_OUTLINES(Section.OTHER_MODS, "kuvaOutlines", true, "kuvalich,acceleratedrendering", "KuvaHullMixin"),
     IDLE_CANVASES(Section.OTHER_MODS, "idleCanvases", true, "", "EffectCanvasMixin,EffectPassMixin"),
     UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 
