@@ -7,7 +7,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 | `mod/` | RimTownQoL 模組原始碼，功能見下方 |
 | `resourcepacks/AR_zh_tw/` | 模組包的繁體中文（台灣）翻譯補完 |
 | `resourcepacks/TBS_small_particles/` | 縮小 Gathering Torches Become Sunlight 的粒子貼圖，節省 VRAM |
-| `resourcepacks/KuvaLich_simple/` | 把 Kuva Lich 的武器、模組圖示與卡片外框改成接近原版的像素風，手持近戰武器改為平面模型 |
+| `resourcepacks/KuvaLich_simple/` | 把 Kuva Lich 的武器、模組圖示與卡片外框改成接近原版的像素風；拿在手上仍是原本的 3D 模型 |
 
 ## 安裝
 
