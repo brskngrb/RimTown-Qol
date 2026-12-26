@@ -1,7 +1,9 @@
 package local.rimtownqol;
 
 import dev.tc4port.thaumcraft.api.aspect.AspectId;
+import dev.tc4port.thaumcraft.api.aspect.BuiltinAspects;
 import dev.tc4port.thaumcraft.api.wand.WandPartApi;
+import dev.tc4port.thaumcraft.api.wand.WandRodSpec;
 import dev.tc4port.thaumcraft.aspect.AspectCatalog;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +31,7 @@ public final class WandParts {
             MutableComponent line = Component.translatable("item.capacity.text").append(" " + rod.capacity()).withStyle(ChatFormatting.GOLD);
             if (!rod.staff()) line.append(Component.translatable("rimtownqol.sceptre", WandPartApi.maximumCentivis(rod.materialId(), true) / 100).withStyle(ChatFormatting.GRAY));
             lines.add(line);
+            effects(rod, lines);
         });
         WandPartApi.cap(stack).ifPresent(cap -> {
             lines.add(cost(cap.baseCostModifier()));
@@ -43,6 +46,35 @@ public final class WandParts {
             lines.add(line.append(Component.literal(": ").withStyle(ChatFormatting.GRAY)).append(cost(cap.specialCostModifier())));
         });
         return lines;
+    }
+
+    /** What a wand with this rod does by itself, which is otherwise only told in the Thaumonomicon. */
+    private static void effects(WandRodSpec rod, List<Component> lines) {
+        switch (rod.recharge().mode()) {
+            case ASPECT -> rod.recharge().aspect().ifPresent(aspect -> effect(lines, "recharge", AspectCatalog.tooltipName(aspect)));
+            case ANY -> effect(lines, "recharge_any");
+            case NONE -> {}
+        }
+        // these are not in the rod's own data
+        switch (rod.materialId().serialized()) {
+            case "tainted_magic:warpwood", "tainted_magic:warpwood_staff" -> effect(lines, "warpwood");
+            case "forbidden_magic:infernal" -> {
+                effect(lines, "infernal", AspectCatalog.tooltipName(BuiltinAspects.IGNIS));
+                effect(lines, "infernal_ward");
+            }
+            case "forbidden_magic:tainted" -> {
+                effect(lines, "tainted");
+                effect(lines, "tainted_feed");
+            }
+            case "forbidden_magic:profane" -> effect(lines, "profane");
+            case "forbidden_magic:neutronium", "forbidden_magic:neutronium_staff" -> effect(lines, "neutronium");
+            default -> {}
+        }
+        if (rod.runes()) effect(lines, "potency");
+    }
+
+    private static void effect(List<Component> lines, String key, Object... values) {
+        lines.add(Component.translatable("rimtownqol.rod." + key, values).withStyle(ChatFormatting.AQUA));
     }
 
     /** Thaumcraft never lets vis costs fall below a tenth. */

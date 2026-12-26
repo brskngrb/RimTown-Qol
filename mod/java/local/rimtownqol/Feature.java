@@ -33,6 +33,7 @@ public enum Feature {
     MISSING_MARKS(Section.EMI, "missingMarks", true, "emi", "JemiMissingMixin"),
     ACCEPTS_ONCE(Section.EMI, "acceptsOnce", true, "emi", "AcceptsTooltipMixin"),
     RELICS_SCALE(Section.RELICS, "relicsScale", false, "relics", ""),
+    RELIC_LINES(Section.RELICS, "relicLines", true, "relics", "JustifiedTextMixin,RelicTooltipMixin"),
     GLITCHY_MANTLE(Section.RELICS, "glitchyMantle", true, "relics", "AirWalkMixin"),
     HELIUM_FLAMINGO(Section.RELICS, "heliumFlamingo", true, "reliquified_artifacts", "FlamingoMixin"),
     RECIPE_TRAY(Section.HANDS_ON_VANILLA, "recipeTray", false, "handson_vanilla,polymorph,diegesis", "OptionAccessor,RecipeChoiceMixin,ChoosingStationMixin"),
