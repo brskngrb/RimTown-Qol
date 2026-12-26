@@ -16,6 +16,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.regex.Matcher;
@@ -51,7 +52,7 @@ public final class BreakSearch {
     }
 
     /** What the player may know about; taken once per search. */
-    private static final class Known {
+    static final class Known {
         private final Set<String> scanned;
         private final Set<AspectId> aspects = new HashSet<>();
 
@@ -62,10 +63,16 @@ public final class BreakSearch {
             if (data != null) for (AspectId a : AspectCatalog.definitions().keySet()) if (data.knowsAspect(a)) aspects.add(a);
         }
 
+        /** Empty for what the player has not scanned or cannot read. */
+        Map<AspectId, Integer> aspects(ItemStack item) {
+            if (item.isEmpty() || scanned.isEmpty() || !scanned.contains("@" + ScanManager.itemHash(item))) return Map.of();
+            Map<AspectId, Integer> amounts = AspectQueryApi.item(item).amounts();
+            return aspects.containsAll(amounts.keySet()) ? amounts : Map.of();
+        }
+
         BreakOdds odds(EmiStack stack) {
             ItemStack item = stack.getItemStack();
-            if (item.isEmpty() || scanned.isEmpty() || !scanned.contains("@" + ScanManager.itemHash(item))) return null;
-            if (!aspects.containsAll(AspectQueryApi.item(item).amounts().keySet())) return null;
+            if (aspects(item).isEmpty()) return null;
             BreakOdds odds = BreakOdds.of(item);
             return odds.primals().isEmpty() ? null : odds;
         }
@@ -120,7 +127,7 @@ public final class BreakSearch {
         return Set.of();
     }
 
-    private static List<String> names(AspectId id) {
+    static List<String> names(AspectId id) {
         List<String> names = new ArrayList<>(List.of(id.value().getPath(), AspectCatalog.name(id).getString().toLowerCase(Locale.ROOT)));
         for (String part : AspectCatalog.description(id).getString().toLowerCase(Locale.ROOT).split("[、,，;；/]")) if (!part.isBlank()) names.add(part.strip());
         return names;

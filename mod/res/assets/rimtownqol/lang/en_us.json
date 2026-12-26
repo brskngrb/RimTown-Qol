@@ -37,8 +37,15 @@
   "rimtownqol.needs.scan": "Undiscovered research (scan related things for a clue)",
   "rimtownqol.needs.unknown": "Undiscovered research (find a clue first)",
   "rimtownqol.sceptre": " (sceptre %s)",
+  "rimtownqol.config.held_poses": "Kuva Lich weapons: own poses and attacks on Yes Steve Model; both hands in first person",
+  "rimtownqol.config.ysm_blood": "Hemodynamics: blood on Yes Steve Model players (blood must be on in Hemodynamics)",
   "rimtownqol.config.break_odds": "Show primal aspects and odds of deconstruction in tooltips",
   "rimtownqol.break.total": "Deconstruction: %s primal in total",
   "rimtownqol.break.each": "Success %s, each kind %s",
-  "rimtownqol.break.one": "Success %s, then always %s"
+  "rimtownqol.break.one": "Success %s, then always %s",
+  "rimtownqol.infusion.need": "Infusion essentia, one of this item:",
+  "rimtownqol.infusion.need_for": "Essentia for %s, one of this item:",
+  "rimtownqol.infusion.some": "%1$s: %3$s of %2$s (%4$s needed)",
+  "rimtownqol.infusion.none": "%s: none of %s",
+  "rimtownqol.infusion.spare": "Left over: %s"
 }

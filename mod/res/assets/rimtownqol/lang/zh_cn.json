@@ -37,8 +37,15 @@
   "rimtownqol.needs.scan": "未发现的研究（扫描相关事物可获得线索）",
   "rimtownqol.needs.unknown": "未发现的研究（需先获得线索）",
   "rimtownqol.sceptre": "（权杖 %s）",
+  "rimtownqol.config.held_poses": "Kuva Lich 武器：YSM 专属姿势与攻击动作，第一人称双手握持",
+  "rimtownqol.config.ysm_blood": "Hemodynamics：YSM 模型也会沾血（需在 Hemodynamics 设置开启血迹）",
   "rimtownqol.config.break_odds": "在提示中显示解构所得的初始要素与概率",
   "rimtownqol.break.total": "解构：初始要素共 %s",
   "rimtownqol.break.each": "成功率 %s，每种 %s",
-  "rimtownqol.break.one": "成功率 %s，成功时得到 %s"
+  "rimtownqol.break.one": "成功率 %s，成功时得到 %s",
+  "rimtownqol.infusion.need": "注魔所需源质（每个此物品）：",
+  "rimtownqol.infusion.need_for": "%s 注魔所需源质（每个此物品）：",
+  "rimtownqol.infusion.some": "%1$s：需要 %2$s，每个提供 %3$s（要 %4$s 个）",
+  "rimtownqol.infusion.none": "%s：需要 %s，此物品没有",
+  "rimtownqol.infusion.spare": "每个多出其他要素 %s"
 }

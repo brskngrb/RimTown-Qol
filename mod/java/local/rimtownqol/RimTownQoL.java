@@ -24,12 +24,17 @@ public final class RimTownQoL {
         if (thaumcraft) GuiPlus.start(bus);
         if (thaumcraft) WandParts.start();
         if (thaumcraft) AutoClaim.start();
-        if (thaumcraft) BreakTooltip.start(bus);
+        if (thaumcraft) {
+            BreakTooltip.start(bus);
+            if (ModList.get().isLoaded("emi")) local.rimtownqol.emi.InfusionSearch.start();
+        }
         if (thaumcraft && ModList.get().isLoaded("loot_journal") && ModList.get().isLoaded("curios")) VisJournal.start();
         if (thaumcraft && ModList.get().isLoaded("salisarcana")) ScanStatus.start();
         if (relics) RelicsScale.register();
         if (ModList.get().isLoaded("emi")) local.rimtownqol.emi.RecipeTabs.start();
         HandsOnPolymorph.start();
         VramReport.start();
+        if (ModList.get().isLoaded("yes_steve_model")) local.rimtownqol.ysm.HeldPoses.start(bus);
+        if (local.rimtownqol.hemomixin.OnlyWhenNeeded.needed()) local.rimtownqol.hemo.HemoYsm.start();
     }
 }

@@ -1,0 +1,140 @@
+{
+  "weapons": {
+    "kuvalich:gram_prime": {"hold": {"RightArm": [-28, -30, 0], "RightForeArm": [-62, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [25, 0, 0], "LeftArm": [-38, 42, 0], "LeftForeArm": [-48, 0, 0]}, "attack": "greatsword"},
+    "kuvalich:paracesis": {"hold": {"RightArm": [-30, 8, 8], "RightForeArm": [-95, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [22, 0, 0], "LeftArm": [-55, 62, 0], "LeftForeArm": [-75, 0, 0]}, "attack": "greatsword"},
+    "kuvalich:prisma_veritux": {"hold": {"RightArm": [-22, -28, 0], "RightForeArm": [-50, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [42, 0, 0], "LeftArm": [-36, 44, 0], "LeftForeArm": [-38, 0, 0]}, "attack": "greatsword"},
+    "kuvalich:vitrica": {"hold": {"RightArm": [-38, 14, 0], "RightForeArm": [-55, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [8, 0, 0], "LeftArm": [-52, 62, 0], "LeftForeArm": [-50, 0, 0]}, "attack": "greatsword"},
+    "kuvalich:arca_titron": {"hold": {"RightArm": [-8, -22, 5], "RightForeArm": [-40, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [56, 0, 0], "LeftArm": [-28, 45, 0], "LeftForeArm": [-32, 0, 0]}, "attack": "hammer"},
+    "kuvalich:kuva_shildeg": {"hold": {"RightArm": [-8, -20, 5], "RightForeArm": [-46, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [50, 0, 0], "LeftArm": [-28, 45, 0], "LeftForeArm": [-36, 0, 0]}, "attack": "hammer"},
+    "kuvalich:sancti_magistar": {"hold": {"RightArm": [-20, 8, 8], "RightForeArm": [-66, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [14, 0, 0], "LeftArm": [-38, 58, 0], "LeftForeArm": [-62, 0, 0]}, "attack": "hammer"},
+    "kuvalich:caustacyst": {"hold": {"RightArm": [-15, 12, 14], "RightForeArm": [-75, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [0, 0, 0], "LeftArm": [-36, 58, 0], "LeftForeArm": [-72, 0, 0]}, "attack": "scythe"},
+    "kuvalich:reaper_prime": {"hold": {"RightArm": [-18, 12, 14], "RightForeArm": [-70, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [10, 0, 0], "LeftArm": [-36, 58, 0], "LeftForeArm": [-68, 0, 0]}, "attack": "scythe"},
+    "kuvalich:guandao_prime": {"hold": {"RightArm": [-38, 14, 16], "RightForeArm": [-50, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [0, 0, 0], "LeftArm": [-52, 60, 0], "LeftForeArm": [-50, 0, 0]}, "attack": "polearm"},
+    "kuvalich:destreza_prime": {"hold": {"RightArm": [-50, -10, 0], "RightForeArm": [-20, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [40, 0, 0], "LeftArm": [35, 0, 0], "LeftForeArm": [-50, 60, 0]}, "attack": "rapier"},
+    "kuvalich:kuva_ghoulsaw": {"hold": {"RightArm": [15, 0, 5], "RightForeArm": [-70, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [55, 0, 0], "LeftArm": [-30, 40, 0], "LeftForeArm": [-45, 0, 0]}, "attack": "saw"},
+    "kuvalich:pennant": {"hold": {"RightArm": [-20, -20, 0], "RightForeArm": [-105, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [30, 0, 0], "LeftArm": [-45, 50, 0], "LeftForeArm": [-80, 0, 0]}, "attack": "nikana"},
+    "kuvalich:machete": {"hold": {"RightArm": [-8, 0, 6], "RightForeArm": [-35, 0, 0], "RightHand": [0, 0, 0], "RightHandLocator": [25, 0, 0]}, "attack": "cutlass"},
+    "kuvalich:kuva_bramma": {"hold": {"AllBody": [0, 0, 0], "UpBody": [0, 0, 0], "Arm": [0, 0, 0, 0.8], "RightArm": [-88, -4, 0], "RightForeArm": [0, 0, 0], "LeftArm": [-70, 45, 0], "LeftForeArm": [-85, 0, 0]}},
+    "kuvalich:kuva_twin_stubbas": {"hold": {"AllBody": [0, 0, 0], "UpBody": [0, 0, 0], "Arm": [0, 0, 0, 0.8], "RightArm": [-40, -5, 0], "RightForeArm": [-45, 0, 0], "LeftArm": [-40, 5, 0], "LeftForeArm": [-45, 0, 0]}}
+  },
+  "attacks": {
+    "greatsword": [
+      {"length": 0.55, "keys": [
+        {"t": 0.26, "UpBody": [0, 25, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0]},
+        {"t": 0.5, "UpBody": [5, -30, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [5, -30, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0]}
+      ]},
+      {"length": 0.55, "keys": [
+        {"t": 0.26, "UpBody": [5, -30, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0]},
+        {"t": 0.5, "UpBody": [0, 25, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [0, 25, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0]}
+      ]},
+      {"length": 0.6, "keys": [
+        {"t": 0.3, "UpBody": [-10, 0, 0], "RightArm": [-160, -15, 0], "RightForeArm": [-35, 0, 0], "RightHandLocator": [10, 0, 0], "LeftArm": [-160, 20, 0], "LeftForeArm": [-35, 0, 0]},
+        {"t": 0.5, "UpBody": [18, 0, 0], "RightArm": [-45, -22, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-48, 32, 0], "LeftForeArm": [0, 0, 0], "ease": "out"},
+        {"t": 0.72, "UpBody": [18, 0, 0], "RightArm": [-45, -22, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-48, 32, 0], "LeftForeArm": [0, 0, 0]}
+      ]}
+    ],
+    "hammer": [
+      {"length": 0.7, "keys": [
+        {"t": 0.35, "UpBody": [-10, 0, 0], "RightArm": [-160, -15, 0], "RightForeArm": [-35, 0, 0], "RightHandLocator": [10, 0, 0], "LeftArm": [-160, 20, 0], "LeftForeArm": [-35, 0, 0]},
+        {"t": 0.52, "UpBody": [18, 0, 0], "RightArm": [-45, -22, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-48, 32, 0], "LeftForeArm": [0, 0, 0], "ease": "out"},
+        {"t": 0.74, "UpBody": [18, 0, 0], "RightArm": [-45, -22, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-48, 32, 0], "LeftForeArm": [0, 0, 0]}
+      ]},
+      {"length": 0.65, "keys": [
+        {"t": 0.32, "UpBody": [0, 35, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0]},
+        {"t": 0.55, "UpBody": [5, -40, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0], "ease": "out"},
+        {"t": 0.72, "UpBody": [5, -40, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0]}
+      ]}
+    ],
+    "scythe": [
+      {"length": 0.6, "keys": [
+        {"t": 0.26, "UpBody": [0, 40, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0]},
+        {"t": 0.5, "UpBody": [5, -45, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [5, -45, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0]}
+      ]},
+      {"length": 0.6, "keys": [
+        {"t": 0.26, "UpBody": [5, -40, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0]},
+        {"t": 0.5, "UpBody": [0, 45, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [0, 45, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0]}
+      ]},
+      {"length": 0.6, "keys": [
+        {"t": 0.26, "UpBody": [10, 25, 0], "RightArm": [-10, 35, 0], "RightForeArm": [-15, 0, 0], "RightHandLocator": [60, 0, 0], "LeftArm": [-25, 70, 0], "LeftForeArm": [-25, 0, 0]},
+        {"t": 0.5, "UpBody": [-8, -25, 0], "RightArm": [-130, -35, 0], "RightForeArm": [-10, 0, 0], "RightHandLocator": [50, 0, 0], "LeftArm": [-130, 15, 0], "LeftForeArm": [-15, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [-8, -25, 0], "RightArm": [-130, -35, 0], "RightForeArm": [-10, 0, 0], "RightHandLocator": [50, 0, 0], "LeftArm": [-130, 15, 0], "LeftForeArm": [-15, 0, 0]}
+      ]}
+    ],
+    "polearm": [
+      {"length": 0.45, "keys": [
+        {"t": 0.26, "UpBody": [0, 25, 0], "RightArm": [25, 5, 10], "RightForeArm": [-95, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-20, 55, 0], "LeftForeArm": [-60, 0, 0]},
+        {"t": 0.5, "UpBody": [8, -20, 0], "RightArm": [-80, -12, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-70, 30, 0], "LeftForeArm": [0, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [8, -20, 0], "RightArm": [-80, -12, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-70, 30, 0], "LeftForeArm": [0, 0, 0]}
+      ]},
+      {"length": 0.55, "keys": [
+        {"t": 0.26, "UpBody": [0, 35, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0]},
+        {"t": 0.5, "UpBody": [5, -40, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [5, -40, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0]}
+      ]},
+      {"length": 0.6, "keys": [
+        {"t": 0.3, "UpBody": [-10, 0, 0], "RightArm": [-160, -15, 0], "RightForeArm": [-35, 0, 0], "RightHandLocator": [10, 0, 0], "LeftArm": [-160, 20, 0], "LeftForeArm": [-35, 0, 0]},
+        {"t": 0.5, "UpBody": [18, 0, 0], "RightArm": [-45, -22, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-48, 32, 0], "LeftForeArm": [0, 0, 0], "ease": "out"},
+        {"t": 0.72, "UpBody": [18, 0, 0], "RightArm": [-45, -22, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-48, 32, 0], "LeftForeArm": [0, 0, 0]}
+      ]}
+    ],
+    "rapier": [
+      {"length": 0.35, "keys": [
+        {"t": 0.26, "UpBody": [0, 25, 0], "RightArm": [30, 0, 8], "RightForeArm": [-115, 0, 0], "RightHandLocator": [80, 0, 0]},
+        {"t": 0.5, "UpBody": [6, -20, 0], "RightArm": [-86, -8, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [88, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [6, -20, 0], "RightArm": [-86, -8, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [88, 0, 0]}
+      ]},
+      {"length": 0.35, "keys": [
+        {"t": 0.26, "UpBody": [0, 20, 0], "RightArm": [10, 0, 8], "RightForeArm": [-130, 0, 0], "RightHandLocator": [95, 0, 0]},
+        {"t": 0.5, "UpBody": [2, -20, 0], "RightArm": [-105, -12, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [98, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [2, -20, 0], "RightArm": [-105, -12, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [98, 0, 0]}
+      ]},
+      {"length": 0.38, "keys": [
+        {"t": 0.26, "UpBody": [0, 0, 0], "RightArm": [-85, 45, 0], "RightForeArm": [-40, 0, 0], "RightHandLocator": [60, 0, 0]},
+        {"t": 0.5, "UpBody": [0, -15, 0], "RightArm": [-80, -45, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [85, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [0, -15, 0], "RightArm": [-80, -45, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [85, 0, 0]}
+      ]}
+    ],
+    "saw": [
+      {"length": 0.7, "keys": [
+        {"t": 0.2, "UpBody": [0, 15, 0], "RightArm": [20, 10, 8], "RightForeArm": [-80, 0, 0], "RightHandLocator": [50, 0, 0], "LeftArm": [-20, 45, 0], "LeftForeArm": [-55, 0, 0]},
+        {"t": 0.38, "ease": "out", "UpBody": [10, -10, 0], "RightArm": [-45, -15, 0], "RightForeArm": [-30, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-60, 40, 0], "LeftForeArm": [-20, 0, 0]},
+        {"t": 0.5, "UpBody": [12, -12, 0], "RightArm": [-50, -22, 0], "RightForeArm": [-22, 0, 0], "RightHandLocator": [66, 0, 0], "LeftArm": [-62, 36, 0], "LeftForeArm": [-18, 0, 0]},
+        {"t": 0.62, "UpBody": [10, -6, 0], "RightArm": [-45, -8, 0], "RightForeArm": [-28, 0, 0], "RightHandLocator": [74, 0, 0], "LeftArm": [-60, 44, 0], "LeftForeArm": [-20, 0, 0]},
+        {"t": 0.76, "UpBody": [12, -12, 0], "RightArm": [-50, -20, 0], "RightForeArm": [-22, 0, 0], "RightHandLocator": [66, 0, 0], "LeftArm": [-62, 36, 0], "LeftForeArm": [-18, 0, 0]}
+      ]}
+    ],
+    "nikana": [
+      {"length": 0.42, "keys": [
+        {"t": 0.26, "UpBody": [-5, 20, 0], "RightArm": [-140, 25, 0], "RightForeArm": [-40, 0, 0], "RightHandLocator": [30, 0, 0], "LeftArm": [-140, 60, 0], "LeftForeArm": [-40, 0, 0]},
+        {"t": 0.5, "UpBody": [12, -25, 0], "RightArm": [-40, -45, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [80, 0, 0], "LeftArm": [-45, 10, 0], "LeftForeArm": [0, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [12, -25, 0], "RightArm": [-40, -45, 0], "RightForeArm": [0, 0, 0], "RightHandLocator": [80, 0, 0], "LeftArm": [-45, 10, 0], "LeftForeArm": [0, 0, 0]}
+      ]},
+      {"length": 0.42, "keys": [
+        {"t": 0.26, "UpBody": [8, -25, 0], "RightArm": [-25, -55, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [80, 0, 0], "LeftArm": [-30, 5, 0], "LeftForeArm": [-10, 0, 0]},
+        {"t": 0.5, "UpBody": [-5, 20, 0], "RightArm": [-120, 40, 0], "RightForeArm": [-10, 0, 0], "RightHandLocator": [60, 0, 0], "LeftArm": [-120, 65, 0], "LeftForeArm": [-25, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [-5, 20, 0], "RightArm": [-120, 40, 0], "RightForeArm": [-10, 0, 0], "RightHandLocator": [60, 0, 0], "LeftArm": [-120, 65, 0], "LeftForeArm": [-25, 0, 0]}
+      ]},
+      {"length": 0.42, "keys": [
+        {"t": 0.26, "UpBody": [0, 25, 0], "RightArm": [-70, 50, 0], "RightForeArm": [-20, 0, 0], "RightHandLocator": [70, 0, 0], "LeftArm": [-75, 75, 0], "LeftForeArm": [-30, 0, 0]},
+        {"t": 0.5, "UpBody": [5, -30, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [5, -30, 0], "RightArm": [-75, -50, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "LeftArm": [-75, 5, 0], "LeftForeArm": [-5, 0, 0]}
+      ]}
+    ],
+    "cutlass": [
+      {"length": 0.4, "keys": [
+        {"t": 0.26, "UpBody": [-4, 18, 0], "RightArm": [-130, 30, 0], "RightForeArm": [-45, 0, 0], "RightHandLocator": [30, 0, 0]},
+        {"t": 0.5, "UpBody": [8, -18, 0], "RightArm": [-40, -35, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [75, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [8, -18, 0], "RightArm": [-40, -35, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [75, 0, 0]}
+      ]},
+      {"length": 0.4, "keys": [
+        {"t": 0.26, "UpBody": [0, -18, 0], "RightArm": [-70, -55, 0], "RightForeArm": [-50, 0, 0], "RightHandLocator": [80, 0, 0]},
+        {"t": 0.5, "UpBody": [0, 18, 0], "RightArm": [-80, 45, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0], "ease": "out"},
+        {"t": 0.68, "UpBody": [0, 18, 0], "RightArm": [-80, 45, 0], "RightForeArm": [-5, 0, 0], "RightHandLocator": [85, 0, 0]}
+      ]}
+    ]
+  }
+}

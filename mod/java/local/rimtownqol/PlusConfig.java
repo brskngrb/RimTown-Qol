@@ -3,10 +3,13 @@ package local.rimtownqol;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class PlusConfig {
+    public static boolean heldPoses() { return !SPEC.isLoaded() || HELD_POSES.get(); }
+    public static boolean ysmBlood() { return !SPEC.isLoaded() || YSM_BLOOD.get(); }
+
     enum Order { GTNH, NAME, AMOUNT }
 
     static final ModConfigSpec SPEC;
-    static final ModConfigSpec.BooleanValue ENABLED, FIT, BOOK, EXPAND_TREE, RISK_NUMBER, VIS_JOURNAL, AUTO_CLAIM, BREAK_ODDS;
+    static final ModConfigSpec.BooleanValue ENABLED, FIT, BOOK, EXPAND_TREE, RISK_NUMBER, VIS_JOURNAL, AUTO_CLAIM, BREAK_ODDS, HELD_POSES, YSM_BLOOD;
     static final ModConfigSpec.DoubleValue ZOOM, TABLE_GUI, READING_GUI, TREE_GUI, TREE_ZOOM, RELICS_GUI;
     static final ModConfigSpec.EnumValue<Order> ORDER;
 
@@ -27,6 +30,8 @@ public final class PlusConfig {
         VIS_JOURNAL = b.comment("Show vis that wands and amulets take up in Loot Journal.").translation("rimtownqol.config.vis_journal").define("visInLootJournal", true);
         AUTO_CLAIM = b.comment("Take finished aspects out of deconstruction tables within reach, without opening them").translation("rimtownqol.config.auto_claim").define("autoClaim", true);
         BREAK_ODDS = b.comment("Show the primal aspects a deconstruction table can get out of an item, and the odds").translation("rimtownqol.config.break_odds").define("deconstructionOdds", true);
+        HELD_POSES = b.comment("Yes Steve Model players hold Kuva Lich weapons each in its own way").translation("rimtownqol.config.held_poses").define("heldPoses", true);
+        YSM_BLOOD = b.comment("Hemodynamics blood also shows on Yes Steve Model players; needs blood turned on in Hemodynamics").translation("rimtownqol.config.ysm_blood").define("ysmBlood", true);
         SPEC = b.build();
     }
 

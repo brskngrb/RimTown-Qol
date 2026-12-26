@@ -30,6 +30,10 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 - **解構工作台**：自動領取附近工作台分解出的要素，不用打開介面。
 - **解構機率**：物品的要素提示下方顯示降解後的初始元素、成功率，以及每種元素的機率，方便挑選要解構的物品。在解構工作台畫面不用按 `Shift`；沒掃描過的物品不顯示。
 - **降解搜尋**：在 EMI 搜尋欄輸入 `,` 加要素名稱，例如 `,ignis` 或 `,火`，只列出解構後可能得到該要素的物品，機率最高的排前面。只打 `,` 則依成功率列出全部。可以和其他條件合用，例如 `,ignis @minecraft`、`,ignis -,terra`。只列出掃描過的物品。
+- **注魔原料搜尋**：在 EMI 搜尋欄用 `'` 開頭，列出適合煉成源質的物品，最合適的排前面，提示會寫每種要素要幾個。
+  - `'ordo14 per10`：直接輸入要素與數量。要素可用拉丁文、中文或英文，也可只打開頭。
+  - `'虛無長袍`、`'void robe`：輸入物品名，自動套用它的注魔配方。中英文都能模糊搜尋，少打幾個字或打錯一兩個字母也可以。
+  - 只列出掃描過的物品，不推薦源質結晶、要素安瓿、生怪蛋，以及總共只有 1 點要素的物品。裝備與稀有物品排在最後。
 - **法杖組件**：杖芯顯示容量，杖端顯示減免。
 - **掃描背包物品**（需 Salis Arcana）：顯示掃描結果，例如已掃描過、沒有要素、還缺哪個要素。
 - **魔導透鏡**：修正部分模組物品只顯示代碼、沒有名稱的問題。
@@ -46,6 +50,15 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 
 - **Relics**：在聖物介面按 `Ctrl`＋滾輪縮放。
 - **Polymorph × Hands-On Vanilla**：配方有多種產物時，切換按鈕直接畫在工作站上，點開選擇產物。
+
+### Yes Steve Model（YSM 2.6.5）
+
+- **Kuva Lich 武器姿勢**：每把近戰武器、赤毒布拉瑪與赤毒雙子史度巴各有自己的拿法，走路、蹲下、副手拿東西時都會配合。適用任何 YSM 模型。
+- **Kuva Lich 攻擊動作**：巨劍、錘、鐮刀、長柄、細劍、鋸、野太刀、單手刀各有 2～3 招輪流使用。只改外觀，不影響命中與傷害。
+- **第一人稱雙手握持**：拿 Kuva Lich 的雙手武器時，待機也會用兩隻手握著（副手要空著）；沒裝 YSM 也有效。
+- **血跡**：Hemodynamics 的血跡會貼在 YSM 模型上。要先在 Hemodynamics 的設定裡開啟血跡。
+
+YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關功能。姿勢與動作寫在 `assets/rimtownqol/held_poses.json`，可用材質包覆蓋修改。
 
 ### 效能
 
@@ -74,7 +87,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 1. 安裝 **JDK 21 或更新版本**（要 JDK，不是 JRE），並把 `JAVA_HOME` 設成它的位置。
 2. 準備一個 **Minecraft 1.21.1 + NeoForge 21.1.x** 的實例，先啟動過一次讓啟動器下載好檔案。
 3. 在該實例的 `mods/` 放入以下模組。這些只有編譯時全部需要，遊玩時不必全裝：
-   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum
+   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics
 4. 執行，後面接實例的遊戲資料夾（裡面有 `mods` 的那一層）：
 
    ```bash
@@ -94,7 +107,7 @@ Prism Launcher 的檔案位置會自動尋找。其他啟動器或自訂位置�
 
 ## 授權
 
-- `mod/`：MIT。研究桌貼圖與排列來自 thaumcraft-research-tweaks，見 `mod/res/LICENSE-thaumcraft-research-tweaks.txt`。
+- `mod/`：MIT。研究桌貼圖與排列來自 thaumcraft-research-tweaks，見 `mod/res/LICENSE-thaumcraft-research-tweaks.txt`。YSM 血跡來自 hemoysm（MIT），見 `mod/res/LICENSE-hemoysm.txt`。
 - `resourcepacks/TBS_small_particles/`：GPL-3.0（見該資料夾的 `LICENSE`）。由 FreeFish 的 Gathering Torches Become Sunlight 與其內附的 Photon 貼圖縮小而來。
 - `resourcepacks/KuvaLich_simple/`：CC BY-NC-SA 4.0，由 Roinflam 的 Kuva Lich 貼圖改作，見該資料夾的 `LICENSE.txt`。
 - `resourcepacks/AR_zh_tw/`：翻譯文字，原文的權利屬於各模組作者。

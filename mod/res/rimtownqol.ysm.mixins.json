@@ -1,0 +1,1 @@
+{"required": false, "package": "local.rimtownqol.ysmmixin", "plugin": "local.rimtownqol.ysmmixin.OnlyKnownVersion", "compatibilityLevel": "JAVA_21", "minVersion": "0.8", "client": ["HeldPoseMixin", "GunKindMixin"], "injectors": {"defaultRequire": 0}}
