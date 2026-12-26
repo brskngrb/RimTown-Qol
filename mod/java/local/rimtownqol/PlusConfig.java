@@ -6,7 +6,7 @@ public final class PlusConfig {
     enum Order { GTNH, NAME, AMOUNT }
 
     static final ModConfigSpec SPEC;
-    static final ModConfigSpec.BooleanValue ENABLED, FIT, BOOK, EXPAND_TREE, RISK_NUMBER, VIS_JOURNAL, AUTO_CLAIM;
+    static final ModConfigSpec.BooleanValue ENABLED, FIT, BOOK, EXPAND_TREE, RISK_NUMBER, VIS_JOURNAL, AUTO_CLAIM, BREAK_ODDS;
     static final ModConfigSpec.DoubleValue ZOOM, TABLE_GUI, READING_GUI, TREE_GUI, TREE_ZOOM, RELICS_GUI;
     static final ModConfigSpec.EnumValue<Order> ORDER;
 
@@ -26,6 +26,7 @@ public final class PlusConfig {
         RELICS_GUI = b.comment("GUI scale of the Relics description screens. 0 = chosen by Relics. Even scales are the sharpest.").translation("rimtownqol.config.relics_gui").defineInRange("relicsGuiScale", 0.0, 0.0, 16.0);
         VIS_JOURNAL = b.comment("Show vis that wands and amulets take up in Loot Journal.").translation("rimtownqol.config.vis_journal").define("visInLootJournal", true);
         AUTO_CLAIM = b.comment("Take finished aspects out of deconstruction tables within reach, without opening them").translation("rimtownqol.config.auto_claim").define("autoClaim", true);
+        BREAK_ODDS = b.comment("Show the primal aspects a deconstruction table can get out of an item, and the odds").translation("rimtownqol.config.break_odds").define("deconstructionOdds", true);
         SPEC = b.build();
     }
 

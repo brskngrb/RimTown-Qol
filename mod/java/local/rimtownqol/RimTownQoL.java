@@ -24,6 +24,7 @@ public final class RimTownQoL {
         if (thaumcraft) GuiPlus.start(bus);
         if (thaumcraft) WandParts.start();
         if (thaumcraft) AutoClaim.start();
+        if (thaumcraft) BreakTooltip.start(bus);
         if (thaumcraft && ModList.get().isLoaded("loot_journal") && ModList.get().isLoaded("curios")) VisJournal.start();
         if (thaumcraft && ModList.get().isLoaded("salisarcana")) ScanStatus.start();
         if (relics) RelicsScale.register();

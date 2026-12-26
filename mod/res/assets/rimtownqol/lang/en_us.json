@@ -36,5 +36,9 @@
   "rimtownqol.needs.start": "Start with:",
   "rimtownqol.needs.scan": "Undiscovered research (scan related things for a clue)",
   "rimtownqol.needs.unknown": "Undiscovered research (find a clue first)",
-  "rimtownqol.sceptre": " (sceptre %s)"
+  "rimtownqol.sceptre": " (sceptre %s)",
+  "rimtownqol.config.break_odds": "Show primal aspects and odds of deconstruction in tooltips",
+  "rimtownqol.break.total": "Deconstruction: %s primal in total",
+  "rimtownqol.break.each": "Success %s, each kind %s",
+  "rimtownqol.break.one": "Success %s, then always %s"
 }

@@ -36,5 +36,9 @@
   "rimtownqol.needs.start": "可以先從這裡開始：",
   "rimtownqol.needs.scan": "未發現的研究（掃描相關事物可取得線索）",
   "rimtownqol.needs.unknown": "未發現的研究（需先取得線索）",
-  "rimtownqol.sceptre": "（權杖 %s）"
+  "rimtownqol.sceptre": "（權杖 %s）",
+  "rimtownqol.config.break_odds": "在提示顯示解構所得的初始元素與機率",
+  "rimtownqol.break.total": "解構：初始元素共 %s",
+  "rimtownqol.break.each": "成功率 %s，每種 %s",
+  "rimtownqol.break.one": "成功率 %s，成功時得到 %s"
 }
