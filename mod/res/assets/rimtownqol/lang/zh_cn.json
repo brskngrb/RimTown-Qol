@@ -87,6 +87,8 @@
   "rimtownqol.config.researchHints.tooltip": "研究还锁着时，列出缺哪些前置研究。",
   "rimtownqol.config.instabilityNumber": "注魔风险显示数字",
   "rimtownqol.config.instabilityNumber.tooltip": "用数字取代「轻微」「危险」等文字。",
+  "rimtownqol.config.infusionCheck": "注魔源质检查",
+  "rimtownqol.config.infusionCheck.tooltip": "手持法杖指着注魔祭坛时，比对范围内的源质够不够目前的配方，并显示各要素与总量。源质魔镜另一端的内容不计入。",
   "rimtownqol.config.autoClaim": "自动领取解构要素",
   "rimtownqol.config.autoClaim.tooltip": "自动领取附近解构台做好的要素，不用开介面。",
   "rimtownqol.config.deconstructionOdds": "解构机率提示",
@@ -209,5 +211,15 @@
   "rimtownqol.config.idleCanvases": "特效画布节省 VRAM",
   "rimtownqol.config.idleCanvases.tooltip": "全屏幕特效 30 秒没用到就释放暂存画布，需要时立刻重建。\n\n需重开游戏。",
   "rimtownqol.config.unboundKeys": "未绑定按键洗版",
-  "rimtownqol.config.unboundKeys.tooltip": "修正 Invalid key -1 纪录洗版。\n\n需重开游戏。"
+  "rimtownqol.config.unboundKeys.tooltip": "修正 Invalid key -1 纪录洗版。\n\n需重开游戏。",
+  "rimtownqol.altar.empty": "中央基座没有物品",
+  "rimtownqol.altar.no_recipe": "材料不符合任何注魔配方",
+  "rimtownqol.altar.research": "尚未完成这个配方的研究",
+  "rimtownqol.altar.crafting": "注魔进行中，尚需：",
+  "rimtownqol.altar.enough": "源质足够",
+  "rimtownqol.altar.done": "不需要更多源质",
+  "rimtownqol.altar.short": "源质不足，共缺 %s",
+  "rimtownqol.altar.missing": "缺 %s",
+  "rimtownqol.altar.total": "%s 格内源质总量：%s",
+  "rimtownqol.altar.mirror": "有源质魔镜，另一端未计入"
 }

@@ -24,6 +24,7 @@ public final class RimTownQoL {
         if (thaumcraft) GuiPlus.start(bus);
         if (thaumcraft) WandParts.start();
         if (thaumcraft) AutoClaim.start();
+        if (thaumcraft) InfusionCheck.start(bus);
         if (thaumcraft) {
             BreakTooltip.start(bus);
             if (ModList.get().isLoaded("emi")) local.rimtownqol.emi.InfusionSearch.start();

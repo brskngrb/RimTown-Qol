@@ -19,6 +19,7 @@ public enum Feature {
     BOOK_FILL(Section.THAUMCRAFT, "expandTree", false, "thaumcraft", ""),
     RESEARCH_HINTS(Section.THAUMCRAFT, "researchHints", false, "thaumcraft", ""),
     RISK(Section.THAUMCRAFT, "instabilityNumber", false, "thaumcraft", ""),
+    INFUSION_CHECK(Section.THAUMCRAFT, "infusionCheck", false, "thaumcraft", ""),
     AUTO_CLAIM(Section.THAUMCRAFT, "autoClaim", false, "thaumcraft", ""),
     BREAK_ODDS(Section.THAUMCRAFT, "deconstructionOdds", false, "thaumcraft", ""),
     WAND_PARTS(Section.THAUMCRAFT, "wandParts", false, "thaumcraft", ""),
