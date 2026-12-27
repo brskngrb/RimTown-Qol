@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="townsfolkzhtw"
+version="1.0.0"
+displayName="Townsfolk 繁體中文"
+description="把 Townsfolk 寫死在程式裡的文字翻成繁體中文。可以只裝伺服器、只裝客戶端，或兩邊都裝。Unofficial Traditional Chinese translation of Townsfolk; works on a server, a client, or both."
+
+[[mixins]]
+config="townsfolkzhtw.mixins.json"
+
+[[dependencies.townsfolkzhtw]]
+modId="townsfolk"
+type="required"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"

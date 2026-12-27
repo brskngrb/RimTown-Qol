@@ -1,10 +1,11 @@
 # RimTown QoL
 
-RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都不會改動原本的模組。
+RimTown（Minecraft 1.21.1、NeoForge）用的模組與材質包。都不會改動原本的模組。
 
 | 資料夾 | 內容 |
 |---|---|
 | `mod/` | RimTownQoL 模組原始碼，功能見下方 |
+| `townsfolk-zh-tw/` | Townsfolk 繁體中文翻譯模組，伺服器與客戶端都能裝，說明見下方 |
 | `resourcepacks/AR_zh_tw/` | 模組包的繁體中文（台灣）翻譯補完 |
 | `resourcepacks/TBS_small_particles/` | 縮小 Gathering Torches Become Sunlight 的粒子貼圖，節省 VRAM |
 | `resourcepacks/KuvaLich_simple/` | 把 Kuva Lich 的武器、模組圖示與卡片外框改成接近原版的像素風；拿在手上仍是原本的 3D 模型 |
@@ -14,6 +15,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的客戶端模組與材質包。都�
 到 [Releases](https://github.com/brskngrb/RimTown-Qol/releases) 下載現成檔案。
 
 - 模組：把 `RimTownQoL` 的 jar 放進 `mods/`，只有客戶端需要。
+- Townsfolk 翻譯：把 `TownsfolkZhTw` 的 jar 放進伺服器或客戶端的 `mods/`，兩邊是同一個檔案。
 - 材質包：把 zip 直接放進 `resourcepacks/`，再到遊戲的「資源包」畫面啟用。
 
 ## RimTownQoL 做了哪些事
@@ -126,6 +128,20 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 
 預設關閉。在設定的「更新提示」開啟後，會到 GitHub 查詢有沒有新版本，在標題畫面列出新增內容，也可以略過該版本或直接關閉提示。不會自動下載或安裝，也不會傳送任何個人資料。
 
+## Townsfolk 繁體中文
+
+Townsfolk 的對話、公告與介面文字寫死在程式裡，材質包和資料包都改不到，所以做成一個小模組，在文字送出或顯示時翻譯。需要原本的 Townsfolk，不會改動它。
+
+| 誰裝 | 效果 |
+|---|---|
+| 伺服器和玩家都裝 | 全部中文 |
+| 只有伺服器裝 | 對話、公告、告示內容、姓名和居民狀態是中文；按鈕和標題等介面固定文字仍是英文 |
+| 只有玩家裝 | 只有自己看到中文；遊戲語言要設成繁體中文（台灣） |
+
+- 居民姓名與村名採音譯，玩家名字保留原文。
+- 居民姓名、村名和村莊紀錄在存檔裡仍是英文，移除模組就會變回來。
+- 對照表在 `townsfolk-zh-tw/res/townsfolkzhtw/`，一行一句，格式是 `英文 => 中文`。
+
 ## 編譯
 
 不需要 Gradle。Windows 用 Git Bash，Linux 與 macOS 用一般終端機（目前只在 Windows 實測過）。
@@ -143,6 +159,8 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 
 完成的 jar 會在 `mod/build/`。
 
+Townsfolk 翻譯的編譯方式相同，只是改到 `townsfolk-zh-tw/` 執行，而且只需要 Townsfolk 這個模組。
+
 Prism Launcher 的檔案位置會自動尋找。其他啟動器或自訂位置可以用環境變數指定：
 
 | 變數 | 用途 |
@@ -156,4 +174,5 @@ Prism Launcher 的檔案位置會自動尋找。其他啟動器或自訂位置�
 - `mod/`：MIT。研究桌貼圖與排列來自 thaumcraft-research-tweaks，見 `mod/res/LICENSE-thaumcraft-research-tweaks.txt`。YSM 血跡來自 hemoysm（MIT），見 `mod/res/LICENSE-hemoysm.txt`。
 - `resourcepacks/TBS_small_particles/`：GPL-3.0（見該資料夾的 `LICENSE`）。由 FreeFish 的 Gathering Torches Become Sunlight 與其內附的 Photon 貼圖縮小而來。
 - `resourcepacks/KuvaLich_simple/`：CC BY-NC-SA 4.0，由 Roinflam 的 Kuva Lich 貼圖改作，見該資料夾的 `LICENSE.txt`。
+- `townsfolk-zh-tw/`：程式碼 MIT；翻譯文字的原文權利屬於 Townsfolk 作者，`items.json` 的物品中文名來自 Minecraft 官方翻譯。
 - `resourcepacks/AR_zh_tw/`：翻譯文字，原文的權利屬於各模組作者。

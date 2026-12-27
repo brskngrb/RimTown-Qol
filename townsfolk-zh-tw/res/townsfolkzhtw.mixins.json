@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "package": "local.townsfolkzhtw.mixin",
+  "plugin": "local.townsfolkzhtw.mixin.Rewire",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "ShownMixin",
+    "ServerEntityMixin"
+  ],
+  "client": [
+    "ScreensMixin"
+  ]
+}

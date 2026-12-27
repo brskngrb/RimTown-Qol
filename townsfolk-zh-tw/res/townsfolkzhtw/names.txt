@@ -1,0 +1,34 @@
+@first
+Alder 奧爾德 Bram 布拉姆 Cedric 塞德里克 Dunstan 鄧斯坦 Edwin 艾德溫 Finlay 芬利 Godric 戈德里克 Hamish 哈米許 Ivo 伊沃 Jory 喬里
+Kester 凱斯特 Leofric 利奧弗里克 Merrick 梅里克 Neville 奈威 Osric 奧斯里克 Percy 珀西 Quentin 昆汀 Rowan 羅文 Silas 賽拉斯 Tobias 托拜亞斯
+Ulric 烏爾里克 Wilfred 威爾弗雷德 Yorick 約里克 Aaron 亞倫 Abel 亞伯 Abner 艾布納 Abraham 亞伯拉罕 Adam 亞當 Amos 阿摩司 Andrew 安德魯
+Asa 亞撒 Asher 亞瑟爾 Barnabas 巴拿巴 Bartholomew 巴索羅繆 Benjamin 班傑明 Boaz 波阿斯 Caleb 迦勒 Cyrus 賽勒斯 Daniel 丹尼爾 David 大衛
+Eli 伊萊 Elias 伊萊亞斯 Elijah 以利亞 Elisha 以利沙 Enoch 以諾 Ephraim 以法蓮 Ezekiel 以西結 Ezra 以斯拉 Gabriel 加百列 Gideon 基甸
+Hezekiah 希西家 Hiram 希蘭 Hosea 何西阿 Isaac 以撒 Isaiah 以賽亞 Israel 以色列 Jabez 雅比斯 Jacob 雅各 James 詹姆士 Japheth 雅弗
+Jared 傑瑞德 Jesse 傑西 Job 約伯 Joel 喬爾 John 約翰 Jonah 約拿 Jonathan 強納森 Joseph 約瑟夫 Joshua 約書亞 Josiah 約西亞
+Jude 裘德 Laban 拉班 Lazarus 拉撒路 Levi 利未 Luke 路克 Malachi 瑪拉基 Mark 馬克 Matthew 馬修 Micah 彌迦 Mordecai 末底改
+Moses 摩西 Nahum 那鴻 Nathan 內森 Nathaniel 納撒尼爾 Nehemiah 尼希米 Noah 諾亞 Obadiah 俄巴底亞 Paul 保羅 Peter 彼得 Philip 菲利普
+Phineas 菲尼亞斯 Reuben 魯本 Samson 參孫 Samuel 山繆 Saul 掃羅 Seth 塞特 Simeon 西緬 Simon 西蒙 Solomon 所羅門 Stephen 史蒂芬
+Thaddeus 撒迪厄斯 Thomas 湯瑪斯 Timothy 提摩西 Titus 提圖斯 Tobiah 多比雅 Uriah 烏利亞 Zachariah 撒迦利亞 Zebedee 西庇太 Zephaniah 西番雅
+Adela 阿黛拉 Beatrix 碧翠絲 Clara 克拉拉 Delia 迪莉婭 Edith 伊迪絲 Freya 芙蕾雅 Greta 葛麗塔 Hazel 海柔 Isolde 伊索德 Juniper 茱妮珀
+Kestrel 凱絲翠 Lyra 萊拉 Maud 莫德 Nell 妮爾 Odette 奧黛特 Primrose 普琳蘿絲 Rosalind 羅莎琳 Sable 賽柏 Tamsin 塔姆辛 Una 烏娜
+Verity 薇瑞蒂 Wren 蕾恩 Ysolde 伊佐德 Abigail 艾比蓋兒 Adah 艾達 Anna 安娜 Bathsheba 拔示巴 Bernice 伯妮絲 Bethany 貝瑟妮 Bilhah 辟拉
+Candace 坎迪絲 Chloe 克洛伊 Claudia 克勞蒂亞 Damaris 達瑪莉絲 Deborah 黛博拉 Delilah 黛利拉 Dinah 黛娜 Dorcas 多加 Drusilla 德魯西拉 Elisheba 以利沙巴
+Elizabeth 伊莉莎白 Esther 艾絲特 Eunice 尤妮絲 Eve 夏娃 Hannah 漢娜 Hagar 夏甲 Huldah 戶勒大 Jael 雅億 Jemima 潔米瑪 Joanna 喬安娜
+Jochebed 約基別 Judith 茱蒂絲 Julia 茱莉亞 Keturah 基土拉 Keziah 凱齊亞 Leah 莉亞 Lois 露薏絲 Lydia 莉迪亞 Magdalene 瑪德蓮 Mara 瑪拉
+Martha 瑪莎 Mary 瑪麗 Michal 米甲 Miriam 米莉安 Naomi 娜歐蜜 Orpah 俄珥巴 Persis 珀西絲 Phoebe 菲比 Priscilla 普莉希拉 Rachel 瑞秋
+Rahab 喇合 Rebekah 麗貝卡 Rhoda 羅達 Ruth 露絲 Salome 莎樂美 Sapphira 撒非喇 Sarah 莎拉 Selah 瑟拉 Seraphina 瑟拉芬娜 Shiphrah 施弗拉
+Susanna 蘇珊娜 Tabitha 塔碧莎 Tamar 塔瑪 Tirzah 得撒 Zilpah 悉帕 Zipporah 西坡拉
+@last
+Ashdown 艾許當 Barleycorn 巴利康 Coppersmith 科珀史密斯 Danebrook 戴恩布魯克 Eastwick 伊斯特威克 Fairweather 費爾韋瑟 Greenhollow 格林霍洛 Hartley 哈特利 Ironwood 艾恩伍德 Kettleby 凱特比
+Langford 蘭福德 Mossbank 莫斯班克 Netherfield 內瑟菲爾德 Oakhurst 奧克赫斯特 Pyewood 派伍德 Quarryman 夸里曼 Redmayne 雷德梅因 Stonebridge 史東布里奇 Thatcher 柴契爾 Underhill 昂德希爾
+Vale 維爾 Wheatley 惠特利 Yarrow 亞羅 Ambrose 安布羅斯 Brightwater 布萊特沃特 Crowfoot 克勞福特 Dunmore 鄧莫爾 Elmsworth 艾姆斯沃思 Fernsby 芬斯比 Goodbarrow 古德巴羅
+Holloway 霍洛威 Larkspur 拉克斯珀 Bethel 伯特利 Carmel 迦密 Ebenezer 埃比尼澤 Eden 伊登 Gilead 基列 Goshen 歌珊 Hebron 希伯崙 Jordan 喬丹
+Jericho 耶利哥 Kidron 汲淪 Lebanon 黎巴嫩 Moriah 摩利亞 Olivet 奧利維特 Shiloh 示羅 Sinai 西奈 Zion 錫安
+@place
+Oakhollow 奧克霍洛 Brightwater 布萊特沃特 Stonefield 史東菲爾德 Elderglen 艾爾德格倫 Mossmere 莫斯米爾 Hearthvale 哈斯維爾 Ravenford 雷文福德 Willowbrook 威洛布魯克 Ashdown 艾許當 Copperhill 科珀希爾
+Fernwick 芬威克 Greymoor 格雷摩爾 Larkspur 拉克斯珀 Thornbury 索恩伯里 Wyndham 溫德姆 Meadowlark 梅多拉克 Harrowgate 哈羅蓋特 Ambervale 安伯維爾 Kingsreach 金斯里奇 Duskholm 達斯克霍姆
+@pre
+Ash 艾許 Bram 布蘭 Cold 科爾德 Dun 鄧 Elm 艾姆 Fal 法爾 Glen 格倫 Hart 哈特 Ivy 艾薇 Kings 金斯 Lark 拉克 Mill 米爾 North 諾斯 Oak 奧克 Pen 潘 Red 瑞德 Stone 史東 Thorn 索恩 West 韋斯特 Wyn 溫
+@suf
+ford 福德 wick 威克 bury 伯里 ham 漢 stead 斯特德 moor 摩爾 dale 戴爾 haven 黑文 field 菲爾德 mere 米爾 cross 克羅斯 wold 沃德
