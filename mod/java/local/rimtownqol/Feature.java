@@ -65,7 +65,7 @@ public enum Feature {
     BOTTLED_MIMICS(Section.OTHER_MODS, "bottledMimics", true, "chromeware,mobbottle", "BottledMimicMixin,BottledBodyMixin"),
     BOTTLED_YSM(Section.OTHER_MODS, "bottledYsm", true, "chromeware,mobbottle,yes_steve_model", ""),
     MONOWIRES(Section.OTHER_MODS, "monowires", true, "chromeware", "IdleWireMixin"),
-    RAIN(Section.OTHER_MODS, "particleRain", true, "particlerain", "RainBiomeMixin"),
+    RAIN(Section.OTHER_MODS, "particleRain", true, "particlerain", "RainBiomeMixin,WindMixin,WindTrackedMixin,ParticleStateAccessor"),
     MILLENAIRE(Section.OTHER_MODS, "millenaireFile", true, "millenaire", "CatalogJobMixin"),
     CONTINUITY(Section.OTHER_MODS, "continuityModels", true, "continuity", "ContinuityWrapMixin,ContinuityGlowListMixin"),
     LEAVE_CRASH(Section.OTHER_MODS, "leavingCrash", true, "seamless_loading_screen", "LeaveShotMixin"),
@@ -75,6 +75,7 @@ public enum Feature {
     DRAGON_MODELS(Section.OTHER_MODS, "dragonModels", true, "uranus,acceleratedrendering", "UranusMeshMixin"),
     KUVA_OUTLINES(Section.OTHER_MODS, "kuvaOutlines", true, "kuvalich,acceleratedrendering", "KuvaHullMixin"),
     IDLE_CANVASES(Section.OTHER_MODS, "idleCanvases", true, "", "EffectCanvasMixin,EffectPassMixin"),
+    OPTIONS_BACKUP(Section.OTHER_MODS, "optionsBackup", true, "", "PackResetMixin"),
     UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 
     /** A page of the settings, and the mod without which there is nothing on it. */

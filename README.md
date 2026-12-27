@@ -98,7 +98,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 
 - **每格畫面或每 tick 的重複查詢**：SuperbWarfare、Better Combat、Relics、The Aether、Particle Rain、Curios、Artifacts、Client Tweaks、Time Vortex、Xaero 小地圖雷達等模組。
 - **繪製**：合併快捷列物品邊框（Item Borders）與 TaCZ 工作台的繪製；減少 Xaero 世界地圖更新時的等待；Continuity 只處理真的會發光的模型。
-- **模擬**：Chromeware 收起的鋼絲不再跑完整的繩索模擬。
+- **模擬**：Chromeware 收起的鋼絲不再跑完整的繩索模擬。Particle Rain 的風每 tick 只查一次雷雨，也不再處理沒有真正出現的粒子。
 - **VRAM**：搭配 ImmediatelyFast 時，少用的字型先用小張字型圖，裝滿才換大張。全螢幕特效 30 秒沒用到就釋放暫存畫布，需要時立刻重建。
 - **進入世界時先載入周圍**（預設關閉）：進入世界或伺服器後先鎖住操作，全速載入並建好四周的地形，好了才開始玩。實測剛進去的前 5 秒約從 42 FPS 提升到 86 FPS，約 1 秒的卡頓消失，代價是多等約 6 秒。伺服器不會跟著暫停，所以受到攻擊會立刻放開，也可以按 Esc 跳過。
 - **Accelerated Rendering 當機**：修正身上沾血（Hemodynamics）時打開物品欄會當機。
@@ -115,6 +115,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - Seamless Loading Screen 離開世界時的當機。
 - RuOK 讓方塊整個消失：RuOK 只畫最近的 64 個特殊方塊，連木桶、漏斗都算在內，附近方塊一多，東方女僕的祭壇、床、棋盤等就會不見。改成不計入沒有特殊模型或超出顯示距離的方塊，大型模型與東方女僕的方塊一律保留；RuOK 的方塊白名單也會正確生效。
 - 未綁定按鍵造成的 `Invalid key -1` 紀錄洗版。
+- **材質包與模組按鍵被重設**：資源載入失敗時，Minecraft 會關閉所有材質包並存檔；如果發生在啟動時，模組的按鍵也會變回預設值。現在會先把 `options.txt` 備份成同資料夾的 `options.txt.rimtownqol-backup-日期-時間`，並在標題畫面提示怎麼復原。只備份，不修正載入失敗本身。
 
 ### 設定
 

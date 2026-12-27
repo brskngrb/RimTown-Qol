@@ -41,6 +41,8 @@
   "rimtownqol.infusion.some": "%1$s：需要 %2$s，每個提供 %3$s（要 %4$s 個）",
   "rimtownqol.infusion.none": "%s：需要 %s，此物品沒有",
   "rimtownqol.infusion.spare": "每個多出其他要素 %s",
+  "rimtownqol.reset.title": "你的設定被重設了",
+  "rimtownqol.reset.text": "有資源載入失敗，Minecraft 因此關閉了所有材質包。如果發生在啟動時，模組的按鍵也會變回預設值。\n\n要復原：關閉遊戲，刪除遊戲資料夾裡的 options.txt，再把這個檔案改名為 options.txt：\n%s\n\n如果又發生，請在 logs/latest.log 搜尋「Caught error loading resourcepacks」查看原因。",
   "rimtownqol.update.title": "RimTownQoL %s 已推出",
   "rimtownqol.update.current": "目前版本：%s",
   "rimtownqol.update.open": "開啟下載頁面",
@@ -215,7 +217,7 @@
   "rimtownqol.config.monowires": "Chromeware 鋼絲效能",
   "rimtownqol.config.monowires.tooltip": "收起的鋼絲不跑完整模擬。\n\n需重開遊戲。",
   "rimtownqol.config.particleRain": "Particle Rain 效能",
-  "rimtownqol.config.particleRain.tooltip": "同一方塊的生態域只查一次。\n\n需重開遊戲。",
+  "rimtownqol.config.particleRain.tooltip": "同一方塊的生態域只查一次，雷雨每 tick 只查一次。風不再處理沒有真正出現的粒子。\n\n需重開遊戲。",
   "rimtownqol.config.millenaireFile": "Millénaire 效能",
   "rimtownqol.config.millenaireFile.tooltip": "不再每 tick 讀取硬碟。\n\n需重開遊戲。",
   "rimtownqol.config.continuityModels": "Continuity 發光模型",
@@ -234,6 +236,8 @@
   "rimtownqol.config.kuvaOutlines.tooltip": "讓 Accelerated Rendering 不會弄丟赤毒奴僕的外框。\n\n需重開遊戲。",
   "rimtownqol.config.idleCanvases": "特效畫布節省 VRAM",
   "rimtownqol.config.idleCanvases.tooltip": "全螢幕特效 30 秒沒用到就釋放暫存畫布，需要時立刻重建。\n\n需重開遊戲。",
+  "rimtownqol.config.optionsBackup": "載入失敗時備份設定",
+  "rimtownqol.config.optionsBackup.tooltip": "資源載入失敗時，Minecraft 會關閉所有材質包，還可能重設模組的按鍵。這會先備份 options.txt，並在標題畫面提示。\n\n需重開遊戲。",
   "rimtownqol.config.unboundKeys": "未綁定按鍵洗版",
   "rimtownqol.config.unboundKeys.tooltip": "修正 Invalid key -1 紀錄洗版。\n\n需重開遊戲。"
 }
