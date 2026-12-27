@@ -112,6 +112,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - Continuity 與神祕時代機器模型同時使用時的當機。
 - Seamless Loading Screen 離開世界時的當機。
 - 未綁定按鍵造成的 `Invalid key -1` 紀錄洗版。
+- **材質包與模組按鍵被重設**：資源載入失敗時，Minecraft 會關閉所有材質包並存檔；如果發生在啟動時，模組的按鍵也會變回預設值。現在會先把 `options.txt` 備份成同資料夾的 `options.txt.rimtownqol-backup-日期-時間`，並在標題畫面提示怎麼復原。只備份，不修正載入失敗本身。
 
 ### 設定
 

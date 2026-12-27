@@ -74,6 +74,7 @@ public enum Feature {
     DRAGON_MODELS(Section.OTHER_MODS, "dragonModels", true, "uranus,acceleratedrendering", "UranusMeshMixin"),
     KUVA_OUTLINES(Section.OTHER_MODS, "kuvaOutlines", true, "kuvalich,acceleratedrendering", "KuvaHullMixin"),
     IDLE_CANVASES(Section.OTHER_MODS, "idleCanvases", true, "", "EffectCanvasMixin,EffectPassMixin"),
+    OPTIONS_BACKUP(Section.OTHER_MODS, "optionsBackup", true, "", "PackResetMixin"),
     UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 
     /** A page of the settings, and the mod without which there is nothing on it. */
