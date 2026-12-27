@@ -31,6 +31,7 @@ public enum Feature {
     TAB_ORDER(Section.EMI, "recipeTabOrder", false, "emi", ""),
     SCROLL_PAGES(Section.EMI, "scrollingPages", true, "emi", "JemiRecipeMixin"),
     CHIPPED_PAGES(Section.EMI, "chippedPages", true, "emi", "JemiSlotBuilderMixin"),
+    JEI_PAGES(Section.EMI, "jeiPages", true, "emi", "JemiTooltipMixin,JemiTextMixin,JemiExtrasMixin"),
     MISSING_MARKS(Section.EMI, "missingMarks", true, "emi", "JemiMissingMixin"),
     ACCEPTS_ONCE(Section.EMI, "acceptsOnce", true, "emi", "AcceptsTooltipMixin"),
     RELICS_SCALE(Section.RELICS, "relicsScale", false, "relics", ""),
