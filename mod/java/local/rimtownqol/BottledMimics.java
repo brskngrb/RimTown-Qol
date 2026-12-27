@@ -35,7 +35,7 @@ public final class BottledMimics {
             if (mirror == null) find();
             Object look = disguise.invoke(null, mob);
             if (look == null || !(proxy.invoke(null, level, look) instanceof LivingEntity stand)) return bottled;
-            mirror.invoke(null, mob, stand);
+            dress(mob, stand, look);
             stand.hurtTime = 0; // It would never fade in there.
             SHOWN.add(stand);
             if (!listening) {
@@ -76,9 +76,20 @@ public final class BottledMimics {
         disguise = plate.getMethod("disguise", Entity.class);
         proxy = client.getDeclaredMethod("proxy", ClientLevel.class, look);
         proxy.setAccessible(true);
-        Method m = client.getDeclaredMethod("mirror", LivingEntity.class, LivingEntity.class);
+        Method m = findMirror(client, look);
         m.setAccessible(true);
         mirror = m;
+    }
+
+    /** Chromeware 1.5.5 also wants to be told the look, 1.5.1 and before do not. */
+    private static Method findMirror(Class<?> client, Class<?> look) throws NoSuchMethodException {
+        try { return client.getDeclaredMethod("mirror", LivingEntity.class, LivingEntity.class, look); }
+        catch (NoSuchMethodException older) { return client.getDeclaredMethod("mirror", LivingEntity.class, LivingEntity.class); }
+    }
+
+    private static void dress(LivingEntity mob, LivingEntity stand, Object look) throws ReflectiveOperationException {
+        if (mirror.getParameterCount() == 3) mirror.invoke(null, mob, stand, look);
+        else mirror.invoke(null, mob, stand);
     }
 
     private BottledMimics() {}
