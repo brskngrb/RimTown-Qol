@@ -61,6 +61,7 @@ public enum Feature {
     SINKING(Section.OTHER_MODS, "sinkingItems", true, "artifacts", "SinkingMixin"),
     VORTEX_NAMES(Section.OTHER_MODS, "vortexNames", true, "timevortex", "VortexNameMixin"),
     ITEM_BORDERS(Section.OTHER_MODS, "itemBorders", true, "itemborders", "HotbarBordersMixin,ItemBordersMixin"),
+    BLOCKS_KEPT(Section.OTHER_MODS, "blocksKept", true, "ruokmod", "BlocksKeptMixin,BlocksFoundMixin"),
     BOTTLED_MIMICS(Section.OTHER_MODS, "bottledMimics", true, "chromeware,mobbottle", "BottledMimicMixin,BottledBodyMixin"),
     BOTTLED_YSM(Section.OTHER_MODS, "bottledYsm", true, "chromeware,mobbottle,yes_steve_model", ""),
     MONOWIRES(Section.OTHER_MODS, "monowires", true, "chromeware", "IdleWireMixin"),
