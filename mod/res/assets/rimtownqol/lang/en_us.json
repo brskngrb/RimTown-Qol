@@ -205,7 +205,7 @@
   "rimtownqol.config.monowires": "Chromeware: wire speed",
   "rimtownqol.config.monowires.tooltip": "Reeled-in wires skip the rope simulation.\n\nNeeds a game restart.",
   "rimtownqol.config.particleRain": "Particle Rain: speed",
-  "rimtownqol.config.particleRain.tooltip": "Asks for the biome of a block once.\n\nNeeds a game restart.",
+  "rimtownqol.config.particleRain.tooltip": "Asks for the biome of a block once, and for thunder once per tick. Wind no longer keeps particles that are not in the game.\n\nNeeds a game restart.",
   "rimtownqol.config.millenaireFile": "Millénaire: speed",
   "rimtownqol.config.millenaireFile.tooltip": "No disk access every tick.\n\nNeeds a game restart.",
   "rimtownqol.config.continuityModels": "Continuity: glow models",

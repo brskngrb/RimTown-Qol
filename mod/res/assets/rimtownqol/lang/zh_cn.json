@@ -205,7 +205,7 @@
   "rimtownqol.config.monowires": "Chromeware 钢丝效能",
   "rimtownqol.config.monowires.tooltip": "收起的钢丝不跑完整模拟。\n\n需重开游戏。",
   "rimtownqol.config.particleRain": "Particle Rain 效能",
-  "rimtownqol.config.particleRain.tooltip": "同一方块的生态域只查一次。\n\n需重开游戏。",
+  "rimtownqol.config.particleRain.tooltip": "同一方块的生态域只查一次，雷雨每 tick 只查一次。风不再处理没有真正出现的粒子。\n\n需重开游戏。",
   "rimtownqol.config.millenaireFile": "Millénaire 效能",
   "rimtownqol.config.millenaireFile.tooltip": "不再每 tick 读取硬碟。\n\n需重开游戏。",
   "rimtownqol.config.continuityModels": "Continuity 发光模型",
