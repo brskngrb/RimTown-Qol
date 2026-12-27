@@ -18,6 +18,10 @@ public class InfusionTest {
         join("player's head x", "player's head x");
         join("\u2019秩序14 混沌10", "\u2019秩序14_混沌10");
         join("iron ,ignis", "iron ,ignis");
+        join("'旅行者之靴 'iter25", "'旅行者之靴 'iter25");
+        join("'旅行者之靴 & 'iter25 @minecraft", "'旅行者之靴 & 'iter25 @minecraft");
+        pairs("iter25", "iter=25");
+        pairs("iter", "");
         join("", "");
         pairs("ordo14 per10", "ordo=14 per=10");
         pairs("ordo14per10", "ordo=14 per=10");

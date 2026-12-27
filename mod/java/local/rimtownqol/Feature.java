@@ -19,6 +19,7 @@ public enum Feature {
     BOOK_FILL(Section.THAUMCRAFT, "expandTree", false, "thaumcraft", ""),
     RESEARCH_HINTS(Section.THAUMCRAFT, "researchHints", false, "thaumcraft", ""),
     RISK(Section.THAUMCRAFT, "instabilityNumber", false, "thaumcraft", ""),
+    INFUSION_CHECK(Section.THAUMCRAFT, "infusionCheck", false, "thaumcraft", ""),
     AUTO_CLAIM(Section.THAUMCRAFT, "autoClaim", false, "thaumcraft", ""),
     BREAK_ODDS(Section.THAUMCRAFT, "deconstructionOdds", false, "thaumcraft", ""),
     WAND_PARTS(Section.THAUMCRAFT, "wandParts", false, "thaumcraft", ""),
@@ -47,6 +48,7 @@ public enum Feature {
     SBW_PARACHUTE(Section.SUPERB_WARFARE, "parachuteStage", true, "superbwarfare", "ParachuteStageMixin"),
     SBW_TOWING(Section.SUPERB_WARFARE, "towingChain", true, "superbwarfare", "TowingChainMixin"),
     SBW_VEHICLE_HITS(Section.SUPERB_WARFARE, "vehicleHits", true, "superbwarfare", "VehicleHitMixin"),
+    JOIN_LOAD(Section.OTHER_MODS, "joinLoad", false, "", ""),
     VRAM_REPORT(Section.OTHER_MODS, "vramReport", false, "", "TargetOwnerMixin"),
     BETTER_COMBAT(Section.OTHER_MODS, "betterCombatLookups", true, "bettercombat", "TwoHandCheckMixin,WeaponLookupMixin"),
     TACZ_WORKBENCH(Section.OTHER_MODS, "taczWorkbench", true, "tacz", "TableRendererMixin,ModelFlushMixin"),
@@ -119,8 +121,8 @@ public enum Feature {
         }
     }
 
-    /** Asking a server for updates is for the player to turn on. */
-    boolean normal() { return this != UPDATE_NOTICE; }
+    /** Asking a server for updates, or waiting after joining, is for the player to turn on. */
+    boolean normal() { return this != UPDATE_NOTICE && this != JOIN_LOAD; }
 
     public boolean restart() { return !mixins.isEmpty(); }
 
