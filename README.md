@@ -6,6 +6,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的模組與材質包。都不會改�
 |---|---|
 | `mod/` | RimTownQoL 模組原始碼，功能見下方 |
 | `townsfolk-zh-tw/` | Townsfolk 繁體中文翻譯模組，伺服器與客戶端都能裝，說明見下方 |
+| `tick-guard/` | TickGuard 伺服器模組，單一生物、方塊或模組出錯時不讓整個伺服器關閉，說明見下方 |
 | `resourcepacks/AR_zh_tw/` | 模組包的繁體中文（台灣）翻譯補完 |
 | `resourcepacks/TBS_small_particles/` | 縮小 Gathering Torches Become Sunlight 的粒子貼圖，節省 VRAM |
 | `resourcepacks/KuvaLich_simple/` | 把 Kuva Lich 的武器、模組圖示與卡片外框改成接近原版的像素風；拿在手上仍是原本的 3D 模型 |
@@ -16,6 +17,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的模組與材質包。都不會改�
 
 - 模組：把 `RimTownQoL` 的 jar 放進 `mods/`，只有客戶端需要。
 - Townsfolk 翻譯：把 `TownsfolkZhTw` 的 jar 放進伺服器或客戶端的 `mods/`，兩邊是同一個檔案。
+- TickGuard：把 `TickGuard` 的 jar 放進伺服器的 `mods/`，玩家不用裝。
 - 材質包：把 zip 直接放進 `resourcepacks/`，再到遊戲的「資源包」畫面啟用。
 
 ## RimTownQoL 做了哪些事
@@ -145,6 +147,20 @@ Townsfolk 的對話、公告與介面文字寫死在程式裡，材質包和資�
 - 居民姓名、村名和村莊紀錄在存檔裡仍是英文，移除模組就會變回來。
 - 對照表在 `townsfolk-zh-tw/res/townsfolkzhtw/`，一行一句，格式是 `英文 => 中文`。
 
+## TickGuard
+
+伺服器模組。伺服器 tick 途中出錯時，只跳過出錯的那一小部分，讓伺服器繼續運作。不會改動其他模組。
+
+- **分層攔截**：生物、方塊機器、排程更新、自然生成、模組的 tick 事件與排程工作各自攔截，最外層再包住整個 tick。
+- **暫停**：同一個生物或機器一分鐘內出錯 3 次就暫停，不會刪除；玩家則是中斷連線，請他重連。
+- **紀錄**：每種錯誤第一次發生時，在 `crash-reports/` 留下 `tickguard-日期.txt`，並在聊天通知管理員。
+- **指令**（需要 OP 等級 3）：`/tickguard list` 查看，`/tickguard retry` 讓暫停的對象重新運作，`/tickguard remove 編號` 移除暫停的生物。
+- **設定**：`config/tickguard-common.toml`，可調整暫停前的次數、整個世界連續失敗多久才關閉伺服器（預設約 10 秒）等。
+
+攔不住的情況：記憶體不足（會照常關閉，以免弄壞存檔）、無限迴圈造成的卡死、啟動時的錯誤、區塊讀寫或生成的致命錯誤、Java 本身閃退。
+
+出錯的動作可能只做到一半，請照常定期備份，並依報告修正真正的原因。
+
 ## 編譯
 
 不需要 Gradle。Windows 用 Git Bash，Linux 與 macOS 用一般終端機（目前只在 Windows 實測過）。
@@ -164,6 +180,8 @@ Townsfolk 的對話、公告與介面文字寫死在程式裡，材質包和資�
 
 Townsfolk 翻譯的編譯方式相同，只是改到 `townsfolk-zh-tw/` 執行，而且只需要 Townsfolk 這個模組。
 
+TickGuard 不需要其他模組，到 `tick-guard/` 直接執行 `./build.sh`。
+
 Prism Launcher 的檔案位置會自動尋找。其他啟動器或自訂位置可以用環境變數指定：
 
 | 變數 | 用途 |
@@ -175,6 +193,7 @@ Prism Launcher 的檔案位置會自動尋找。其他啟動器或自訂位置�
 ## 授權
 
 - `mod/`：MIT。研究桌貼圖與排列來自 thaumcraft-research-tweaks，見 `mod/res/LICENSE-thaumcraft-research-tweaks.txt`。YSM 血跡來自 hemoysm（MIT），見 `mod/res/LICENSE-hemoysm.txt`。
+- `tick-guard/`：MIT。
 - `resourcepacks/TBS_small_particles/`：GPL-3.0（見該資料夾的 `LICENSE`）。由 FreeFish 的 Gathering Torches Become Sunlight 與其內附的 Photon 貼圖縮小而來。
 - `resourcepacks/KuvaLich_simple/`：CC BY-NC-SA 4.0，由 Roinflam 的 Kuva Lich 貼圖改作，見該資料夾的 `LICENSE.txt`。
 - `townsfolk-zh-tw/`：程式碼 MIT；翻譯文字的原文權利屬於 Townsfolk 作者，`items.json` 的物品中文名來自 Minecraft 官方翻譯。

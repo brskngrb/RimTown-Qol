@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="tickguard"
+version="1.0.0"
+displayName="TickGuard"
+description='''Server side. Catches errors inside the server tick so that one broken entity, block or mod does not stop the whole server.'''
+[[mixins]]
+config="tickguard.mixins.json"
+[[dependencies.tickguard]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,21.2)"
+ordering="NONE"
+side="BOTH"

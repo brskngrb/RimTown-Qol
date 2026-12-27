@@ -1,0 +1,3 @@
+{ "required": true, "minVersion": "0.8.5", "package": "local.tickguard.mixin", "compatibilityLevel": "JAVA_21",
+  "mixins": ["ServerMixin", "WorldMixin", "BlockEntitiesMixin", "HandlingTick", "TickingBlocks", "SpawnerMixin", "ConnectionsMixin", "EventsMixin"],
+  "injectors": { "defaultRequire": 0 } }
