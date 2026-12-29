@@ -42,6 +42,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的模組與材質包。都不會改�
   - 只列出掃描過的物品，不推薦源質結晶、要素安瓿、生怪蛋，以及總共只有 1 點要素的物品。裝備與稀有物品排在最後。
 - **法杖組件**：杖芯顯示容量與特殊效果（例如自動恢復哪種魔力），杖端顯示減免；Thaumic Bases 的手鐲也會顯示特殊效果。
 - **物品說明**：Thaumcraft 物品的名稱下方顯示用途說明，涵蓋材料、工具、裝置、傀儡與建材。原本就有說明的物品（如藏寶袋）不重複。不影響 EMI 搜尋。
+- **Ponder 教學**（需機械動力）：在物品提示上按住 Ponder 鍵（預設 `W`），用動畫示範結構怎麼蓋、裝置怎麼用。共七段：坩堝、煉金爐與奧術蒸餾器、注魔祭壇、秘術煉金塔、煉獄熔爐、節點封罐、活化靈氣節點。用法杖啟動的五種結構，在法杖的提示上就能依序看完。Ponder 索引裡也有「神祕時代」分類。開關要重新啟動遊戲才生效。
 - **掃描背包物品**（需 Salis Arcana）：掃描過的物品直接顯示要素圖示與數量；還不能掃描的會說明原因，例如沒有要素、還缺哪個要素。
 - **魔導透鏡**：修正部分模組物品只顯示代碼、沒有名稱的問題。
 - **Loot Journal**：法杖與綴飾補充 Vis 時，在畫面角落顯示對應要素。
@@ -169,7 +170,7 @@ Townsfolk 的對話、公告與介面文字寫死在程式裡，材質包和資�
 1. 安裝 **JDK 21 或更新版本**（要 JDK，不是 JRE），並把 `JAVA_HOME` 設成它的位置。
 2. 準備一個 **Minecraft 1.21.1 + NeoForge 21.1.x** 的實例，先啟動過一次讓啟動器下載好檔案。
 3. 在該實例的 `mods/` 放入以下模組。這些只有編譯時全部需要，遊玩時不必全裝：
-   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering
+   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering、機械動力（Create 6，內含 Ponder）
 4. 執行，後面接實例的遊戲資料夾（裡面有 `mods` 的那一層）：
 
    ```bash

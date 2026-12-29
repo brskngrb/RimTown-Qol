@@ -50,6 +50,13 @@ versionRange="[1.2.0,)"
 ordering="AFTER"
 side="CLIENT"
 
+[[dependencies.rimtownqol]]
+modId="ponder"
+type="optional"
+versionRange="[1.0.60,)"
+ordering="AFTER"
+side="CLIENT"
+
 [[mixins]]
 config="rimtownqol.mixins.json"
 [[mixins]]

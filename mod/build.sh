@@ -58,6 +58,11 @@ rm -rf build; mkdir -p build/classes build/tests build/nested
 # MixinExtras comes inside NeoForge.
 (cd build/nested && "${BIN}jar" xf "$N-universal.jar" META-INF/jarjar)
 add "$(find build/nested -name 'mixinextras-*.jar' | head -1)" "MixinExtras inside NeoForge $NEOFORGE"
+# Ponder comes inside Create.
+CREATE="$(find "$MODS" -maxdepth 1 -name 'create-1.21.1-*.jar' | sort -V | tail -1)"
+[ -n "$CREATE" ] || fail "missing: mod create in $MODS"
+(cd build/nested && "${BIN}jar" xf "$CREATE" META-INF/jarjar)
+add "$(find build/nested -name 'ponder-neoforge-*.jar' | head -1)" "Ponder inside Create"
 
 echo "JDK $V, NeoForge $NEOFORGE"
 find java -name '*.java' > build/sources.txt
