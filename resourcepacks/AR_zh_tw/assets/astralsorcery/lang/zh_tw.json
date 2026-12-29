@@ -880,5 +880,7 @@
   "enchantment.level.46": "XLVI",
   "enchantment.level.47": "XLVII",
   "enchantment.level.48": "XLVIII",
-  "enchantment.level.49": "XLIX"
+  "enchantment.level.49": "XLIX",
+  "enchantment.astralsorcery.scorching_heat": "灼熱",
+  "enchantment.astralsorcery.scorching_heat.desc": "採掘的掉落物會直接熔煉。與絲綢之觸互斥。"
 }

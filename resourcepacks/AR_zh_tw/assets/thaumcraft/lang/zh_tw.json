@@ -182,8 +182,8 @@
   "death.attack.thaumcraft.flux_taint": "%1$s死於咒波汙染.",
   "death.attack.thaumcraft.flux_taint.player": "%1$s在與%2$s戰鬥時死於咒波汙染.",
   "entity.thaumcraft.pech_blast": "岩精魔彈",
-  "enchantment.thaumcraft.haste": "挖掘加速",
-  "enchantment.thaumcraft.haste.desc": "附魔於鞋類時提高向前移動速度，附魔於懸浮甲時提高飛行速度。",
+  "enchantment.thaumcraft.haste": "疾行",
+  "enchantment.thaumcraft.haste.desc": "附魔於鞋類時提高向前移動速度，附魔於奧法韁繩時提高飛行速度。",
   "item.thaumcraft.void_nugget": "虛空金屬粒",
   "entity.thaumcraft.eldritch_warden": "邪術典獄官",
   "entity.thaumcraft.cultist_leader": "血腥主教",
@@ -647,5 +647,8 @@
   "attribute.name.thaumcraft.goggles_overlay": "要素揭示",
   "attribute.name.thaumcraft.goggles_overlay_suppression": "要素揭示壓制",
   "attribute.name.thaumcraft.aura_revealing": "靈氣揭示",
-  "attribute.name.thaumcraft.aura_revealing_suppression": "靈氣揭示壓制"
+  "attribute.name.thaumcraft.aura_revealing_suppression": "靈氣揭示壓制",
+  "tc.research_page.HOVERHARNESS.2": "啟動後奧法韁繩會持續消耗 Potentia 源質。<BR><BR>疾行附魔能夠加快奧法韁繩的飛行速度。<BR><BR>使用奧法韁繩飛行並不會影響你破壞方塊的速度。",
+  "tc.research_page.ENCHANT.1": "秘術使擁有許多獨特的附魔技術。<BR><BR>§n疾行§r<BR><BR>進行該附魔的鞋子能夠讓穿戴者在地上行走時健步如飛，附魔等級越高，增幅速度越多。<BR><BR>§n修復§r<BR><BR>該附魔會消耗物品欄內法杖的 Vis，緩慢修復物品的耐久，消耗量取決於物品的價值。",
+  "tc.research_page.ENCHANT.1.section": "秘術使擁有許多獨特的附魔技術。<BR><BR>§n疾行§r<BR><BR>進行該附魔的鞋子能夠讓穿戴者在地上行走時健步如飛，附魔等級越高，增幅速度越多。<BR><BR>§n修復§r<BR><BR>該附魔會消耗物品欄內法杖的 Vis，緩慢修復物品的耐久，消耗量取決於物品的價值。附魔等級越高，修復速度越快。此附魔只能對一部分秘術相關物品生效。"
 }
