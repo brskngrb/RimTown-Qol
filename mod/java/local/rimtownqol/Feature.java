@@ -23,6 +23,7 @@ public enum Feature {
     AUTO_CLAIM(Section.THAUMCRAFT, "autoClaim", false, "thaumcraft", ""),
     BREAK_ODDS(Section.THAUMCRAFT, "deconstructionOdds", false, "thaumcraft", ""),
     WAND_PARTS(Section.THAUMCRAFT, "wandParts", false, "thaumcraft", ""),
+    ITEM_NOTES(Section.THAUMCRAFT, "itemNotes", false, "thaumcraft", ""),
     SCAN_STATUS(Section.THAUMCRAFT, "scanStatus", false, "thaumcraft,salisarcana", ""),
     VIS_JOURNAL(Section.THAUMCRAFT, "visInLootJournal", false, "thaumcraft,loot_journal", ""),
     LENS_NAMES(Section.THAUMCRAFT, "lensNames", true, "thaumcraft", ""),

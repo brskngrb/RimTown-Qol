@@ -24,6 +24,7 @@ public final class RimTownQoL {
         if (Feature.OPTIONS_BACKUP.on()) ResetNotice.start();
         if (thaumcraft) GuiPlus.start(bus);
         if (thaumcraft) WandParts.start();
+        if (thaumcraft) ItemNotes.start();
         if (thaumcraft) AutoClaim.start();
         if (thaumcraft) InfusionCheck.start(bus);
         if (thaumcraft) {
