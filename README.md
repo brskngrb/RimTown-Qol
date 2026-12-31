@@ -110,6 +110,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - **Hemodynamics 地面血跡**：只處理附近的血跡，遠處的走近才算。
 - **Accelerated Rendering 相容**（要另外安裝該模組）：冰與火之歌的龍、海蛇等模型也存進顯示卡，不必每一幀重算；赤毒奴僕的外框不會消失。
 - **研究桌**：要素數量的文字合併成一次畫出，畫面不變。
+- **精妙背包／精妙儲存**：介面裡的物品、數字與 Item Borders 外框集中起來一次畫完（物品要裝 ImmediatelyFast），畫面不變；背包圖示記住讀過的升級，不再每畫一次就重讀兩三遍。實測大箱子介面的繪製次數從約 410 次降到 68 次；另外裝了 EMI 與 Accelerated Rendering 時，整個介面的 CPU 時間約少 7%。
 - **`/rimtownqol vram`**：列出每張貼圖與緩衝佔用多少 VRAM，存到 `logs/rimtownqol-vram.txt`。
 
 ### 錯誤修正
@@ -171,7 +172,7 @@ Townsfolk 的對話、公告與介面文字寫死在程式裡，材質包和資�
 1. 安裝 **JDK 21 或更新版本**（要 JDK，不是 JRE），並把 `JAVA_HOME` 設成它的位置。
 2. 準備一個 **Minecraft 1.21.1 + NeoForge 21.1.x** 的實例，先啟動過一次讓啟動器下載好檔案。
 3. 在該實例的 `mods/` 放入以下模組。這些只有編譯時全部需要，遊玩時不必全裝：
-   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering、機械動力（Create 6，內含 Ponder）
+   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering、機械動力（Create 6，內含 Ponder）、Sophisticated Core、Sophisticated Backpacks
 4. 執行，後面接實例的遊戲資料夾（裡面有 `mods` 的那一層）：
 
    ```bash

@@ -50,7 +50,7 @@ for d in net/neoforged/bus net/neoforged/mergetool net/fabricmc/sponge-mixin com
 done
 # Minecraft 1.21.1 runs on LWJGL 3.3.3; launchers may also hold newer ones for other versions.
 for m in lwjgl lwjgl-glfw lwjgl-opengl; do add "$L/org/lwjgl/$m/3.3.3/$m-3.3.3.jar" "$m 3.3.3"; done
-for p in emi jei thaumcraft-neoforge diegesis relics bettercombat-neoforge ImmediatelyFast curios-neoforge tacz-neoforge loot_journal fragmentum ysm hemodynamics uranus acceleratedrendering seamless-loading-screen; do
+for p in emi jei thaumcraft-neoforge diegesis relics bettercombat-neoforge ImmediatelyFast curios-neoforge tacz-neoforge loot_journal fragmentum ysm hemodynamics uranus acceleratedrendering seamless-loading-screen sophisticatedcore sophisticatedbackpacks; do
   add "$(find "$MODS" -maxdepth 1 -name "$p-[0-9N]*.jar" -o -maxdepth 1 -name "$p-*1.21.1*.jar" 2>/dev/null | sort -V | tail -1)" "mod $p in $MODS"
 done
 

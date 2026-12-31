@@ -79,6 +79,8 @@ public enum Feature {
     KUVA_OUTLINES(Section.OTHER_MODS, "kuvaOutlines", true, "kuvalich,acceleratedrendering", "KuvaHullMixin"),
     IDLE_CANVASES(Section.OTHER_MODS, "idleCanvases", true, "", "EffectCanvasMixin,EffectPassMixin"),
     OPTIONS_BACKUP(Section.OTHER_MODS, "optionsBackup", true, "", "PackResetMixin,BrokenStartMixin"),
+    BACKPACK_LOOKS(Section.OTHER_MODS, "backpackLooks", true, "sophisticatedbackpacks", "BackpackLooksMixin"),
+    STORAGE_SLOTS(Section.OTHER_MODS, "storageSlots", true, "sophisticatedcore", "StorageSlotsMixin,SmallCountMixin"),
     CREATE_SOUNDS(Section.OTHER_MODS, "createSounds", true, "create", "CreateSoundsMixin"),
     UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 
