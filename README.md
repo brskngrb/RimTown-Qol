@@ -124,7 +124,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - 未綁定按鍵造成的 `Invalid key -1` 紀錄洗版。
 - **材質包與模組按鍵被重設**：資源載入失敗時，Minecraft 會關閉所有材質包並存檔；如果發生在啟動時，模組的按鍵也會變回預設值。現在會先把 `options.txt` 備份成同資料夾的 `options.txt.rimtownqol-backup-日期-時間`，並在標題畫面提示怎麼復原。模組載入失敗（NeoForge 錯誤畫面或當機）時則完全不存檔，按鍵與材質包維持原樣。
 - **Create: New Age 造成的啟動當機**：它和 Create 同時載入時，有時會搶用同一張音效表，遊戲隨機開不起來（`ConcurrentModificationException`，`AllSoundEvents.prepare`）。
-- **More MekaSuit Modules 造成的拿槍當機**：它加快換彈動畫的功能對不上 TaCZ 1.2.0，一畫出槍枝遊戲就崩潰（`MixinObjectAnimationRunner`，`reloadingTime`）。不相容時只略過這項動畫功能，兩邊相容後會自動恢復。
+- **More MekaSuit Modules 造成的拿槍當機**：它加快換彈動畫的功能對不上 TaCZ 1.2.0，一畫出槍枝遊戲就崩潰（`MixinObjectAnimationRunner`，`reloadingTime`）。不相容時只略過對不上的部分，兩邊相容後會自動恢復。
 
 ### 設定
 
