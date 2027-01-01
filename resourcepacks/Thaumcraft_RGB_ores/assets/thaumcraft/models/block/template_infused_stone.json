@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "thaumcraft:block/infusedorestone",
+    "base": "thaumcraft:block/infusedorestone",
+    "overlay": "thaumcraft:block/infusedore",
+    "border": "thaumcraft_rgb:block/ore_border"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down": {"texture": "#overlay", "tintindex": 0, "cullface": "down", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#overlay", "tintindex": 0, "cullface": "up", "uv": [0, 0, 16, 16]},
+        "north": {"texture": "#overlay", "tintindex": 0, "cullface": "north", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#overlay", "tintindex": 0, "cullface": "south", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#overlay", "tintindex": 0, "cullface": "west", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#overlay", "tintindex": 0, "cullface": "east", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down": {"texture": "#base", "cullface": "down", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#base", "cullface": "up", "uv": [0, 0, 16, 16]},
+        "north": {"texture": "#base", "cullface": "north", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#base", "cullface": "south", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#base", "cullface": "west", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#base", "cullface": "east", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false},
+      "faces": {
+        "down": {"texture": "#border", "cullface": "down", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#border", "cullface": "up", "uv": [0, 0, 16, 16]},
+        "north": {"texture": "#border", "cullface": "north", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#border", "cullface": "south", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#border", "cullface": "west", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#border", "cullface": "east", "uv": [0, 0, 16, 16]}
+      }
+    }
+  ]
+}

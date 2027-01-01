@@ -10,6 +10,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的模組與材質包。都不會改�
 | `resourcepacks/AR_zh_tw/` | 模組包的繁體中文（台灣）翻譯補完 |
 | `resourcepacks/TBS_small_particles/` | 縮小 Gathering Torches Become Sunlight 的粒子貼圖，節省 VRAM |
 | `resourcepacks/KuvaLich_simple/` | 把 Kuva Lich 的武器、模組圖示與卡片外框改成接近原版的像素風；拿在手上仍是原本的 3D 模型 |
+| `resourcepacks/Thaumcraft_RGB_ores/` | 神祕時代 4R 的六種蘊魔石（碎片礦石）加上會流動的 RGB 發光邊框，在黑暗中也看得到 |
 
 ## 安裝
 
