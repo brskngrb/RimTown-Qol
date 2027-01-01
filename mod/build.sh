@@ -67,7 +67,7 @@ add "$(find build/nested -name 'ponder-neoforge-*.jar' | head -1)" "Ponder insid
 echo "JDK $V, NeoForge $NEOFORGE"
 find java -name '*.java' > build/sources.txt
 "${BIN}javac" --release 21 -encoding UTF-8 -proc:none -nowarn -Xlint:none -cp "$CP" -d build/classes @build/sources.txt
-"${BIN}javac" --release 21 -encoding UTF-8 -cp build/classes -d build/tests test/*.java
+"${BIN}javac" --release 21 -encoding UTF-8 -proc:none -cp "build/classes$SEP$CP" -d build/tests test/*.java
 for t in test/*.java; do "${BIN}java" -cp "build/classes${SEP}build/tests${SEP}$CP" "$(basename "$t" .java)"; done
 VERSION="$(sed -nE 's/^version="([^"]+)".*/\1/p' res/META-INF/neoforge.mods.toml | head -1)"
 OUT="build/RimTownQoL-$VERSION-neoforge-1.21.1.jar"
