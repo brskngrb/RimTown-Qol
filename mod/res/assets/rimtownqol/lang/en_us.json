@@ -244,6 +244,8 @@
   "rimtownqol.config.idleCanvases.tooltip": "Gives back the canvases of screen effects unused for 30 seconds and makes them again when needed.\n\nNeeds a game restart.",
   "rimtownqol.config.optionsBackup": "Keep options after a failed load",
   "rimtownqol.config.optionsBackup.tooltip": "When resources fail to load, Minecraft turns off all resource packs and can reset the keys of mods. This copies options.txt first, and tells you on the title screen.\n\nNeeds a game restart.",
+  "rimtownqol.config.enchantmentNotes": "Enchantment Descriptions: with Astral Sorcery",
+  "rimtownqol.config.enchantmentNotes.tooltip": "Books and gear explain their enchantments again when Astral Sorcery is installed.\n\nNeeds a game restart.",
   "rimtownqol.config.unboundKeys": "Unbound key messages",
   "rimtownqol.config.unboundKeys.tooltip": "Stops the \"Invalid key -1\" log spam.\n\nNeeds a game restart.",
   "rimtownqol.about.thaumcraft.wand_cap": "Goes on both ends of a wand and sets how much vis it uses. Joined with a rod in an arcane worktable.",
@@ -564,5 +566,8 @@
   "rimtownqol.ponder.shared.infernal_furnace.smelt": "Drop things in from above and they come out smelted. It needs no fuel and sometimes gives a bonus.",
   "rimtownqol.ponder.shared.infernal_furnace.speed": "Ignis essentia or vis makes it much faster, for example from a vis relay nearby. It leaks a little flux now and then.",
   "rimtownqol.ponder.tag.thaumcraft": "Thaumcraft",
-  "rimtownqol.ponder.tag.thaumcraft.description": "How to build the structures and use the devices"
+  "rimtownqol.ponder.tag.thaumcraft.description": "How to build the structures and use the devices",
+  "enchantment.kaleidoscope_cookery.sweep.desc": "Right-click harvesting reaches 1 block further per level, but costs more durability.",
+  "enchantment.kaleidoscope_cookery.quick_knife.desc": "Each chop on the chopping board counts as 2 at level I and as 4 at level II.",
+  "enchantment.astralsorcery.scorching_heat.desc": "Smelts what is mined. Cannot be combined with Silk Touch."
 }

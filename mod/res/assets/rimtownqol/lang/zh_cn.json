@@ -244,6 +244,8 @@
   "rimtownqol.config.idleCanvases.tooltip": "全屏幕特效 30 秒没用到就释放暂存画布，需要时立刻重建。\n\n需重开游戏。",
   "rimtownqol.config.optionsBackup": "加载失败时备份设置",
   "rimtownqol.config.optionsBackup.tooltip": "资源加载失败时，Minecraft 会关闭所有资源包，还可能重置模组的按键。这会先备份 options.txt，并在标题画面提示。\n\n需重开游戏。",
+  "rimtownqol.config.enchantmentNotes": "附魔说明（Enchantment Descriptions）",
+  "rimtownqol.config.enchantmentNotes.tooltip": "装了 Astral Sorcery 时，附魔书与装备也会显示每个附魔的说明。\n\n需重开游戏。",
   "rimtownqol.config.unboundKeys": "未绑定按键洗版",
   "rimtownqol.config.unboundKeys.tooltip": "修正 Invalid key -1 纪录洗版。\n\n需重开游戏。",
   "rimtownqol.about.thaumcraft.wand_cap": "杖端：法杖两头的零件，决定施法的魔力消耗。和杖芯在奥术工作台组成法杖。",
@@ -564,5 +566,11 @@
   "rimtownqol.ponder.shared.infernal_furnace.smelt": "从上面丢入要烧的物品，成品会从出口吐出来。不需要燃料，偶尔还有额外产物。",
   "rimtownqol.ponder.shared.infernal_furnace.speed": "供应 Ignis 源质或魔力会快很多，例如在旁边放魔力中继器。偶尔会漏出咒波。",
   "rimtownqol.ponder.tag.thaumcraft": "神秘时代",
-  "rimtownqol.ponder.tag.thaumcraft.description": "结构怎么盖、装置怎么用"
+  "rimtownqol.ponder.tag.thaumcraft.description": "结构怎么盖、装置怎么用",
+  "enchantment.kaleidoscope_cookery.sweep.desc": "每级使右键收割的范围向外扩大 1 格，但更耗耐久。",
+  "enchantment.kaleidoscope_cookery.quick_knife.desc": "在菜板上切一刀抵多刀：I 级抵 2 刀，II 级抵 4 刀。",
+  "enchantment.astralsorcery.scorching_heat.desc": "采掘的掉落物会直接熔炼。与精准采集互斥。",
+  "enchantment.chromeware.venomous.desc": "击中时使目标中毒。",
+  "enchantment.chromeware.electric.desc": "每级电击目标 4 秒，每秒造成真实伤害，对机械目标伤害更高。再次击中只会刷新电击。新的电击可能使目标短路。",
+  "enchantment.hmag.anti_air.desc": "增加对空中生物的伤害。"
 }

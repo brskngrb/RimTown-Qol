@@ -79,6 +79,7 @@ public enum Feature {
     KUVA_OUTLINES(Section.OTHER_MODS, "kuvaOutlines", true, "kuvalich,acceleratedrendering", "KuvaHullMixin"),
     IDLE_CANVASES(Section.OTHER_MODS, "idleCanvases", true, "", "EffectCanvasMixin,EffectPassMixin"),
     OPTIONS_BACKUP(Section.OTHER_MODS, "optionsBackup", true, "", "PackResetMixin"),
+    ENCHANTMENT_NOTES(Section.OTHER_MODS, "enchantmentNotes", true, "enchdesc,astralsorcery", "EnchantmentNotesMixin"),
     UNBOUND_KEYS(Section.OTHER_MODS, "unboundKeys", true, "", "UnboundKeyMixin,UnboundMouseMixin");
 
     /** A page of the settings, and the mod without which there is nothing on it. */

@@ -119,6 +119,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - Seamless Loading Screen 離開世界時的當機。
 - RuOK 讓方塊整個消失：RuOK 只畫最近的 64 個特殊方塊，連木桶、漏斗都算在內，附近方塊一多，東方女僕的祭壇、床、棋盤等就會不見。改成不計入沒有特殊模型或超出顯示距離的方塊，大型模型與東方女僕的方塊一律保留；RuOK 的方塊白名單也會正確生效。
 - EMI 裡的 JEI 配方頁：神祕時代奧術合成頁一指到物品就變成「錯誤渲染」，以及 Time Vortex 機器頁沒有文字。
+- **附魔說明不見**：同時裝 Enchantment Descriptions 與 Astral Sorcery 時，附魔書與裝備完全不顯示附魔說明。現在會正常顯示，也補上森羅廚房「清掃」「快刀手」缺少的說明。
 - 未綁定按鍵造成的 `Invalid key -1` 紀錄洗版。
 - **材質包與模組按鍵被重設**：資源載入失敗時，Minecraft 會關閉所有材質包並存檔；如果發生在啟動時，模組的按鍵也會變回預設值。現在會先把 `options.txt` 備份成同資料夾的 `options.txt.rimtownqol-backup-日期-時間`，並在標題畫面提示怎麼復原。只備份，不修正載入失敗本身。
 
@@ -170,7 +171,7 @@ Townsfolk 的對話、公告與介面文字寫死在程式裡，材質包和資�
 1. 安裝 **JDK 21 或更新版本**（要 JDK，不是 JRE），並把 `JAVA_HOME` 設成它的位置。
 2. 準備一個 **Minecraft 1.21.1 + NeoForge 21.1.x** 的實例，先啟動過一次讓啟動器下載好檔案。
 3. 在該實例的 `mods/` 放入以下模組。這些只有編譯時全部需要，遊玩時不必全裝：
-   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering、機械動力（Create 6，內含 Ponder）
+   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering、機械動力（Create 6，內含 Ponder）、Enchantment Descriptions
 4. 執行，後面接實例的遊戲資料夾（裡面有 `mods` 的那一層）：
 
    ```bash
