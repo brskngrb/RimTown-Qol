@@ -10,6 +10,7 @@ RimTown（Minecraft 1.21.1、NeoForge）用的模組與材質包。都不會改�
 | `resourcepacks/AR_zh_tw/` | 模組包的繁體中文（台灣）翻譯補完 |
 | `resourcepacks/TBS_small_particles/` | 縮小 Gathering Torches Become Sunlight 的粒子貼圖，節省 VRAM |
 | `resourcepacks/KuvaLich_simple/` | 把 Kuva Lich 的武器、模組圖示與卡片外框改成接近原版的像素風；拿在手上仍是原本的 3D 模型 |
+| `resourcepacks/Thaumcraft_RGB_ores/` | 神祕時代 4R 的六種蘊魔石（碎片礦石）加上會流動的 RGB 發光邊框，在黑暗中也看得到 |
 
 ## 安裝
 
@@ -110,6 +111,7 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - **Hemodynamics 地面血跡**：只處理附近的血跡，遠處的走近才算。
 - **Accelerated Rendering 相容**（要另外安裝該模組）：冰與火之歌的龍、海蛇等模型也存進顯示卡，不必每一幀重算；赤毒奴僕的外框不會消失。
 - **研究桌**：要素數量的文字合併成一次畫出，畫面不變。
+- **精妙背包／精妙儲存**：介面裡的物品、數字與 Item Borders 外框集中起來一次畫完（物品要裝 ImmediatelyFast），畫面不變；背包圖示記住讀過的升級，不再每畫一次就重讀兩三遍。實測大箱子介面的繪製次數從約 410 次降到 68 次；另外裝了 EMI 與 Accelerated Rendering 時，整個介面的 CPU 時間約少 7%。
 - **`/rimtownqol vram`**：列出每張貼圖與緩衝佔用多少 VRAM，存到 `logs/rimtownqol-vram.txt`。
 
 ### 錯誤修正
@@ -121,7 +123,9 @@ YSM 每一版都會更換內部名稱，其他版本會自動停用 YSM 相關�
 - EMI 裡的 JEI 配方頁：神祕時代奧術合成頁一指到物品就變成「錯誤渲染」，以及 Time Vortex 機器頁沒有文字。
 - **附魔說明不見**：同時裝 Enchantment Descriptions 與 Astral Sorcery 時，附魔書與裝備完全不顯示附魔說明。現在會正常顯示，也補上森羅廚房「清掃」「快刀手」缺少的說明。
 - 未綁定按鍵造成的 `Invalid key -1` 紀錄洗版。
-- **材質包與模組按鍵被重設**：資源載入失敗時，Minecraft 會關閉所有材質包並存檔；如果發生在啟動時，模組的按鍵也會變回預設值。現在會先把 `options.txt` 備份成同資料夾的 `options.txt.rimtownqol-backup-日期-時間`，並在標題畫面提示怎麼復原。只備份，不修正載入失敗本身。
+- **材質包與模組按鍵被重設**：資源載入失敗時，Minecraft 會關閉所有材質包並存檔；如果發生在啟動時，模組的按鍵也會變回預設值。現在會先把 `options.txt` 備份成同資料夾的 `options.txt.rimtownqol-backup-日期-時間`，並在標題畫面提示怎麼復原。模組載入失敗（NeoForge 錯誤畫面或當機）時則完全不存檔，按鍵與材質包維持原樣。
+- **Create: New Age 造成的啟動當機**：它和 Create 同時載入時，有時會搶用同一張音效表，遊戲隨機開不起來（`ConcurrentModificationException`，`AllSoundEvents.prepare`）。
+- **More MekaSuit Modules 造成的拿槍當機**：它加快換彈動畫的功能對不上 TaCZ 1.2.0，一畫出槍枝遊戲就崩潰（`MixinObjectAnimationRunner`，`reloadingTime`）。不相容時只略過對不上的部分，兩邊相容後會自動恢復。
 
 ### 設定
 
@@ -171,7 +175,7 @@ Townsfolk 的對話、公告與介面文字寫死在程式裡，材質包和資�
 1. 安裝 **JDK 21 或更新版本**（要 JDK，不是 JRE），並把 `JAVA_HOME` 設成它的位置。
 2. 準備一個 **Minecraft 1.21.1 + NeoForge 21.1.x** 的實例，先啟動過一次讓啟動器下載好檔案。
 3. 在該實例的 `mods/` 放入以下模組。這些只有編譯時全部需要，遊玩時不必全裝：
-   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering、機械動力（Create 6，內含 Ponder）、Enchantment Descriptions
+   EMI、JEI、Thaumcraft 4R、Diegesis、Relics、Better Combat、ImmediatelyFast、Curios、TaCZ、Loot Journal、Fragmentum、Yes Steve Model 2.6.5、Hemodynamics、Uranus、Accelerated Rendering、機械動力（Create 6，內含 Ponder）、Sophisticated Core、Sophisticated Backpacks、Enchantment Descriptions
 4. 執行，後面接實例的遊戲資料夾（裡面有 `mods` 的那一層）：
 
    ```bash

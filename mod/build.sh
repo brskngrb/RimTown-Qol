@@ -50,7 +50,7 @@ for d in net/neoforged/bus net/neoforged/mergetool net/fabricmc/sponge-mixin com
 done
 # Minecraft 1.21.1 runs on LWJGL 3.3.3; launchers may also hold newer ones for other versions.
 for m in lwjgl lwjgl-glfw lwjgl-opengl; do add "$L/org/lwjgl/$m/3.3.3/$m-3.3.3.jar" "$m 3.3.3"; done
-for p in emi jei thaumcraft-neoforge diegesis relics bettercombat-neoforge ImmediatelyFast curios-neoforge tacz-neoforge loot_journal fragmentum ysm hemodynamics uranus acceleratedrendering seamless-loading-screen enchdesc; do
+for p in emi jei thaumcraft-neoforge diegesis relics bettercombat-neoforge ImmediatelyFast curios-neoforge tacz-neoforge loot_journal fragmentum ysm hemodynamics uranus acceleratedrendering seamless-loading-screen sophisticatedcore sophisticatedbackpacks enchdesc; do
   add "$(find "$MODS" -maxdepth 1 -name "$p-[0-9N]*.jar" -o -maxdepth 1 -name "$p-*1.21.1*.jar" 2>/dev/null | sort -V | tail -1)" "mod $p in $MODS"
 done
 
@@ -67,7 +67,7 @@ add "$(find build/nested -name 'ponder-neoforge-*.jar' | head -1)" "Ponder insid
 echo "JDK $V, NeoForge $NEOFORGE"
 find java -name '*.java' > build/sources.txt
 "${BIN}javac" --release 21 -encoding UTF-8 -proc:none -nowarn -Xlint:none -cp "$CP" -d build/classes @build/sources.txt
-"${BIN}javac" --release 21 -encoding UTF-8 -cp build/classes -d build/tests test/*.java
+"${BIN}javac" --release 21 -encoding UTF-8 -proc:none -cp "build/classes$SEP$CP" -d build/tests test/*.java
 for t in test/*.java; do "${BIN}java" -cp "build/classes${SEP}build/tests${SEP}$CP" "$(basename "$t" .java)"; done
 VERSION="$(sed -nE 's/^version="([^"]+)".*/\1/p' res/META-INF/neoforge.mods.toml | head -1)"
 OUT="build/RimTownQoL-$VERSION-neoforge-1.21.1.jar"

@@ -3,6 +3,7 @@ package local.rimtownqol.mixin;
 import java.util.List;
 import java.util.Set;
 import local.rimtownqol.Feature;
+import local.rimtownqol.ForeignMixins;
 import local.rimtownqol.VehicleSearchPatch;
 import net.neoforged.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
@@ -35,7 +36,7 @@ public final class SwitchedOff implements IMixinConfigPlugin {
         }
     }
 
-    @Override public void onLoad(String p) {}
+    @Override public void onLoad(String p) { ForeignMixins.register(); }
     @Override public String getRefMapperConfig() { return null; }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
     @Override public List<String> getMixins() { return null; }
